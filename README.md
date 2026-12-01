@@ -10,7 +10,7 @@ A local-first visual workspace for your bookmarks, tabs and daily links.
 
 </div>
 
-![MarkSpace workspace](docs/assets/workspace-en.png)
+![MarkSpace workspace](docs/assets/workspace-photo-en.png)
 
 ## What you can do
 

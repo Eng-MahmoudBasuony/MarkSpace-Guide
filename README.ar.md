@@ -8,7 +8,7 @@
 
 [ثبّت الإضافة مجانًا](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa) · [الدليل المصوّر](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/) · [English](README.md)
 
-![واجهة MarkSpace العربية](docs/assets/workspace-ar.png)
+![واجهة MarkSpace العربية](docs/assets/workspace-photo-ar.png)
 
 ## المميزات وأماكنها
 
