@@ -305,5 +305,40 @@
       document.querySelector(".fallback-guides").prepend(warning);
     }
   }
+  // The store badge is independent of walkthrough content and keeps its last confirmed value.
+  let checkingRelease = false;
+  async function refreshPublishedVersion() {
+    if (checkingRelease || document.hidden) return;
+    checkingRelease = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch("release.json", {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (!response.ok) return;
+      const release = await response.json();
+      if (
+        release.channel !== "published" ||
+        !/^\d{1,5}(?:\.\d{1,5}){2,3}$/.test(release.version) ||
+        release.version.split(".").some((part) => Number(part) > 65535)
+      )
+        return;
+      document.querySelectorAll(".release-version").forEach((label) => {
+        label.textContent = release.version;
+      });
+    } catch {
+      // A network or provider failure must not replace the server-rendered confirmed version.
+    } finally {
+      clearTimeout(timeout);
+      checkingRelease = false;
+    }
+  }
+  void refreshPublishedVersion();
+  setInterval(() => void refreshPublishedVersion(), 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) void refreshPublishedVersion();
+  });
   initialize();
 })();

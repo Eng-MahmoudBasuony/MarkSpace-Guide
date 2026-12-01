@@ -28,3 +28,15 @@ node scripts/check_site.mjs
 Before publishing, inspect mobile and desktop captures and all new assets. Check relative links, the complete staged file list and provider instructions. Never copy application history into this repository. Review Pexels eligibility and availability on official pages before changing its instructions; do not imply that paused key issuance is available.
 
 After push, confirm that both deployed HTML pages, scripts, content and images match the committed files. Documentation deployment does not change the extension, its version, or its store publication status.
+
+## Published-version badge
+
+`docs/release.json` records only a version confirmed in the public Chrome Web Store listing. It does not read the private application's development branch or package version.
+
+The `Refresh published extension version` workflow runs approximately every 15 minutes, can be dispatched manually, and runs when its extraction script changes. It uses a standard public-repository runner and the built-in repository token; no store credentials, additional key, paid runner, artifact storage or private-source access is needed.
+
+The updater validates the listing identity and one explicit Version field. Missing, malformed or ambiguous metadata fails without replacing the last confirmed file. An unchanged version produces no commit. After a changed version, the workflow regenerates both static pages, commits only public metadata/pages and explicitly requests a Pages build (token-authored commits alone do not trigger legacy Pages builds).
+
+The browser checks the small same-origin JSON file on load, on returning to the tab and every five minutes while visible. The server-rendered badge remains usable without JavaScript or a network response. Development-channel data is rejected. This is periodic updating, not an instant store-publication event: Google caching, Pages deployment, delayed scheduled runs or GitHub's inactivity rules can delay changes.
+
+Run extraction tests with `python3 -m unittest discover -s scripts -p 'test_store_version.py'`. Refresh locally with `python3 scripts/update_store_version.py` before rebuilding the pages. The public source is https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa?hl=en.

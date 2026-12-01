@@ -1,2 +1,5 @@
 .DS_Store
 .preview/
+
+__pycache__/
+*.py[cod]

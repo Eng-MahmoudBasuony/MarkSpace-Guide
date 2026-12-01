@@ -1,0 +1,50 @@
+name: Refresh published extension version
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_store_version.py"
+      - "scripts/test_store_version.py"
+      - ".github/workflows/update-store-version.yml"
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: published-version
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test version extraction
+        run: python3 -m unittest discover -s scripts -p 'test_store_version.py'
+      - name: Confirm published version and rebuild the static pages
+        run: |
+          python3 scripts/update_store_version.py
+          python3 scripts/build_site.py
+      - name: Commit only a confirmed version change
+        id: update
+        run: |
+          git add docs/release.json docs/index.html docs/en.html docs/content-ar.json docs/content-en.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "MarkSpace Releases"
+            git config user.email "noreply@github.com"
+            git commit -m "Update published extension version"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rebuild Pages after an automated commit
+        if: steps.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

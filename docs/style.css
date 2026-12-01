@@ -1377,3 +1377,52 @@ dialog::backdrop {
     transform-origin: 100% 75%;
   }
 }
+
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding-block: 12px;
+}
+.release-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 25px;
+  padding: 2px 9px;
+  border: 1px solid #ccdfc5;
+  border-radius: 30px;
+  background: #edf4e7;
+  color: #42654c;
+  font-size: 10px;
+  line-height: 1.8;
+}
+.release-version {
+  font:
+    600 11px Arial,
+    sans-serif;
+  color: #294f39;
+}
+.release-dot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #568b65;
+}
+@media (max-width: 600px) {
+  .brand-block {
+    padding-block: 0;
+    gap: 6px;
+  }
+  .release-badge {
+    font-size: 9px;
+    min-height: 24px;
+    gap: 5px;
+    padding: 1px 7px;
+  }
+  .release-version {
+    font-size: 10px;
+  }
+}

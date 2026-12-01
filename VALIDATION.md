@@ -25,3 +25,10 @@ The provider’s paused key issuance and wallpaper-use restrictions were recheck
 ## Item-type comparison
 
 The carousel includes a real example folder, website link and sticky note in one screenshot. Both language versions use English sample names and content. Three localized descriptions explain the purpose of each type and open the matching creation step directly. Link cards show the website favicon and its existing ambient treatment; the guide does not imply a custom photo-background capability for links.
+
+## Published-version badge
+
+- Confirmed public store version 0.29.2 on December 1, 2026. Development version 0.30.0 is not used as the published badge.
+- Five extraction/persistence tests pass: listing identity, whitespace and four-part versions, missing/ambiguous metadata, invalid components and no repeated commit for unchanged data.
+- Browser checks pass in both languages at 360 and 1440 pixels, including update from mocked published metadata, rejection of development metadata, and network/no-script fallback. The full 221 interaction checks also pass.
+- The automatic workflow is verified separately after pushing; live approval of a future extension revision cannot be simulated as a real store publication.

@@ -2,10 +2,14 @@
 from pathlib import Path
 from html import escape
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
 STORE = 'https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa'
+RELEASE = json.loads((DOCS / 'release.json').read_text())
+if RELEASE.get('channel') != 'published' or not re.fullmatch(r'\d{1,5}(?:\.\d{1,5}){2,3}', RELEASE.get('version', '')):
+ raise ValueError('A confirmed store version is required for the public badge.')
 
 def pair(ar,en): return {'ar':ar,'en':en}
 def step(ar,en,image,focus=None): return {'title':pair(ar[0],en[0]),'text':pair(ar[1],en[1]),'image':image,'focus':focus}
@@ -71,6 +75,7 @@ UI = {
  'install':pair('أضف إلى Chrome مجانًا ↗','Add to Chrome — free ↗'), 'installshort':pair('ثبّت مجانًا ↗','Install free ↗'),
  'explore':pair('شوف إزاي تستخدمها ↓','See how it works ↓'),
  'trust':pair('مجانية · تدعم العربية والإنجليزية · الاستخدام المحلي لا يحتاج حسابًا','Free to use · Arabic & English · Local use needs no account'),
+ 'latest':pair('آخر إصدار','Latest version'),
  'features':pair('مميزات MarkSpace','MarkSpace features'), 'featuresTitle':pair('روابطك جاهزة وقت ما تحتاجها.','Your links, ready when you need them.'),
  'featuresIntro':pair('اختار ميزة وشوف طريقة استخدامها خطوة بخطوة بالصور.','Choose a feature for a step-by-step visual guide.'),
  'how':pair('طريقة الاستخدام','How to use it'), 'start':pair('ابدأ الاستخدام','Getting started'),
@@ -152,8 +157,8 @@ for lang in ['ar','en']:
  tabs=''.join(f'<button type="button" role="tab" id="slide-tab-{i}" aria-controls="slide-panel" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}" data-slide="{i}">{escape(f["short"][lang])}</button>' for i,f in enumerate(showcase))
  first=serialized['slides'][0]
  html=f'''<!doctype html>
-<html lang="{lang}" dir="{'rtl' if lang=='ar' else 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(UI['intro'][lang],quote=True)}"><title>MarkSpace — {'دليل الاستخدام' if lang=='ar' else 'User guide'}</title><link rel="icon" href="assets/markspace.png"><link rel="stylesheet" href="style.css?v=20261201-item-types"><meta property="og:title" content="MarkSpace — {tr('guide')}"><meta property="og:image" content="https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/assets/workspace-photo-{lang}.png"><script src="site.js?v=20261201-item-types" defer></script></head><body>
-<a class="skip-link" href="#main">{tr('skip')}</a><header class="topbar"><nav aria-label="{'التنقل الرئيسي' if lang=='ar' else 'Main navigation'}"><a href="#" class="brand"><img src="assets/markspace.png" width="44" height="44" alt=""><span dir="ltr">MarkSpace</span></a><div class="nav-links"><a href="#features">{tr('features')}</a><a href="#start">{tr('start')}</a><a href="#faq">{tr('faq')}</a></div><div class="header-actions"><a class="language" href="{'en.html' if lang=='ar' else 'index.html'}" lang="{'en' if lang=='ar' else 'ar'}">{'English' if lang=='ar' else 'عربي'}</a><a class="button primary small" href="{STORE}">{tr('installshort')}</a></div></nav></header>
+<html lang="{lang}" dir="{'rtl' if lang=='ar' else 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(UI['intro'][lang],quote=True)}"><title>MarkSpace — {'دليل الاستخدام' if lang=='ar' else 'User guide'}</title><link rel="icon" href="assets/markspace.png"><link rel="stylesheet" href="style.css?v=20261201-release-badge"><meta property="og:title" content="MarkSpace — {tr('guide')}"><meta property="og:image" content="https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/assets/workspace-photo-{lang}.png"><script src="site.js?v=20261201-release-badge" defer></script></head><body>
+<a class="skip-link" href="#main">{tr('skip')}</a><header class="topbar"><nav aria-label="{'التنقل الرئيسي' if lang=='ar' else 'Main navigation'}"><div class="brand-block"><a href="#" class="brand"><img src="assets/markspace.png" width="44" height="44" alt=""><span dir="ltr">MarkSpace</span></a><a class="release-badge" href="{STORE}" title="{tr('latest')}"><span class="release-dot" aria-hidden="true"></span><span>{tr('latest')}</span><bdi class="release-version">{RELEASE['version']}</bdi></a></div><div class="nav-links"><a href="#features">{tr('features')}</a><a href="#start">{tr('start')}</a><a href="#faq">{tr('faq')}</a></div><div class="header-actions"><a class="language" href="{'en.html' if lang=='ar' else 'index.html'}" lang="{'en' if lang=='ar' else 'ar'}">{'English' if lang=='ar' else 'عربي'}</a><a class="button primary small" href="{STORE}">{tr('installshort')}</a></div></nav></header>
 <main id="main"><section class="hero"><h1>{tr('title')}</h1><p class="hero-intro">{tr('intro')}</p><div class="hero-actions"><a class="button primary" href="{STORE}">{tr('install')}</a><a class="button secondary" href="#features">{tr('explore')}</a></div><p class="trust">{tr('trust')}</p>
 <div class="showcase" aria-label="{tr('features')}"><div class="browser-bar" aria-hidden="true"><span>● ● ●</span><span>MarkSpace / New tab</span><span>＋</span></div><div id="slide-panel" role="tabpanel" aria-labelledby="slide-tab-0" tabindex="0"><div class="showcase-screen overview"><img id="slide-image" src="{first['image']}" alt="{escape(first['title'])}" width="1440" height="960" fetchpriority="high"><button class="slide-arrow previous" type="button" aria-label="{tr('featurePrev')}"><span aria-hidden="true">‹</span></button><button class="slide-arrow next" type="button" aria-label="{tr('featureNext')}"><span aria-hidden="true">›</span></button><span class="slide-count" dir="ltr" aria-live="polite">01 / {len(showcase):02d}</span></div></div><div class="showcase-tabs" role="tablist" aria-label="{tr('features')}">{tabs}</div><div id="slide-choices" class="slide-choices" hidden></div><div class="showcase-description"><div><h2 id="slide-title">{escape(first['title'])}</h2><p id="slide-text">{escape(first['text'])}</p></div><a id="slide-guide" class="button dark" href="#guide-quick" data-guide="quick">{tr('how')} {'←' if lang=='ar' else '→'}</a></div></div><p class="image-note">{tr('screenshotNote')}</p></section>
 <section id="features"><div class="section-heading"><p class="section-label">{tr('features')}</p><h2>{tr('featuresTitle')}</h2><p>{tr('featuresIntro')}</p></div><div class="feature-grid">{cards}</div></section>
