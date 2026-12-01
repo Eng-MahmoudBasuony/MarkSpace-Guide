@@ -276,6 +276,64 @@
           "focus": null
         }
       ]
+    },
+    {
+      "id": "item-types",
+      "title": "Folder, link or sticky note?",
+      "intro": "The screenshot shows all three together: a project folder, a link to a page, and a note for tasks.",
+      "extra": "Use folders to organize, links to open pages, and notes for text. Links and notes can be saved inside a folder, and items edited from their ⋯ menu.",
+      "steps": [
+        {
+          "title": "Choose by what you want to keep",
+          "text": "A folder holds links and folders. A link opens a website or page. A sticky note keeps a written idea in your workspace.",
+          "image": "assets/steps/en-item-types.png",
+          "focus": null
+        },
+        {
+          "title": "Open Add new",
+          "text": "In Collections & bookmarks, select Add new, then choose Folder, Link or Sticky note.",
+          "image": "assets/steps/en-add-menu.png",
+          "focus": [
+            35.27777777777778,
+            39.70540364583333,
+            29.444444444444446,
+            26.422526041666668
+          ]
+        },
+        {
+          "title": "Folder: keep related links together",
+          "text": "Choose Folder, enter a name and save location, then Create folder. For example: Project references, containing documentation and design links.",
+          "image": "assets/steps/en-create-folder.png",
+          "focus": [
+            33.33333333333333,
+            32.8515625,
+            33.33333333333333,
+            34.296875
+          ]
+        },
+        {
+          "title": "Link: save a page to revisit",
+          "text": "Choose Link, paste the page URL, set a name and save location. For example: TypeScript documentation. Opening the link takes you to the page.",
+          "image": "assets/steps/en-create-link.png",
+          "focus": [
+            33.333333333333336,
+            26.871744791666668,
+            33.333333333333336,
+            46.25651041666667
+          ]
+        },
+        {
+          "title": "Sticky note: keep an idea or tasks",
+          "text": "Choose Sticky note, enter a title and text, select a color and location, then save. Use it for daily tasks or meeting notes; no website URL is needed.",
+          "image": "assets/steps/en-create-note.png",
+          "focus": [
+            23.61111111111111,
+            13.304036458333334,
+            52.77777777777778,
+            73.39192708333334
+          ]
+        }
+      ]
     }
   ],
   "slides": [
@@ -286,7 +344,37 @@
       "text": "Your links and everyday tools, in one place.",
       "image": "assets/workspace-photo-en.png",
       "position": "overview",
-      "guide": "quick"
+      "guide": "quick",
+      "choices": []
+    },
+    {
+      "id": "item-types",
+      "tab": "Item types",
+      "title": "Folder, link or sticky note?",
+      "text": "Choose what you want to save: a collection of links, a single page, or a written idea.",
+      "image": "assets/steps/en-item-types.png",
+      "position": "item-types",
+      "guide": "item-types",
+      "choices": [
+        {
+          "title": "Folder",
+          "text": "Groups links and folders for a project or topic.",
+          "action": "Add a folder",
+          "step": 2
+        },
+        {
+          "title": "Link",
+          "text": "Saves a page or website address to open later.",
+          "action": "Add a link",
+          "step": 3
+        },
+        {
+          "title": "Sticky note",
+          "text": "Keeps ideas, tasks or meeting notes without a URL.",
+          "action": "Add a note",
+          "step": 4
+        }
+      ]
     },
     {
       "id": "collections",
@@ -295,7 +383,8 @@
       "text": "Group references and tools in folders, with names and covers that are easy to recognize.",
       "image": "assets/workspace-photo-en.png",
       "position": "collections",
-      "guide": "collections"
+      "guide": "collections",
+      "choices": []
     },
     {
       "id": "sessions",
@@ -304,7 +393,8 @@
       "text": "Save the tabs for a project or task as a session and reopen them when you’re ready.",
       "image": "assets/steps/en-sessions.png",
       "position": "sessions",
-      "guide": "sessions"
+      "guide": "sessions",
+      "choices": []
     },
     {
       "id": "backgrounds",
@@ -313,7 +403,8 @@
       "text": "Choose a background, theme and folder covers, including your own images.",
       "image": "assets/workspace-photo-en.png",
       "position": "backgrounds",
-      "guide": "backgrounds"
+      "guide": "backgrounds",
+      "choices": []
     },
     {
       "id": "sync",
@@ -322,7 +413,8 @@
       "text": "Optionally connect Google Drive to sync bookmarks and settings across devices.",
       "image": "assets/steps/en-sync.png",
       "position": "sync",
-      "guide": "sync"
+      "guide": "sync",
+      "choices": []
     }
   ]
 }

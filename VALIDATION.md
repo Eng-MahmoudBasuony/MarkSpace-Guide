@@ -4,8 +4,8 @@ This change updates the public documentation site only. It does not change the e
 
 ## Checked
 
-- 167 browser interaction checks across Arabic and English at widths of 360, 768 and 1440 pixels.
-- All six feature guides and every step; previous/next navigation and the final return action.
+- 221 browser interaction checks across Arabic and English at widths of 360, 768 and 1440 pixels.
+- All six feature guides, the item-type comparison guide, and every step; previous/next navigation and the final return action.
 - Image enlargement, Escape, focus restoration and body scroll locking.
 - Carousel selection, wraparound, keyboard tab navigation and manual controls; no automatic rotation.
 - FAQ interaction, direct guide links and existing backgrounds/sync fragments.
@@ -21,3 +21,7 @@ Screenshots use a disposable, isolated browser profile with example bookmarks an
 Browser checks use Chromium. Safari and Firefox have not been manually tested. Native dialogs and the static fallback avoid requiring a paid service or a third-party runtime library.
 
 The provider’s paused key issuance and wallpaper-use restrictions were rechecked against the official Pexels API and help pages on December 1, 2026. The guide keeps dated provider notices and recommends local image upload first.
+
+## Item-type comparison
+
+The carousel includes a real example folder, website link and sticky note in one screenshot. Both language versions use English sample names and content. Three localized descriptions explain the purpose of each type and open the matching creation step directly. Link cards show the website favicon and its existing ambient treatment; the guide does not imply a custom photo-background capability for links.

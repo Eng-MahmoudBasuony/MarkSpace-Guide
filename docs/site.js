@@ -37,6 +37,24 @@
     image.parentElement.className = `showcase-screen ${slide.position}`;
     setText("slide-title", slide.title);
     setText("slide-text", slide.text);
+    const choices = byId("slide-choices");
+    choices.hidden = !slide.choices?.length;
+    choices.replaceChildren(
+      ...(slide.choices || []).map((choice) => {
+        const article = document.createElement("article");
+        const title = document.createElement("h3");
+        title.textContent = choice.title;
+        const description = document.createElement("p");
+        description.textContent = choice.text;
+        const action = document.createElement("a");
+        action.href = `#guide-item-types`;
+        action.dataset.guide = "item-types";
+        action.dataset.step = String(choice.step);
+        action.textContent = choice.action;
+        article.append(title, description, action);
+        return article;
+      }),
+    );
     const link = byId("slide-guide");
     link.dataset.guide = slide.guide;
     link.href = `#guide-${slide.guide}`;
@@ -134,14 +152,17 @@
     byId("step-title").tabIndex = -1;
     byId("step-title").focus({ preventScroll: true });
   }
-  function openGuide(id, trigger) {
+  function openGuide(id, trigger, initialStep = 0) {
     activeGuide = content.features.find((feature) => feature.id === id);
     if (!activeGuide || typeof guideDialog.showModal !== "function") {
       showFallback(id);
       return;
     }
     returnFocus = trigger;
-    stepIndex = 0;
+    stepIndex = Math.max(
+      0,
+      Math.min(initialStep, activeGuide.steps.length - 1),
+    );
     renderStep();
     guideDialog.showModal();
     document.querySelector(".guide-scroll").scrollTop = 0;
@@ -166,7 +187,11 @@
       const trigger = event.target.closest("[data-guide]");
       if (!trigger) return;
       event.preventDefault();
-      openGuide(trigger.dataset.guide, trigger);
+      openGuide(
+        trigger.dataset.guide,
+        trigger,
+        Number(trigger.dataset.step || 0),
+      );
     });
     document.querySelectorAll("[data-slide]").forEach((tab) => {
       tab.addEventListener("click", () =>
@@ -262,7 +287,9 @@
   }
   async function initialize() {
     try {
-      const response = await fetch(`content-${language}.json?v=20261201`);
+      const response = await fetch(
+        `content-${language}.json?v=20261201-item-types`,
+      );
       if (!response.ok) throw new Error("Guide content unavailable");
       content = await response.json();
       installControls();

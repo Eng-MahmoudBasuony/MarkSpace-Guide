@@ -31,7 +31,7 @@ try {
       )
         throw Error(`Overflow ${lang} ${width}`);
       const tabs = page.locator("[data-slide]");
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < (await tabs.count()); i++) {
         await tabs.nth(i).click();
         await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
         await expect(page.locator("#slide-image")).toHaveJSProperty(
@@ -46,6 +46,31 @@ try {
       await page.keyboard.press("End");
       await expect(tabs.last()).toBeFocused();
       checks++;
+      // The item comparison has three direct entry points to the relevant form.
+      await tabs.nth(1).click();
+      await expect(page.locator("#slide-choices article")).toHaveCount(3);
+      for (let i = 0; i < 3; i++) {
+        const action = page.locator("#slide-choices [data-guide]").nth(i);
+        await action.click();
+        await expect(page.locator("#guide-dialog")).toBeVisible();
+        await expect(
+          page.locator("#step-progress button").nth(i + 2),
+        ).toHaveAttribute("aria-current", "step");
+        await page.locator("#step-image").evaluate((image) => image.decode());
+        await page.keyboard.press("Escape");
+        await expect(action).toBeFocused();
+        checks++;
+      }
+      await page.locator("#slide-guide").click();
+      const itemSteps = await page.locator("#step-progress button").count();
+      for (let i = 0; i < itemSteps; i++) {
+        await page.locator("#step-image").evaluate((image) => image.decode());
+        await page.locator("#next-step").click();
+        checks++;
+      }
+      await expect(page.locator("#guide-dialog")).not.toBeVisible();
+      await tabs.first().click();
+      await expect(page.locator("#slide-choices")).toBeHidden();
       for (const id of [
         "collections",
         "quick",

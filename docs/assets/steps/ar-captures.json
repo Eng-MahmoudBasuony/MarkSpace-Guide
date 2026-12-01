@@ -106,5 +106,27 @@
       95.55555555555556,
       160.13346354166666
     ]
+  },
+  "item-types": {
+    "image": "assets/steps/ar-item-types.png",
+    "focus": null
+  },
+  "create-link": {
+    "image": "assets/steps/ar-create-link.png",
+    "focus": [
+      33.333333333333336,
+      26.871744791666668,
+      33.333333333333336,
+      46.25651041666667
+    ]
+  },
+  "create-note": {
+    "image": "assets/steps/ar-create-note.png",
+    "focus": [
+      23.61111111111111,
+      13.304036458333334,
+      52.77777777777778,
+      73.39192708333334
+    ]
   }
 }

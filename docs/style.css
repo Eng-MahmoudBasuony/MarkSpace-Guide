@@ -1319,3 +1319,61 @@ dialog::backdrop {
   color: #004e96;
   background: #edf5ff;
 }
+
+.slide-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 22px 26px 0;
+}
+.slide-choices[hidden] {
+  display: none;
+}
+.slide-choices article {
+  padding: 16px 18px;
+  background: #f3f7ed;
+  border: 1px solid #dbe6d2;
+  border-radius: 12px;
+}
+.slide-choices h3 {
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+.slide-choices p {
+  font-size: 13px;
+  color: #617568;
+  margin: 0 0 12px;
+}
+.slide-choices a {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #315c42;
+  min-height: 36px;
+  padding: 5px 0;
+}
+.showcase-screen.item-types {
+  overflow: hidden;
+}
+.showcase-screen.item-types > img {
+  object-position: right bottom;
+  transform: scale(1.4);
+  transform-origin: 100% 72%;
+}
+@media (max-width: 600px) {
+  .slide-choices {
+    grid-template-columns: 1fr;
+    padding: 16px 17px 0;
+    gap: 10px;
+  }
+  .slide-choices article {
+    padding: 13px 15px;
+  }
+  .slide-choices h3 {
+    font-size: 17px;
+  }
+  .showcase-screen.item-types > img {
+    transform: scale(1.25);
+    transform-origin: 100% 75%;
+  }
+}
