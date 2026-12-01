@@ -1304,3 +1304,18 @@ dialog::backdrop {
   outline: 3px solid #39775b;
   outline-offset: 3px;
 }
+
+.social-links a[href*="youtube.com"] {
+  color: #ff0000;
+}
+.social-links a[href*="linkedin.com"] {
+  color: #0a66c2;
+}
+.social-links a[href*="youtube.com"]:hover {
+  color: #e00000;
+  background: #fff2f2;
+}
+.social-links a[href*="linkedin.com"]:hover {
+  color: #004e96;
+  background: #edf5ff;
+}
