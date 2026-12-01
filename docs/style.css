@@ -1274,3 +1274,33 @@ dialog::backdrop {
 #guide-dialog .image-note {
   margin-top: 7px;
 }
+
+.social-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 11px;
+  justify-content: flex-end;
+}
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border: 1px solid #cbdcc4;
+  border-radius: 10px;
+  background: #f8faf3;
+  color: #41634c;
+}
+.social-links svg {
+  width: 19px;
+  height: 19px;
+}
+.social-links a:hover {
+  background: #e1edda;
+  color: #244b35;
+}
+.social-links a:focus-visible {
+  outline: 3px solid #39775b;
+  outline-offset: 3px;
+}
