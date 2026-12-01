@@ -46,3 +46,14 @@ Automatic refresh verification on December 1, 2026:
 - Ten new screenshots were captured from the preserved 0.29.2 store distribution in a disposable browser profile, using synthetic English examples and the approved landscape. No user bookmarks, account or API key was used. The private application source is unchanged.
 - All 335 browser interaction checks passed in Arabic/English at 360/768/1440 widths: every topic/step/image, zoom, keyboard focus and Escape, carousel, FAQ, old direct links, no horizontal overflow, native no-script and content-failure fallback. Five published-version parser tests also passed.
 - Generated HTML/content rebuilt successfully; existing release metadata and updater remain unchanged. These documentation checks do not assert live Google synchronization or provider-key eligibility.
+
+## Feature suggestions — December 1, 2026
+
+- A Suggest a feature navigation entry opens the new section in both languages. Readers can browse existing public feature issues and react/comment rather than duplicate them.
+- A short required title/use-case form and optional proposed behavior lead to a review screen. Editing keeps the draft in page memory. Only the visitor's explicit Continue on GitHub link opens the issue form in a new tab; final creation requires their GitHub account and confirmation. No suggestion data is sent while typing or reviewing, and drafts are not persisted locally.
+- Added a public GitHub issue form with matching field IDs and title prefix. GitHub's documented template/field query parameters prefill it. URL encoding is bounded below 7,000 characters at maximum Arabic input lengths; preview content is rendered as plain text.
+- Public visibility, account requirement, exclusion of personal/secret data and no promised implementation date are disclosed before continuing. A direct GitHub link remains available without JavaScript; the form works even if walkthrough content fails to load.
+- Passed 74 dedicated browser checks across AR/EN and 360/768/1440 widths, all 335 guide interaction checks, five release parser tests and YAML validation. Tested blank/whitespace inputs, optional text, editing, safe special characters, maximum encoded drafts and navigation/layout.
+- No live suggestion was created for testing. Final authenticated GitHub submission was not exercised. Existing application/store release remains unchanged.
+
+Reference: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue

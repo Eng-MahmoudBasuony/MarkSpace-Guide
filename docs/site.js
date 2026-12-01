@@ -358,7 +358,7 @@
   async function initialize() {
     try {
       const response = await fetch(
-        `content-${language}.json?v=20261201-topic-guides`,
+        `content-${language}.json?v=20261201-suggestions`,
       );
       if (!response.ok) throw new Error("Guide content unavailable");
       content = await response.json();
@@ -375,6 +375,47 @@
       document.querySelector(".fallback-guides").prepend(warning);
     }
   }
+  // Drafts stay in page memory; only the user's explicit link opens GitHub.
+  function installSuggestions() {
+    const form = byId("suggestion-form");
+    const preview = byId("suggestion-preview");
+    if (!form || !preview) return;
+    const fields = ["idea-title", "idea-problem", "idea-solution"].map(byId);
+    const link = byId("send-suggestion");
+    document.documentElement.classList.add("suggestions-ready");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const [title, problem, solution] = fields.map((field) =>
+        field.value.trim(),
+      );
+      byId("suggestion-error").hidden = !!title && !!problem;
+      if (!title || !problem) {
+        fields[!title ? 0 : 1].focus();
+        return;
+      }
+      const url = new URL(
+        "https://github.com/Eng-MahmoudBasuony/MarkSpace-Guide/issues/new",
+      );
+      url.searchParams.set("title", `[Feature] ${title}`);
+      url.searchParams.set("template", "feature-request.yml");
+      url.searchParams.set("use-case", problem);
+      url.searchParams.set("behavior", solution);
+      link.href = url.href;
+      byId("suggestion-preview-title").textContent = title;
+      byId("suggestion-preview-problem").textContent = problem;
+      byId("suggestion-preview-solution").textContent = solution;
+      form.hidden = true;
+      preview.hidden = false;
+      byId("suggestion-review-title").focus();
+    });
+    byId("edit-suggestion").addEventListener("click", () => {
+      preview.hidden = true;
+      link.removeAttribute("href");
+      form.hidden = false;
+      fields[0].focus();
+    });
+  }
+  installSuggestions();
   // The store badge is independent of walkthrough content and keeps its last confirmed value.
   let checkingRelease = false;
   async function refreshPublishedVersion() {

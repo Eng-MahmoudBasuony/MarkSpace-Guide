@@ -1,0 +1,22 @@
+name: Feature suggestion / اقتراح ميزة
+description: Describe a useful improvement to MarkSpace / اقترح تحسينًا مفيدًا
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: "Suggestions are public. Do not include passwords, keys, account details or backups. / الاقتراحات عامة؛ لا تضف كلمات مرور أو مفاتيح أو بيانات حساب أو نسخ احتياطية."
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do? / إيه اللي بتحاول تعمله؟
+      description: Describe a real situation and what takes time or is difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Suggested behavior / تتمنى تشتغل إزاي؟
+      description: A simple example is enough; a technical solution is not required.
+  - type: markdown
+    attributes:
+      value: "Please search existing suggestions first. A suggestion does not guarantee implementation or a delivery date. / راجع الاقتراحات الموجودة الأول. إرسال الفكرة مش وعد بالتنفيذ أو بموعد محدد."

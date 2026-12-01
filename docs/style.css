@@ -1551,3 +1551,119 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+
+#suggestions {
+  scroll-margin-top: 145px;
+}
+.suggestion-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 54px;
+  align-items: start;
+}
+.suggestion-intro h2 {
+  font-size: clamp(27px, 3vw, 40px);
+  line-height: 1.5;
+  margin: 12px 0;
+}
+.suggestion-intro > p {
+  color: var(--muted);
+}
+.suggestion-tip,
+.suggestion-expectation {
+  font-size: 14px;
+}
+.suggestion-card {
+  padding: 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  min-width: 0;
+}
+.suggestion-card h3 {
+  margin-top: 0;
+}
+#suggestion-form {
+  display: none;
+}
+.suggestions-ready #suggestion-form {
+  display: grid;
+  gap: 9px;
+}
+.suggestion-card [hidden] {
+  display: none !important;
+}
+#suggestion-form label {
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 10px;
+}
+#suggestion-form input,
+#suggestion-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  background: #f7f9f5;
+  border: 1px solid #c4d4c6;
+  border-radius: 9px;
+  font: inherit;
+  color: var(--ink);
+}
+#suggestion-form textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+#suggestion-form input:focus-visible,
+#suggestion-form textarea:focus-visible {
+  outline: 2px solid #427758;
+  outline-offset: 2px;
+}
+#suggestion-form small {
+  font-size: 12px;
+  color: var(--muted);
+}
+#suggestion-form button {
+  margin-top: 12px;
+  justify-self: start;
+}
+.suggestion-privacy {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+.suggestion-card > a {
+  font-size: 13px;
+}
+#suggestion-preview p,
+#suggestion-preview-title {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#suggestion-preview p {
+  font-size: 14px;
+}
+.suggestion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#suggestion-error {
+  color: #a13732;
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .suggestion-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .suggestion-card {
+    padding: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+}

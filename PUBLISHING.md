@@ -40,3 +40,7 @@ The updater validates the listing identity and one explicit Version field. Missi
 The browser checks the small same-origin JSON file on load, on returning to the tab and every five minutes while visible. The server-rendered badge remains usable without JavaScript or a network response. Development-channel data is rejected. This is periodic updating, not an instant store-publication event: Google caching, Pages deployment, delayed scheduled runs or GitHub's inactivity rules can delay changes.
 
 Run extraction tests with `python3 -m unittest discover -s scripts -p 'test_store_version.py'`. Refresh locally with `python3 scripts/update_store_version.py` before rebuilding the pages. The public source is https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa?hl=en.
+
+## Suggestions
+
+The public suggestion form opens `.github/ISSUE_TEMPLATE/feature-request.yml` in this repository. Keep its `use-case` and `behavior` IDs aligned with the prefill parameters in `docs/site.js`. GitHub Issues must remain enabled. Review and editing happen only in page memory; do not add tracking, automatic issue creation or a credential to client code. The visitor completes submission on GitHub. Test with `node scripts/check_suggestions.mjs` using the same Playwright setup above.
