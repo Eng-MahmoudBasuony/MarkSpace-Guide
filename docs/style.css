@@ -1426,3 +1426,128 @@ dialog::backdrop {
     font-size: 10px;
   }
 }
+
+/* Task-based guides: stable navigation beside independently scrollable pictures. */
+.guide-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+.guide-topic-panel {
+  padding: 22px 14px;
+  border-inline-end: 1px solid var(--line);
+  background: #edf2e9;
+  overflow: auto;
+}
+.topics-label {
+  margin: 0 10px 14px;
+  font-size: 14px;
+}
+#guide-topics {
+  display: grid;
+  gap: 7px;
+}
+#guide-topics button {
+  text-align: start;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+#guide-topics button:hover {
+  background: #e0eadb;
+}
+#guide-topics button[aria-current] {
+  background: white;
+  border-color: #aac8b0;
+  font-weight: 700;
+}
+#guide-topics button:focus-visible,
+#toggle-topics:focus-visible {
+  outline: 2px solid #427758;
+  outline-offset: 2px;
+}
+#toggle-topics {
+  display: none;
+}
+#topic-title {
+  margin: 20px 0 14px;
+  font-size: 21px;
+}
+.type-comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 18px;
+}
+.type-comparison[hidden] {
+  display: none;
+}
+.type-comparison article {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+.type-comparison h4 {
+  margin: 0;
+  font-size: 17px;
+}
+.type-comparison p {
+  font-size: 13px;
+}
+.type-comparison bdi {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+.type-comparison button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #245f43;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .guide-layout {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .guide-topic-panel {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    max-height: 38dvh;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .topics-label {
+    display: none;
+  }
+  #toggle-topics {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+  #guide-topics {
+    display: none;
+    padding-top: 8px;
+  }
+  #guide-topics.expanded {
+    display: grid;
+  }
+  .guide-scroll {
+    min-height: 0;
+  }
+  .type-comparison {
+    grid-template-columns: 1fr;
+  }
+}

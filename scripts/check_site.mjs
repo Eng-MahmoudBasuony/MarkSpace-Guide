@@ -46,68 +46,88 @@ try {
       await page.keyboard.press("End");
       await expect(tabs.last()).toBeFocused();
       checks++;
-      // The item comparison has three direct entry points to the relevant form.
+      // Direct comparison actions land on the matching independent task.
       await tabs.nth(1).click();
-      await expect(page.locator("#slide-choices article")).toHaveCount(3);
       for (let i = 0; i < 3; i++) {
         const action = page.locator("#slide-choices [data-guide]").nth(i);
         await action.click();
         await expect(page.locator("#guide-dialog")).toBeVisible();
         await expect(
-          page.locator("#step-progress button").nth(i + 2),
+          page.locator("#step-progress button").nth(1),
         ).toHaveAttribute("aria-current", "step");
-        await page.locator("#step-image").evaluate((image) => image.decode());
+        await expect(page.locator("#type-comparison")).toBeHidden();
         await page.keyboard.press("Escape");
         await expect(action).toBeFocused();
         checks++;
       }
-      await page.locator("#slide-guide").click();
-      const itemSteps = await page.locator("#step-progress button").count();
-      for (let i = 0; i < itemSteps; i++) {
-        await page.locator("#step-image").evaluate((image) => image.decode());
-        await page.locator("#next-step").click();
-        checks++;
-      }
-      await expect(page.locator("#guide-dialog")).not.toBeVisible();
-      await tabs.first().click();
-      await expect(page.locator("#slide-choices")).toBeHidden();
-      for (const id of [
-        "collections",
-        "quick",
-        "sessions",
-        "search",
-        "backgrounds",
-        "sync",
-      ]) {
-        const trigger = page.locator('.card-foot [data-guide="' + id + '"]');
+      const data = await page.evaluate(async () =>
+        (await fetch(`content-${document.documentElement.lang}.json`)).json(),
+      );
+      for (const feature of data.features) {
+        const trigger =
+          feature.id === "item-types"
+            ? page.locator("#slide-guide")
+            : page.locator(`.card-foot [data-guide="${feature.id}"]`);
         await trigger.click();
         await expect(page.locator("#guide-dialog")).toBeVisible();
-        await expect(page.locator("#previous-step")).toBeDisabled();
-        const count = await page.locator("#step-progress button").count();
-        for (let i = 0; i < count; i++) {
-          await expect(
-            page.locator("#step-progress button").nth(i),
-          ).toHaveAttribute("aria-current", "step");
-          await expect(page.locator("#step-title")).not.toBeEmpty();
-          await page.locator("#step-image").evaluate((i) => i.decode());
-          if (i === 0) {
-            await page.locator("#zoom-step").click();
-            await expect(page.locator("#image-dialog")).toBeVisible();
-            await page.keyboard.press("Escape");
-            await expect(page.locator("#guide-dialog")).toBeVisible();
-            await expect(page.locator("#zoom-step")).toBeFocused();
+        for (const topic of feature.topics) {
+          if (!(await page.locator("#guide-topics").isVisible()))
+            await page.locator("#toggle-topics").click();
+          await page
+            .locator("#guide-topics button")
+            .filter({ hasText: topic.title })
+            .click();
+          await expect(page.locator("#topic-title")).toHaveText(topic.title);
+          await expect(page.locator("#previous-step")).toBeDisabled();
+          if (topic.id === "choose")
+            await expect(page.locator("#type-comparison article")).toHaveCount(
+              3,
+            );
+          for (let i = 0; i < topic.steps.length; i++) {
+            await expect(page.locator("#step-title")).toHaveText(
+              topic.steps[i].title,
+            );
+            await expect(
+              page.locator("#step-progress button").nth(i),
+            ).toHaveAttribute("aria-current", "step");
+            await page
+              .locator("#step-image")
+              .evaluate((image) => image.decode());
+            if (i === 0) {
+              await page.locator("#zoom-step").click();
+              await expect(page.locator("#image-dialog")).toBeVisible();
+              await page.keyboard.press("Escape");
+              await expect(page.locator("#zoom-step")).toBeFocused();
+            }
+            if (i < topic.steps.length - 1)
+              await page.locator("#next-step").click();
+            checks++;
           }
           await page.locator("#next-step").click();
-          checks++;
+          await expect(
+            page.locator("#guide-topics button[aria-current]"),
+          ).toBeFocused();
+          await expect(page.locator("#guide-dialog")).toBeVisible();
+          if (
+            await page
+              .locator("#guide-dialog")
+              .evaluate((el) => el.scrollWidth > el.clientWidth + 1)
+          )
+            throw Error("Guide overflow");
         }
-        await expect(page.locator("#guide-dialog")).not.toBeVisible();
+        if (feature.id === "collections") {
+          if (!(await page.locator("#guide-topics").isVisible()))
+            await page.locator("#toggle-topics").click();
+          await page.locator("#guide-topics button").first().click();
+          await page
+            .locator("#guide-dialog")
+            .screenshot({
+              path: root + `/.preview/topics-${lang}-${width}.png`,
+            });
+        }
+        await page.keyboard.press("Escape");
         await expect(trigger).toBeFocused();
       }
-      await page.locator(".card-foot [data-guide=sessions]").click();
-      await page.locator("#next-step").click();
-      await page.locator("#previous-step").click();
-      await expect(page.locator("#previous-step")).toBeDisabled();
-      await page.keyboard.press("Escape");
       await expect(page.locator("body")).not.toHaveClass(/modal-open/);
       checks++;
       await page.locator(".faq summary").first().click();

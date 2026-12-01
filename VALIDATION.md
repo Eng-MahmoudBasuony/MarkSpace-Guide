@@ -38,3 +38,11 @@ Automatic refresh verification on December 1, 2026:
 - Push-triggered store check: https://github.com/Eng-MahmoudBasuony/MarkSpace-Guide/actions/runs/46570579595 — succeeded.
 - Manual end-to-end refresh, including the explicit Pages build request: https://github.com/Eng-MahmoudBasuony/MarkSpace-Guide/actions/runs/46571046259 — succeeded.
 - Both live language pages display 0.29.2, matching the published-channel metadata and public store listing. No private-source release number is exposed as published.
+
+## Task-based illustrated guides — December 1, 2026
+
+- Each feature is split into independently selectable topics. Desktop uses a side menu; mobile uses an expandable Guide topics menu. Changing a topic resets its short step sequence, and completing it returns focus to the topic menu.
+- Bookmarks begins with Folder / Link / Sticky note comparison and English sample examples. Separate topics cover creation, editing, moving, folder covers and deletion; direct carousel actions still open the matching creation form.
+- Ten new screenshots were captured from the preserved 0.29.2 store distribution in a disposable browser profile, using synthetic English examples and the approved landscape. No user bookmarks, account or API key was used. The private application source is unchanged.
+- All 335 browser interaction checks passed in Arabic/English at 360/768/1440 widths: every topic/step/image, zoom, keyboard focus and Escape, carousel, FAQ, old direct links, no horizontal overflow, native no-script and content-failure fallback. Five published-version parser tests also passed.
+- Generated HTML/content rebuilt successfully; existing release metadata and updater remain unchanged. These documentation checks do not assert live Google synchronization or provider-key eligibility.

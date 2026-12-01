@@ -49,4 +49,4 @@ Built with TypeScript, React, WXT, Manifest V3 and Zustand; optional sync uses G
 
 ## Illustrated guides
 
-The guide includes a manual feature carousel, six numbered feature cards and step-by-step screenshot walkthroughs, with image enlargement and Arabic/English support. Read [validation and limits](VALIDATION.md) and [publishing instructions](PUBLISHING.md).
+The guide includes a manual feature carousel, six numbered feature cards and task-based screenshot guides with a desktop topic sidebar, a mobile topic menu, image enlargement and Arabic/English support. Read [validation and limits](VALIDATION.md) and [publishing instructions](PUBLISHING.md).

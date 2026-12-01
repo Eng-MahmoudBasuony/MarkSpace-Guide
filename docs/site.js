@@ -8,6 +8,7 @@
   let content;
   let slideIndex = 0;
   let activeGuide;
+  let activeTopic;
   let stepIndex = 0;
   let returnFocus;
 
@@ -71,15 +72,16 @@
     if (focusTab) byId(`slide-tab-${slideIndex}`).focus();
   }
   function renderStep() {
-    const step = activeGuide.steps[stepIndex];
-    const last = stepIndex === activeGuide.steps.length - 1;
+    const step = activeTopic.steps[stepIndex];
+    setText("topic-title", activeTopic.title);
+    const last = stepIndex === activeTopic.steps.length - 1;
     const ui = content.ui;
     setText("guide-breadcrumb", `${ui.how} / ${activeGuide.title}`);
     setText("guide-title", activeGuide.title);
     setText("guide-intro", activeGuide.intro);
     setText(
       "step-count",
-      `${formatNumber(stepIndex + 1)} ${ui.of} ${formatNumber(activeGuide.steps.length)}`,
+      `${formatNumber(stepIndex + 1)} ${ui.of} ${formatNumber(activeTopic.steps.length)}`,
     );
     setText("step-title", step.title);
     setText("step-text", step.text);
@@ -125,7 +127,7 @@
     }
     const progress = byId("step-progress");
     progress.replaceChildren(
-      ...activeGuide.steps.map((item, i) => {
+      ...activeTopic.steps.map((item, i) => {
         const button = document.createElement("button");
         button.type = "button";
         button.setAttribute(
@@ -141,16 +143,74 @@
     byId("previous-step").disabled = stepIndex === 0;
     setText(
       "next-step",
-      last ? ui.done : `${ui.next} ${language === "ar" ? "←" : "→"}`,
+      last ? ui.topicDone : `${ui.next} ${language === "ar" ? "←" : "→"}`,
     );
-    setText("next-hint", last ? "" : activeGuide.steps[stepIndex + 1].title);
+    setText("next-hint", last ? "" : activeTopic.steps[stepIndex + 1].title);
   }
   function goToStep(index) {
-    stepIndex = Math.max(0, Math.min(index, activeGuide.steps.length - 1));
+    stepIndex = Math.max(0, Math.min(index, activeTopic.steps.length - 1));
     renderStep();
     document.querySelector(".guide-scroll").scrollTop = 0;
     byId("step-title").tabIndex = -1;
     byId("step-title").focus({ preventScroll: true });
+  }
+  function showTopics(focus = false) {
+    byId("guide-topics").classList.add("expanded");
+    byId("toggle-topics").setAttribute("aria-expanded", "true");
+    if (focus)
+      byId("guide-topics").querySelector('[aria-current="page"]')?.focus();
+  }
+  function selectTopic(topic, focus = true) {
+    activeTopic = topic;
+    stepIndex = 0;
+    byId("guide-topics").replaceChildren(
+      ...activeGuide.topics.map((item) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = item.title;
+        if (item.id === topic.id) button.setAttribute("aria-current", "page");
+        button.addEventListener("click", () => selectTopic(item));
+        return button;
+      }),
+    );
+    byId("guide-topics").classList.remove("expanded");
+    byId("toggle-topics").setAttribute("aria-expanded", "false");
+    renderStep();
+    document.querySelector(".guide-scroll").scrollTop = 0;
+    if (focus) byId("topic-title").focus({ preventScroll: true });
+    const comparison = byId("type-comparison");
+    comparison.hidden = topic.id !== "choose";
+    comparison.replaceChildren();
+    if (!comparison.hidden) {
+      const choices = content.slides.find(
+        (slide) => slide.id === "item-types",
+      ).choices;
+      choices.forEach((choice, index) => {
+        const article = document.createElement("article");
+        const title = document.createElement("h4");
+        title.textContent = choice.title;
+        const text = document.createElement("p");
+        text.textContent = choice.text;
+        const example = document.createElement("bdi");
+        example.textContent = [
+          "Project references",
+          "TypeScript docs",
+          "Today’s tasks",
+        ][index];
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = choice.action;
+        button.addEventListener("click", () =>
+          selectTopic(
+            activeGuide.topics.find(
+              (item) => item.id === ["folder", "link", "note"][index],
+            ),
+          ),
+        );
+        article.append(title, text, example, button);
+        comparison.append(article);
+      });
+    }
   }
   function openGuide(id, trigger, initialStep = 0) {
     activeGuide = content.features.find((feature) => feature.id === id);
@@ -159,11 +219,17 @@
       return;
     }
     returnFocus = trigger;
-    stepIndex = Math.max(
-      0,
-      Math.min(initialStep, activeGuide.steps.length - 1),
-    );
-    renderStep();
+    const directTopic =
+      id === "item-types" && initialStep >= 2
+        ? activeGuide.topics.find(
+            (topic) => topic.id === ["folder", "link", "note"][initialStep - 2],
+          )
+        : null;
+    selectTopic(directTopic || activeGuide.topics[0], false);
+    if (directTopic) {
+      stepIndex = 1;
+      renderStep();
+    }
     guideDialog.showModal();
     document.querySelector(".guide-scroll").scrollTop = 0;
     setBodyLock();
@@ -240,11 +306,15 @@
       },
       { passive: true },
     );
+    byId("toggle-topics").addEventListener("click", () => {
+      const expanded = byId("guide-topics").classList.toggle("expanded");
+      byId("toggle-topics").setAttribute("aria-expanded", String(expanded));
+    });
     byId("previous-step").addEventListener("click", () =>
       goToStep(stepIndex - 1),
     );
     byId("next-step").addEventListener("click", () => {
-      if (stepIndex === activeGuide.steps.length - 1) closeGuide();
+      if (stepIndex === activeTopic.steps.length - 1) showTopics(true);
       else goToStep(stepIndex + 1);
     });
     document
@@ -288,7 +358,7 @@
   async function initialize() {
     try {
       const response = await fetch(
-        `content-${language}.json?v=20261201-item-types`,
+        `content-${language}.json?v=20261201-topic-guides`,
       );
       if (!response.ok) throw new Error("Guide content unavailable");
       content = await response.json();
