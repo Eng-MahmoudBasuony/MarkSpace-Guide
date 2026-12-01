@@ -1,0 +1,282 @@
+/* Shared, dependency-free controls for the bilingual guide. */
+(() => {
+  "use strict";
+  const language = document.documentElement.lang;
+  const byId = (id) => document.getElementById(id);
+  const guideDialog = byId("guide-dialog");
+  const imageDialog = byId("image-dialog");
+  let content;
+  let slideIndex = 0;
+  let activeGuide;
+  let stepIndex = 0;
+  let returnFocus;
+
+  const formatNumber = (value) => new Intl.NumberFormat(language).format(value);
+  const setText = (id, value) => {
+    byId(id).textContent = value;
+  };
+  function setBodyLock() {
+    document.body.classList.toggle(
+      "modal-open",
+      guideDialog.open || imageDialog.open,
+    );
+  }
+  function showFallback(id) {
+    const details = byId(`guide-${id}`);
+    if (!details) return;
+    details.open = true;
+    details.scrollIntoView({ block: "start" });
+  }
+  function updateSlide(index, focusTab = false) {
+    const slides = content.slides;
+    slideIndex = (index + slides.length) % slides.length;
+    const slide = slides[slideIndex];
+    const image = byId("slide-image");
+    image.src = slide.image;
+    image.alt = slide.title;
+    image.parentElement.className = `showcase-screen ${slide.position}`;
+    setText("slide-title", slide.title);
+    setText("slide-text", slide.text);
+    const link = byId("slide-guide");
+    link.dataset.guide = slide.guide;
+    link.href = `#guide-${slide.guide}`;
+    document.querySelector(".slide-count").textContent =
+      `${String(slideIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+    document.querySelectorAll("[data-slide]").forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === slideIndex));
+      tab.tabIndex = i === slideIndex ? 0 : -1;
+    });
+    byId("slide-panel").setAttribute(
+      "aria-labelledby",
+      `slide-tab-${slideIndex}`,
+    );
+    if (focusTab) byId(`slide-tab-${slideIndex}`).focus();
+  }
+  function renderStep() {
+    const step = activeGuide.steps[stepIndex];
+    const last = stepIndex === activeGuide.steps.length - 1;
+    const ui = content.ui;
+    setText("guide-breadcrumb", `${ui.how} / ${activeGuide.title}`);
+    setText("guide-title", activeGuide.title);
+    setText("guide-intro", activeGuide.intro);
+    setText(
+      "step-count",
+      `${formatNumber(stepIndex + 1)} ${ui.of} ${formatNumber(activeGuide.steps.length)}`,
+    );
+    setText("step-title", step.title);
+    setText("step-text", step.text);
+    setText(
+      "step-image-note",
+      activeGuide.id === "sync" ? ui.syncScreenshot : ui.screenshotNote,
+    );
+    setText("guide-extra", activeGuide.extra);
+    byId("guide-extra").hidden = !last;
+    byId("provider-notes").hidden = activeGuide.id !== "backgrounds" || !last;
+    const image = byId("step-image");
+    // Show the relevant region at a readable size; enlargement keeps the full screenshot.
+    const cropHeight = 62.5;
+    const centerY = step.focus ? step.focus[1] + step.focus[3] / 2 : 50;
+    const cropTop = Math.min(
+      100 - cropHeight,
+      Math.max(0, centerY - cropHeight / 2),
+    );
+    image.style.top = `${(-cropTop / cropHeight) * 100}%`;
+    image.src = step.image;
+    image.alt = `${step.title}. ${step.text}`;
+    const focus = byId("focus-box");
+    focus.hidden = !step.focus;
+    if (step.focus) {
+      const [x, y, width, height] = step.focus;
+      Object.assign(focus.style, {
+        left: `${Math.max(0, x - 0.4)}%`,
+        top: `${Math.max(0, ((y - cropTop - 0.6) / cropHeight) * 100)}%`,
+        width: `${Math.min(100 - x, width + 0.8)}%`,
+        height: `${(Math.min(100 - y, height + 1.2) / cropHeight) * 100}%`,
+      });
+      setText("focus-number", formatNumber(stepIndex + 1));
+    }
+    const callout = byId("focus-callout");
+    callout.hidden = !step.focus || step.focus[2] > 25 || step.focus[3] > 20;
+    if (!callout.hidden) {
+      const [x, y, width, height] = step.focus;
+      callout.textContent = step.title;
+      Object.assign(callout.style, {
+        left: `${Math.min(65, Math.max(3, x))}%`,
+        top: `${Math.min(78, ((y - cropTop + height + 5) / cropHeight) * 100)}%`,
+      });
+    }
+    const progress = byId("step-progress");
+    progress.replaceChildren(
+      ...activeGuide.steps.map((item, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute(
+          "aria-label",
+          `${ui.step} ${formatNumber(i + 1)}: ${item.title}`,
+        );
+        if (i === stepIndex) button.setAttribute("aria-current", "step");
+        if (i < stepIndex) button.className = "completed";
+        button.addEventListener("click", () => goToStep(i));
+        return button;
+      }),
+    );
+    byId("previous-step").disabled = stepIndex === 0;
+    setText(
+      "next-step",
+      last ? ui.done : `${ui.next} ${language === "ar" ? "←" : "→"}`,
+    );
+    setText("next-hint", last ? "" : activeGuide.steps[stepIndex + 1].title);
+  }
+  function goToStep(index) {
+    stepIndex = Math.max(0, Math.min(index, activeGuide.steps.length - 1));
+    renderStep();
+    document.querySelector(".guide-scroll").scrollTop = 0;
+    byId("step-title").tabIndex = -1;
+    byId("step-title").focus({ preventScroll: true });
+  }
+  function openGuide(id, trigger) {
+    activeGuide = content.features.find((feature) => feature.id === id);
+    if (!activeGuide || typeof guideDialog.showModal !== "function") {
+      showFallback(id);
+      return;
+    }
+    returnFocus = trigger;
+    stepIndex = 0;
+    renderStep();
+    guideDialog.showModal();
+    document.querySelector(".guide-scroll").scrollTop = 0;
+    setBodyLock();
+    document.querySelector(".close-guide").focus();
+  }
+  function closeGuide() {
+    guideDialog.close();
+  }
+  function zoomImage() {
+    const current = byId("step-image");
+    byId("enlarged-image").src = current.src;
+    byId("enlarged-image").alt = current.alt;
+    if (typeof imageDialog.showModal === "function") {
+      imageDialog.showModal();
+      setBodyLock();
+    } else window.open(current.src, "_blank", "noopener");
+  }
+  function installControls() {
+    document.documentElement.classList.add("js-ready");
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-guide]");
+      if (!trigger) return;
+      event.preventDefault();
+      openGuide(trigger.dataset.guide, trigger);
+    });
+    document.querySelectorAll("[data-slide]").forEach((tab) => {
+      tab.addEventListener("click", () =>
+        updateSlide(Number(tab.dataset.slide)),
+      );
+      tab.addEventListener("keydown", (event) => {
+        let index;
+        if (event.key === "Home") index = 0;
+        else if (event.key === "End") index = content.slides.length - 1;
+        else if (event.key === "ArrowRight")
+          index = slideIndex + (language === "ar" ? -1 : 1);
+        else if (event.key === "ArrowLeft")
+          index = slideIndex + (language === "ar" ? 1 : -1);
+        if (index === undefined) return;
+        event.preventDefault();
+        updateSlide(index, true);
+      });
+    });
+    document
+      .querySelector(".slide-arrow.previous")
+      .addEventListener("click", () => updateSlide(slideIndex - 1));
+    document
+      .querySelector(".slide-arrow.next")
+      .addEventListener("click", () => updateSlide(slideIndex + 1));
+    const screen = document.querySelector(".showcase-screen");
+    let touchStart;
+    screen.addEventListener(
+      "touchstart",
+      (event) => {
+        touchStart = {
+          x: event.touches[0].clientX,
+          y: event.touches[0].clientY,
+        };
+      },
+      { passive: true },
+    );
+    screen.addEventListener(
+      "touchend",
+      (event) => {
+        if (!touchStart) return;
+        const dx = event.changedTouches[0].clientX - touchStart.x;
+        const dy = event.changedTouches[0].clientY - touchStart.y;
+        touchStart = null;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5)
+          updateSlide(slideIndex + (dx < 0 ? 1 : -1));
+      },
+      { passive: true },
+    );
+    byId("previous-step").addEventListener("click", () =>
+      goToStep(stepIndex - 1),
+    );
+    byId("next-step").addEventListener("click", () => {
+      if (stepIndex === activeGuide.steps.length - 1) closeGuide();
+      else goToStep(stepIndex + 1);
+    });
+    document
+      .querySelector(".close-guide")
+      .addEventListener("click", closeGuide);
+    byId("zoom-step").addEventListener("click", zoomImage);
+    document
+      .querySelector(".close-image")
+      .addEventListener("click", () => imageDialog.close());
+    guideDialog.addEventListener("close", () => {
+      setBodyLock();
+      returnFocus?.focus({ preventScroll: true });
+    });
+    imageDialog.addEventListener("close", () => {
+      setBodyLock();
+      byId("zoom-step").focus({ preventScroll: true });
+    });
+    [guideDialog, imageDialog].forEach((dialog) =>
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+          const box = dialog.getBoundingClientRect();
+          if (
+            event.clientX < box.left ||
+            event.clientX > box.right ||
+            event.clientY < box.top ||
+            event.clientY > box.bottom
+          )
+            dialog.close();
+        }
+      }),
+    );
+    const id = location.hash.replace("#guide-", "");
+    if (location.hash.startsWith("#guide-"))
+      openGuide(id, document.querySelector(`[data-guide="${CSS.escape(id)}"]`));
+    else if (location.hash === "#backgrounds" || location.hash === "#sync")
+      openGuide(
+        location.hash.slice(1),
+        document.querySelector(`[data-guide="${location.hash.slice(1)}"]`),
+      );
+  }
+  async function initialize() {
+    try {
+      const response = await fetch(`content-${language}.json?v=20261201`);
+      if (!response.ok) throw new Error("Guide content unavailable");
+      content = await response.json();
+      installControls();
+    } catch {
+      // Native links, details and complete text guides remain available without JavaScript.
+      const warning = document.createElement("p");
+      warning.className = "load-warning";
+      warning.setAttribute("role", "status");
+      warning.textContent =
+        language === "ar"
+          ? "تعذّر تحميل العرض التفاعلي. الشرح الكامل بالصور متاح أسفل الصفحة."
+          : "The interactive view could not load. Full illustrated guides are available below.";
+      document.querySelector(".fallback-guides").prepend(warning);
+    }
+  }
+  initialize();
+})();

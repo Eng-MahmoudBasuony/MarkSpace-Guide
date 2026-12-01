@@ -1,0 +1,142 @@
+"""Build the two static guide pages from shared bilingual content."""
+from pathlib import Path
+from html import escape
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / 'docs'
+STORE = 'https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa'
+
+def pair(ar,en): return {'ar':ar,'en':en}
+def step(ar,en,image,focus=None): return {'title':pair(ar[0],en[0]),'text':pair(ar[1],en[1]),'image':image,'focus':focus}
+
+FEATURES = [
+ {'id':'collections','title':pair('نظّم روابط كل مشروع','Keep each project’s links together'), 'text':pair('اجمع المراجع والأدوات في مجلدات، واستخدم أسماء وأغلفة تساعدك تميّزها بسرعة.','Group references and tools in folders, with names and covers that are easy to recognize.'),'short':pair('تنظيم الروابط','Bookmarks'),'image':'workspace','position':'collections','intro':pair('اعمل مجلد لكل مشروع أو موضوع، وخلّي الروابط المرتبطة بيه في مكان واحد.','Create a folder for each project or topic and keep its useful links together.'), 'steps':[
+ step(('افتح إضافة جديد','من قسم المجموعات والعلامات، اضغط «إضافة جديد» ثم اختار «مجلد».'),('Add a folder','In Collections & bookmarks, choose Add new, then Folder.'),'add-menu'),
+ step(('سمّي المجلد واختار مكانه','اكتب اسمًا واضحًا، وحدّد مكان الحفظ، ثم اضغط «إنشاء مجلد».'),('Name it and choose a location','Enter a clear name, choose where to save it, then select Create folder.'),'create-folder'),
+ step(('أضف الروابط الخاصة بالمشروع','افتح المجلد، ثم استخدم «إضافة جديد» لإضافة روابطك. تقدر تعدّل العناصر من قائمة ⋯.'),('Add your project links','Open the folder and use Add new to save links inside it. Use the ⋯ menu to edit an item.'),'workspace')],
+ 'extra':pair('التغييرات بتتحفظ في علامات Chrome. راجع اسم المجلد قبل حذف أي محتوى.','Changes are saved in Chrome bookmarks. Check the folder name before deleting any content.')},
+ {'id':'quick','title':pair('افتح مواقعك اليومية بسرعة','Keep everyday sites close'), 'text':pair('ثبّت المواقع اللي بتستخدمها باستمرار في الوصول السريع، وقسّمها لمجموعات حسب احتياجك.','Pin the sites you use often and organize them into Quick Access groups.'),'short':pair('الوصول السريع','Quick Access'),'image':'workspace','position':'quick','intro':pair('اختار علامات محفوظة بالفعل أو أضف رابطًا جديدًا. التثبيت بيسهّل الوصول للرابط من غير ما ينقله.','Choose existing bookmarks or create a new link. Pinning gives you a shortcut without moving the bookmark.'),'steps':[
+ step(('افتح إضافة الوصول السريع','اضغط «إضافة جديد» بجانب قسم الوصول السريع.'),('Open the Quick Access picker','Select Add new beside Quick access.'),'workspace',[6,25,88,8]),
+ step(('اختار رابطًا أو أنشئ واحدًا','ابحث في علاماتك واختار الرابط، أو اضغط «إنشاء رابط وتثبيته» لإضافة موقع جديد.'),('Choose a bookmark or create a link','Find a saved bookmark and select it, or choose Create and pin a link to add a website.'),'quick-picker'),
+ step(('ارجع للوصول السريع','الرابط المثبّت يظهر ضمن المجموعة الحالية. استخدم ＋ لإنشاء مجموعة، أو قائمة العنصر لإزالته من الوصول السريع.'),('Find it in Quick Access','Your pin appears in the selected group. Use ＋ to create a group, or the item menu to remove a pin.'),'workspace',[6,25,88,18])],
+ 'extra':pair('إزالة التثبيت أو حذف مجموعة الوصول السريع لا يحذف العلامة الأصلية. ترتيب كل مجموعة مستقل.','Removing a pin or deleting a Quick Access group does not delete its original bookmark. Each group has its own order.')},
+ {'id':'sessions','title':pair('احفظ تبويباتك وارجع لها لاحقًا','Save tabs and return to them later'), 'text':pair('احفظ تبويبات مشروع أو مهمة في جلسة واحدة، وافتحها تاني وقت ما تكمل.','Save the tabs for a project or task as a session and reopen them when you’re ready.'),'short':pair('جلسات العمل','Work sessions'),'image':'sessions','position':'sessions','intro':pair('بتجهّز لمشروع جديد؟ احفظ تبويبات التصميم والمراجع ولوحة المهام باسم المشروع.','Starting a project? Keep its design files, references and task board in a named session.'),'steps':[
+ step(('افتح جلسات العمل','اضغط «جلسات العمل» من الشريط العلوي. هتظهر الجلسات المحفوظة وزر حفظ التبويبات الحالية.'),('Open Work sessions','Select Work sessions in the top bar to see saved sessions and the Save current tabs button.'),'workspace'),
+ step(('ابدأ حفظ التبويبات','اضغط «حفظ التبويبات الحالية». وافق على إذن قراءة التبويبات لو Chrome طلبه؛ الإذن مطلوب للحفظ.'),('Capture your tabs','Select Save current tabs. If Chrome asks, allow access to tabs so the extension can read them.'),'sessions'),
+ step(('سمّي الجلسة واختار التبويبات','اكتب اسم المشروع، وحدّد التبويبات اللي محتاجها، ثم اضغط «حفظ الجلسة». التبويبات الأصلية بتفضل مفتوحة.'),('Name the session and select tabs','Enter your project’s name, select the tabs to keep, then choose Save session. Your original tabs stay open.'),'session-capture'),
+ step(('راجع الجلسة وافتح اللي تحتاجه','من الجلسة المحفوظة اضغط «مراجعة وفتح»، وحدّد التبويبات ثم «فتح التبويبات المحددة». تقدر تتجنب المواقع المفتوحة بالفعل.'),('Review and reopen your session','Choose Review and open on a saved session, select its tabs, then Open selected tabs. You can skip websites that are already open.'),'session-review')],
+ 'extra':pair('الجلسات محفوظة حتى بعد فتحها. لو بتزامنها، حدّث الأجهزة المتصلة إلى إصدار يدعم الجلسات (0.29.0 أو أحدث).','Opening a session does not delete it. To sync sessions, connected devices need version 0.29.0 or later.')},
+ {'id':'search','title':pair('اعثر على الرابط اللي تحتاجه','Find the link you need'), 'text':pair('ابحث باسم الموقع أو المجلد، أو استخدم Ctrl / ⌘ K للوصول للبحث مباشرة.','Search by website or folder name, or open search directly with Ctrl / ⌘ K.'),'short':pair('البحث','Search'),'image':'search','position':'search','intro':pair('مش محتاج تفتكر مكان كل رابط. اكتب جزءًا من اسمه أو عنوانه وراجع النتائج.','You don’t need to remember where every link lives. Type part of a name or address and check the results.'),'steps':[
+ step(('افتح البحث','اضغط Ctrl / ⌘ K، أو زر الاختصار داخل مربع البحث.'),('Open bookmark search','Press Ctrl / ⌘ K, or select the shortcut inside the search box.'),'workspace',[25,12,50,7]),
+ step(('اكتب اسم الموقع أو المجلد','اكتب مثلًا GitHub. النتائج بتعرض اسم العنصر ومساره، عشان تميّز الروابط المتشابهة.'),('Type a website or folder name','Try GitHub. Results include each item’s path so you can tell similar links apart.'),'search-results'),
+ step(('اختار النتيجة المناسبة','استخدم الأسهم للتنقل وEnter للفتح، أو اضغط النتيجة. اضغط Esc لو عاوز ترجع بدون اختيار.'),('Choose a result','Use the arrow keys and Enter, or select a result. Press Esc to leave search without opening anything.'),'search')],
+ 'extra':pair('ده بحث في العلامات المحفوظة. تقدر تستخدم محركات بحث الويب من المربع الرئيسي كمان.','This searches saved bookmarks. Web search engines are also available in the main search box.')},
+ {'id':'backgrounds','title':pair('اختار شكل مساحة عملك','Make the workspace your own'), 'text':pair('غيّر الخلفية والثيم وأغلفة المجلدات، واستخدم صورك من جهازك.','Choose a background, theme and folder covers, including your own images.'),'short':pair('الخلفيات','Backgrounds'),'image':'workspace','position':'backgrounds','intro':pair('ابدأ بصورة من جهازك؛ تغيير الخلفية مش محتاج حساب أو مفتاح API.','Start with an image from your device. Changing the background needs no account or API key.'),'steps':[
+ step(('افتح إعدادات الخلفيات','من أيقونة الترس افتح الإعدادات، ثم اختار «الخلفيات».'),('Open Background settings','Use the gear icon to open Settings, then choose Backgrounds.'),'workspace',[2,1,3,5]),
+ step(('ارفع صورة من جهازك','من «رفع صورة الخلفية» اختار PNG أو JPEG أو WebP بحجم أقل من 2 MB.'),('Upload an image','Under Upload background image, choose a PNG, JPEG or WebP file smaller than 2 MB.'),'backgrounds'),
+ step(('اضبط الصورة على راحتك','جرّب السطوع والتعتيم والضبابية، أو اختار مظهرًا جاهزًا. التغيير بيتحفظ تلقائيًا.'),('Adjust the look','Try brightness, dimming and blur, or choose a preset. Changes save automatically.'),'backgrounds'),
+ step(('المكتبة اختيارية','لو عندك مفتاح Pexels صالح ومسموح لاستخدامك، افتح «تصفّح الخلفيات»، أضف المفتاح واحفظه. راجع ملاحظات الخدمة تحت الشرح.'),('Use the optional photo library','If you have an eligible, valid Pexels key, open Browse backgrounds, enter the key and save it. Read the provider notes below.'),'pexels')],
+ 'extra':pair('لا تشارك مفتاحك أو ملفات النسخ الكاملة. قد تتضمن النسخ والمزامنة المفتاح المحفوظ.','Do not share your key or full backup files. Full backups and sync may include the saved key.')},
+ {'id':'sync','title':pair('كمّل على جهازك التاني','Continue on another device'), 'text':pair('اربط Google Drive اختياريًا لمزامنة روابطك وإعداداتك بين أجهزتك.','Optionally connect Google Drive to sync bookmarks and settings across devices.'),'short':pair('المزامنة','Sync'),'image':'sync','position':'sync','intro':pair('استخدم نفس حساب Google على الأجهزة اللي عاوز تزامنها. الاستخدام المحلي يفضل متاح بدون حساب.','Use the same Google account on the devices you want to sync. Local use remains available without an account.'),'steps':[
+ step(('افتح التخزين والمزامنة','من الإعدادات اختار «التخزين والمزامنة»، ثم اربط Google Drive بالحساب المناسب.'),('Connect Google Drive','In Settings, choose Storage & sync and connect the Google account you want to use.'),'sync'),
+ step(('ابدأ أول مزامنة','بعد الربط اضغط «مزامنة الآن». الدورة تقرأ Drive وتدمج التغييرات المستقلة، ثم تطبّق النتيجة محليًا وترفعها.'),('Start the first sync','Once connected, select Sync now. The cycle reads Drive, merges independent changes, applies the result locally, then uploads it.'),'sync'),
+ step(('اختار المدة وراجع أي تنبيه','مزامنة الآن تفعّل التلقائي أيضًا. اختار المدة لكل جهاز. عند وجود تعارض محتاج اختيار، راجع التنبيه قبل اعتماد النسخة.'),('Set an interval and check any alerts','Sync now also enables automatic sync. Choose an interval for each device. If a conflict needs a decision, review it before choosing a version.'),'sync')],
+ 'extra':pair('الصور هنا بتوضح مكان الإعداد فقط بدون حساب متصل. Chrome لازم يكون شغال للمزامنة المجدولة؛ الإنترنت والسكون وتسجيل الدخول ممكن يأخروها. اختيار نسخة لحل تعارض قد يستبدل المحتوى المتعارض.','Screenshots show where to connect, without a signed-in account. Chrome must be running for scheduled sync. Connectivity, sleep and sign-in can delay it. Resolving a conflict may replace conflicting content.')}
+]
+
+UI = {
+ 'brandline':pair('روابطك وأدواتك اليومية، في مكان واحد.','Your links and everyday tools, in one place.'),
+ 'title':pair('وقت أقل في البحث.<br>وتركيز أكبر على شغلك.','Less time searching.<br>More focus on your work.'),
+ 'intro':pair('نظّم روابطك في مجموعات، وافتح مواقعك المتكررة بسرعة، واحفظ تبويبات كل مشروع للرجوع لها لاحقًا. MarkSpace يحوّل التبويب الجديد إلى مساحة عمل تختار شكلها بنفسك.','Organize links into groups, keep frequent sites close, and save project tabs for later. MarkSpace turns a new tab into a workspace you can make your own.'),
+ 'install':pair('أضف إلى Chrome مجانًا ↗','Add to Chrome — free ↗'), 'installshort':pair('ثبّت مجانًا ↗','Install free ↗'),
+ 'explore':pair('شوف إزاي تستخدمها ↓','See how it works ↓'),
+ 'trust':pair('مجانية · تدعم العربية والإنجليزية · الاستخدام المحلي لا يحتاج حسابًا','Free to use · Arabic & English · Local use needs no account'),
+ 'features':pair('مميزات MarkSpace','MarkSpace features'), 'featuresTitle':pair('روابطك جاهزة وقت ما تحتاجها.','Your links, ready when you need them.'),
+ 'featuresIntro':pair('اختار ميزة وشوف طريقة استخدامها خطوة بخطوة بالصور.','Choose a feature for a step-by-step visual guide.'),
+ 'how':pair('طريقة الاستخدام','How to use it'), 'start':pair('ابدأ الاستخدام','Getting started'),
+ 'startTitle':pair('ابدأ بروابطك اللي بتستخدمها كل يوم.','Start with the sites you use every day.'),
+ 'faq':pair('أسئلة شائعة','Questions'), 'faqTitle':pair('أسئلة قبل ما تبدأ؟','A few questions before you start?'),
+ 'cta':pair('ابدأ بتنظيم المواقع اللي بترجع لها كل يوم.','Bring the sites you keep coming back to together.'),
+ 'copyright':pair('جميع الحقوق محفوظة.','All rights reserved.'), 'creator':pair('تطوير وتصميم','Created by'),
+ 'support':pair('الدعم والتواصل ↗','Support & contact ↗'), 'privacy':pair('سياسة الخصوصية ↗','Privacy policy ↗'),
+ 'guide':pair('دليل الاستخدام','User guide'), 'links':pair('روابط مفيدة','Useful links'),
+ 'free':pair('مجانية للاستخدام','Free to use'), 'close':pair('إغلاق','Close'),
+ 'next':pair('التالي','Next'), 'previous':pair('السابق','Previous'), 'done':pair('رجوع للمميزات','Back to features'),
+ 'step':pair('الخطوة','Step'), 'of':pair('من','of'),
+ 'zoom':pair('تكبير الصورة','Enlarge image'), 'zoomHint':pair('اضغط الصورة لتكبيرها','Select the image to enlarge it'),
+ 'screenshotNote':pair('صور من الإضافة ببيانات تجريبية؛ بدون حساب متصل أو مفتاح حقيقي.','Screenshots use sample data, with no connected account or real API key.'),
+ 'syncScreenshot':pair('صورة إرشادية لمكان ربط الحساب، وليست نتيجة مزامنة فعلية.','A guide to where you connect an account, not a live sync result.'),
+ 'skip':pair('انتقل للمحتوى','Skip to content'), 'featurePrev':pair('الميزة السابقة','Previous feature'), 'featureNext':pair('الميزة التالية','Next feature')
+}
+FAQ = [
+ pair(('هل الإضافة مجانية؟','نعم، الاستخدام المحلي مجاني ومش محتاج حساب. مزامنة Drive اختيارية وبتستخدم مساحة حسابك وحدوده. مكتبة الصور اختيارية كمان.'),('Is MarkSpace free?','Yes. Local use is free and needs no account. Optional Drive sync uses your account’s storage and limits. The photo library is optional too.')),
+ pair(('هل أحتاج حسابًا أو مفتاح API؟','لا للاستخدام المحلي أو رفع صورة من جهازك. حساب Google مطلوب لو اخترت مزامنة Drive، ومفتاح Pexels مطلوب فقط للمكتبة الخاصة به.'),('Do I need an account or API key?','Not for local use or uploading your own background. A Google account is needed for optional Drive sync, and a Pexels key only for its photo library.')),
+ pair(('إيه اللي بيتزامن بين أجهزتي؟','العلامات والمجلدات والإعدادات والخلفيات المختارة والجلسات ومجموعات الوصول السريع في الإصدارات الداعمة. المزامنة مجدولة وليست فورية مضمونة، ومزامنة علامات Chrome خدمة منفصلة.'),('What syncs between devices?','Bookmarks, folders, settings, chosen backgrounds, sessions and Quick Access groups in supported versions. Sync runs on a schedule, not a guaranteed instant update. Chrome bookmark sync is a separate service.')),
+ pair(('أين بياناتي؟','علاماتك محفوظة في Chrome، وتفضيلاتك على جهازك. عند تفعيل Drive، تُزامن البيانات مع حسابك. راجع سياسة الخصوصية قبل الربط.'),('Where is my data?','Bookmarks live in Chrome and preferences on your device. When you enable Drive, sync uses your Google account. Read the privacy policy before connecting.')),
+ pair(('كيف أحفظ نسخة أو أستعيدها؟','من الإعدادات افتح «الاستيراد والتصدير». صدّر نسخة قبل نقل بيانات مهمة، وعند الاستيراد راجع المعاينة قبل التطبيق. النسخ الكاملة قد تتضمن صورًا وصوتًا وموقع الصلاة ومفتاح Pexels؛ احتفظ بها في مكان خاص.'),('How do I back up or restore?','Open Import & export in Settings. Export before moving important data; review the preview before applying an import. Full backups may contain images, audio, prayer location and a Pexels key. Keep them private.')),
+ pair(('هل كود الإضافة منشور هنا؟','الموقع ده دليل استخدام وصور فقط. سورس تطبيق MarkSpace خاص، والمجانية لا تعني إن كود التطبيق متاح.'),('Is the application source public?','This site contains the user guide and screenshots. MarkSpace application source is private. Free to use does not mean open source.')),
+ pair(('كيف أبلغ عن مشكلة؟','من رابط الدعم اذكر إصدار الإضافة، والخطوات، ورسالة الخطأ. امسح البريد والمفاتيح وأي بيانات شخصية من الصور قبل إرسالها، ولا ترسل ملفات النسخ الكاملة.'),('How can I report an issue?','Use the support link with your extension version, steps and error message. Remove emails, keys and personal data from screenshots. Do not send full backup files.'))
+]
+START = [pair(('ثبّت الإضافة','أضف MarkSpace من متجر Chrome، وافتح تبويبًا جديدًا.'),('Install MarkSpace','Add it from the Chrome Web Store and open a new tab.')),pair(('أضف مواقعك الأساسية','حط المواقع المتكررة في الوصول السريع.'),('Add your everyday sites','Pin the sites you use often in Quick Access.')),pair(('نظّم باقي الروابط','اعمل مجموعة لكل مشروع أو موضوع.'),('Organize the rest','Create a folder for each project or topic.'))]
+
+# Keep the dated, detailed provider instructions already reviewed in the guide.
+old_ar = (DOCS/'index.html').read_text()
+old_en = (DOCS/'en.html').read_text()
+provider_cache=ROOT/'scripts/provider-notes.json'
+if not provider_cache.exists():
+ import re
+ notes={}
+ for lang,old in [('ar',old_ar),('en',old_en)]:
+  bg=old[old.index('<section id="backgrounds">'):old.index('<section id="sync">')]
+  notes[lang]=re.search(r'<aside class="notice">[\s\S]*?</aside>',bg).group(0)+re.search(r'<div class="notes">[\s\S]*?</div>',bg).group(0)
+ provider_cache.write_text(json.dumps(notes,ensure_ascii=False,indent=2)+'\n')
+PROVIDER=json.loads(provider_cache.read_text())
+
+for lang in ['ar','en']:
+ tr=lambda key:UI[key][lang]
+ n=lambda i: str(i).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')) if lang=='ar' else str(i)
+ captures=json.loads((DOCS/f'assets/steps/{lang}-captures.json').read_text())
+ def asset(key):
+  if key=='workspace':return f'assets/workspace-photo-{lang}.png'
+  return captures[key]['image']
+ def feature_image(f):return asset(f['image'])
+ slides=['workspace','collections','sessions','backgrounds','sync']
+ # Include a dedicated overview in the carousel, followed by focused feature views.
+ showcase=[{'id':'workspace','short':pair('مساحة العمل','Workspace'),'title':pair('ابدأ يومك وروابطك قدامك','Start the day with your links in reach'),'text':UI['brandline'],'image':'workspace','position':'overview'},*[f for id in slides[1:] for f in FEATURES if f['id']==id]]
+ cards=''.join(f'''<article class="feature-card"><div class="card-copy"><span class="card-number">{n(f'{i:02d}')}</span><h3>{escape(f['title'][lang])}</h3><p>{escape(f['text'][lang])}</p></div><a class="card-picture {f['position']}" href="#guide-{f['id']}" data-guide="{f['id']}" aria-label="{escape(f['title'][lang])}"><img src="{feature_image(f)}" loading="lazy" width="1440" height="960" alt="{escape(f['title'][lang])}"></a><div class="card-foot"><a class="guide-button" href="#guide-{f['id']}" data-guide="{f['id']}">{tr('how')} <span aria-hidden="true">{'←' if lang=='ar' else '→'}</span></a></div></article>''' for i,f in enumerate(FEATURES,1))
+ fallback=''.join(f'''<details id="guide-{f['id']}" class="fallback-guide"><summary>{escape(f['title'][lang])} — {tr('how')}</summary><p>{escape(f['intro'][lang])}</p><ol>{''.join(f'<li><h3>{escape(s["title"][lang])}</h3><p>{escape(s["text"][lang])}</p><a href="{asset(s["image"])}"><img src="{asset(s["image"])}" alt="{escape(s["title"][lang])}" width="1440" height="960" loading="lazy"></a></li>' for s in f['steps'])}</ol><p>{escape(f['extra'][lang])}</p>{PROVIDER[lang] if f['id']=='backgrounds' else ''}</details>''' for f in FEATURES)
+ serialized={'lang':lang,'ui':{k:v[lang] for k,v in UI.items()},'features':[], 'slides':[]}
+ for f in FEATURES:
+  guide={'id':f['id'],'title':f['title'][lang],'intro':f['intro'][lang],'extra':f['extra'][lang],'steps':[]}
+  for s in f['steps']:
+   c=captures.get(s['image'],{})
+   focus=s.get('focus') or c.get('focus')
+   if f['id']=='backgrounds' and s['image']=='workspace' and lang=='en':focus=[95,1,3,5]
+   if s['image']=='backgrounds':focus=None
+   if f['id']=='sessions' and s['image']=='workspace':focus=captures['workspace']['focus']
+   if f['id']=='collections' and s['image']=='workspace':focus=None
+   if s['image']=='sync':focus=None
+   guide['steps'].append({'title':s['title'][lang],'text':s['text'][lang],'image':asset(s['image']),'focus':focus})
+  serialized['features'].append(guide)
+ for f in showcase:
+  serialized['slides'].append({'id':f['id'],'tab':f['short'][lang],'title':f['title'][lang],'text':f['text'][lang],'image':feature_image(f),'position':f['position'],'guide':'quick' if f['id']=='workspace' else f['id']})
+ (DOCS/f'content-{lang}.json').write_text(json.dumps(serialized,ensure_ascii=False,indent=2)+'\n')
+ tabs=''.join(f'<button type="button" role="tab" id="slide-tab-{i}" aria-controls="slide-panel" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}" data-slide="{i}">{escape(f["short"][lang])}</button>' for i,f in enumerate(showcase))
+ first=serialized['slides'][0]
+ html=f'''<!doctype html>
+<html lang="{lang}" dir="{'rtl' if lang=='ar' else 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(UI['intro'][lang],quote=True)}"><title>MarkSpace — {'دليل الاستخدام' if lang=='ar' else 'User guide'}</title><link rel="icon" href="assets/markspace.png"><link rel="stylesheet" href="style.css?v=20261201"><meta property="og:title" content="MarkSpace — {tr('guide')}"><meta property="og:image" content="https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/assets/workspace-photo-{lang}.png"><script src="site.js?v=20261201" defer></script></head><body>
+<a class="skip-link" href="#main">{tr('skip')}</a><header class="topbar"><nav aria-label="{'التنقل الرئيسي' if lang=='ar' else 'Main navigation'}"><a href="#" class="brand"><img src="assets/markspace.png" width="44" height="44" alt=""><span dir="ltr">MarkSpace</span></a><div class="nav-links"><a href="#features">{tr('features')}</a><a href="#start">{tr('start')}</a><a href="#faq">{tr('faq')}</a></div><div class="header-actions"><a class="language" href="{'en.html' if lang=='ar' else 'index.html'}" lang="{'en' if lang=='ar' else 'ar'}">{'English' if lang=='ar' else 'عربي'}</a><a class="button primary small" href="{STORE}">{tr('installshort')}</a></div></nav></header>
+<main id="main"><section class="hero"><h1>{tr('title')}</h1><p class="hero-intro">{tr('intro')}</p><div class="hero-actions"><a class="button primary" href="{STORE}">{tr('install')}</a><a class="button secondary" href="#features">{tr('explore')}</a></div><p class="trust">{tr('trust')}</p>
+<div class="showcase" aria-label="{tr('features')}"><div class="browser-bar" aria-hidden="true"><span>● ● ●</span><span>MarkSpace / New tab</span><span>＋</span></div><div id="slide-panel" role="tabpanel" aria-labelledby="slide-tab-0" tabindex="0"><div class="showcase-screen overview"><img id="slide-image" src="{first['image']}" alt="{escape(first['title'])}" width="1440" height="960" fetchpriority="high"><button class="slide-arrow previous" type="button" aria-label="{tr('featurePrev')}"><span aria-hidden="true">‹</span></button><button class="slide-arrow next" type="button" aria-label="{tr('featureNext')}"><span aria-hidden="true">›</span></button><span class="slide-count" dir="ltr" aria-live="polite">01 / 05</span></div></div><div class="showcase-tabs" role="tablist" aria-label="{tr('features')}">{tabs}</div><div class="showcase-description"><div><h2 id="slide-title">{escape(first['title'])}</h2><p id="slide-text">{escape(first['text'])}</p></div><a id="slide-guide" class="button dark" href="#guide-quick" data-guide="quick">{tr('how')} {'←' if lang=='ar' else '→'}</a></div></div><p class="image-note">{tr('screenshotNote')}</p></section>
+<section id="features"><div class="section-heading"><p class="section-label">{tr('features')}</p><h2>{tr('featuresTitle')}</h2><p>{tr('featuresIntro')}</p></div><div class="feature-grid">{cards}</div></section>
+<section id="start"><div class="section-heading"><p class="section-label">{tr('start')}</p><h2>{tr('startTitle')}</h2></div><ol class="start-steps">{''.join(f'<li><span class="number">{n(i)}</span><h3>{escape(s[lang][0])}</h3><p>{escape(s[lang][1])}</p></li>' for i,s in enumerate(START,1))}</ol></section>
+<section id="faq"><div class="section-heading"><h2>{tr('faqTitle')}</h2></div><div class="faq">{''.join(f'<details><summary>{escape(f[lang][0])}</summary><p>{escape(f[lang][1])}</p></details>' for f in FAQ)}</div></section>
+<section class="cta"><h2>{tr('cta')}</h2><a class="button primary" href="{STORE}">{tr('install')}</a></section>
+<section class="fallback-guides" aria-label="{tr('guide')}">{fallback}</section>
+<footer class="site-footer"><img class="footer-watermark" src="assets/mahmoud-basuony.png" alt="" width="350" height="350" loading="lazy"><div class="footer-main"><div><a class="brand" href="#"><img src="assets/markspace.png" width="44" height="44" alt=""><span dir="ltr">MarkSpace</span></a><p>{tr('brandline')}</p><div class="footer-links"><a href="#features">{tr('guide')}</a><a href="https://basuony.com/markspace/">{tr('support')}</a><a href="https://basuony.com/markspace/privacy/">{tr('privacy')}</a></div></div><div class="signature"><img src="assets/mahmoud-basuony.png" alt="Mahmoud Basuony — Software Engineer" width="120" height="120" loading="lazy"><div><small>{tr('creator')}</small><b dir="ltr">Mahmoud Basuony</b></div></div></div><div class="footer-bottom"><span>© 2026 <bdi>Mahmoud Basuony.</bdi> {tr('copyright')}</span><span>MarkSpace · {tr('free')}</span></div></footer></main>
+<dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-header"><span id="guide-breadcrumb"></span><button class="icon-button close-guide" aria-label="{tr('close')}" type="button">×</button></div><div class="guide-scroll"><div class="guide-heading"><h2 id="guide-title"></h2><span id="step-count" class="step-count"></span></div><p id="guide-intro"></p><div id="step-progress" class="step-progress" role="group" aria-label="{tr('step')}"></div><div class="guide-stage"><button id="zoom-step" type="button" aria-label="{tr('zoom')}"><img id="step-image" alt="" width="1440" height="960"><span id="focus-box" aria-hidden="true"><span id="focus-number"></span></span><span id="focus-callout" hidden></span><span class="zoom-label">⊕ {tr('zoomHint')}</span></button></div><div class="step-instruction"><h3 id="step-title"></h3><p id="step-text"></p></div><p class="image-note" id="step-image-note"></p><aside id="guide-extra"></aside><div id="provider-notes" hidden>{PROVIDER[lang]}</div></div><div class="dialog-footer"><button class="button secondary" id="previous-step" type="button">{tr('previous')}</button><span id="next-hint"></span><button class="button primary" id="next-step" type="button">{tr('next')}</button></div></dialog>
+<dialog id="image-dialog" aria-label="{tr('zoom')}"><button class="icon-button close-image" aria-label="{tr('close')}" type="button">×</button><div class="image-scroll"><img id="enlarged-image" alt=""></div></dialog>
+</body></html>'''
+ (DOCS/('index.html' if lang=='ar' else 'en.html')).write_text(html)
+print('Built Arabic and English guide pages and shared content files.')

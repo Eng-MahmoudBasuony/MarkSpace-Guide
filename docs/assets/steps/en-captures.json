@@ -1,0 +1,110 @@
+{
+  "workspace": {
+    "image": "assets/steps/en-workspace.png",
+    "focus": [
+      77.47721354166667,
+      1.25,
+      9.13302951388889,
+      4.270833333333333
+    ]
+  },
+  "sessions": {
+    "image": "assets/steps/en-sessions.png",
+    "focus": [
+      35.27777777777778,
+      48.66536458333333,
+      10.321180555555555,
+      4.095052083333333
+    ]
+  },
+  "session-capture": {
+    "image": "assets/steps/en-session-capture.png",
+    "focus": [
+      33.33333333333333,
+      20.799153645833332,
+      33.33333333333333,
+      58.400065104166664
+    ]
+  },
+  "session-review": {
+    "image": "assets/steps/en-session-review.png",
+    "focus": [
+      55.43077256944444,
+      72.83040364583333,
+      9.291449652777779,
+      4.095052083333333
+    ]
+  },
+  "quick-picker": {
+    "image": "assets/steps/en-quick-picker.png",
+    "focus": [
+      33.33333333333333,
+      12.156575520833334,
+      33.33333333333333,
+      75.68684895833333
+    ]
+  },
+  "add-menu": {
+    "image": "assets/steps/en-add-menu.png",
+    "focus": [
+      35.27777777777778,
+      39.70540364583333,
+      29.444444444444446,
+      26.422526041666668
+    ]
+  },
+  "create-folder": {
+    "image": "assets/steps/en-create-folder.png",
+    "focus": [
+      33.33333333333333,
+      32.8515625,
+      33.33333333333333,
+      34.296875
+    ]
+  },
+  "search": {
+    "image": "assets/steps/en-search.png",
+    "focus": [
+      38.54166666666667,
+      19.8681640625,
+      23.12717013888889,
+      5.421549479166667
+    ]
+  },
+  "search-results": {
+    "image": "assets/steps/en-search-results.png",
+    "focus": [
+      33.33333333333333,
+      30.95703125,
+      33.33333333333333,
+      38.0859375
+    ]
+  },
+  "backgrounds": {
+    "image": "assets/steps/en-backgrounds.png",
+    "focus": [
+      29.097222222222225,
+      36.38509114583333,
+      59.166666666666664,
+      2.921549479166667
+    ]
+  },
+  "pexels": {
+    "image": "assets/steps/en-pexels.png",
+    "focus": [
+      20.48611111111111,
+      19.931640625,
+      59.02777777777778,
+      60.13509114583333
+    ]
+  },
+  "sync": {
+    "image": "assets/steps/en-sync.png",
+    "focus": [
+      2.2222222222222223,
+      -41.354166666666664,
+      95.55555555555556,
+      162.43489583333331
+    ]
+  }
+}

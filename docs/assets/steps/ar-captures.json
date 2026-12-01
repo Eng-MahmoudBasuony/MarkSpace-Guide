@@ -1,0 +1,110 @@
+{
+  "workspace": {
+    "image": "assets/steps/ar-workspace.png",
+    "focus": [
+      13.096788194444445,
+      1.25,
+      8.155381944444445,
+      4.270833333333333
+    ]
+  },
+  "sessions": {
+    "image": "assets/steps/ar-sessions.png",
+    "focus": [
+      54.182942708333336,
+      48.66536458333333,
+      10.53927951388889,
+      4.095052083333333
+    ]
+  },
+  "session-capture": {
+    "image": "assets/steps/ar-session-capture.png",
+    "focus": [
+      33.33333333333333,
+      20.799153645833332,
+      33.33333333333333,
+      58.400065104166664
+    ]
+  },
+  "session-review": {
+    "image": "assets/steps/ar-session-review.png",
+    "focus": [
+      35.27777777777778,
+      72.83040364583333,
+      8.912760416666666,
+      4.095052083333333
+    ]
+  },
+  "quick-picker": {
+    "image": "assets/steps/ar-quick-picker.png",
+    "focus": [
+      33.33333333333333,
+      12.156575520833334,
+      33.33333333333333,
+      75.68684895833333
+    ]
+  },
+  "add-menu": {
+    "image": "assets/steps/ar-add-menu.png",
+    "focus": [
+      35.27777777777778,
+      39.70540364583333,
+      29.444444444444446,
+      26.422526041666668
+    ]
+  },
+  "create-folder": {
+    "image": "assets/steps/ar-create-folder.png",
+    "focus": [
+      33.33333333333333,
+      32.8515625,
+      33.33333333333333,
+      34.296875
+    ]
+  },
+  "search": {
+    "image": "assets/steps/ar-search.png",
+    "focus": [
+      38.33116319444444,
+      21.438802083333332,
+      23.12717013888889,
+      5.421549479166667
+    ]
+  },
+  "search-results": {
+    "image": "assets/steps/ar-search-results.png",
+    "focus": [
+      33.33333333333333,
+      32.526041666666664,
+      33.33333333333333,
+      34.9462890625
+    ]
+  },
+  "backgrounds": {
+    "image": "assets/steps/ar-backgrounds.png",
+    "focus": [
+      11.73611111111111,
+      36.38509114583333,
+      59.166666666666664,
+      2.921549479166667
+    ]
+  },
+  "pexels": {
+    "image": "assets/steps/ar-pexels.png",
+    "focus": [
+      20.48611111111111,
+      19.931640625,
+      59.02777777777778,
+      60.13509114583333
+    ]
+  },
+  "sync": {
+    "image": "assets/steps/ar-sync.png",
+    "focus": [
+      2.2222222222222223,
+      -41.354166666666664,
+      95.55555555555556,
+      160.13346354166666
+    ]
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "lang": "en",
+  "ui": {
+    "brandline": "Your links and everyday tools, in one place.",
+    "title": "Less time searching.<br>More focus on your work.",
+    "intro": "Organize links into groups, keep frequent sites close, and save project tabs for later. MarkSpace turns a new tab into a workspace you can make your own.",
+    "install": "Add to Chrome — free ↗",
+    "installshort": "Install free ↗",
+    "explore": "See how it works ↓",
+    "trust": "Free to use · Arabic & English · Local use needs no account",
+    "features": "MarkSpace features",
+    "featuresTitle": "Your links, ready when you need them.",
+    "featuresIntro": "Choose a feature for a step-by-step visual guide.",
+    "how": "How to use it",
+    "start": "Getting started",
+    "startTitle": "Start with the sites you use every day.",
+    "faq": "Questions",
+    "faqTitle": "A few questions before you start?",
+    "cta": "Bring the sites you keep coming back to together.",
+    "copyright": "All rights reserved.",
+    "creator": "Created by",
+    "support": "Support & contact ↗",
+    "privacy": "Privacy policy ↗",
+    "guide": "User guide",
+    "links": "Useful links",
+    "free": "Free to use",
+    "close": "Close",
+    "next": "Next",
+    "previous": "Previous",
+    "done": "Back to features",
+    "step": "Step",
+    "of": "of",
+    "zoom": "Enlarge image",
+    "zoomHint": "Select the image to enlarge it",
+    "screenshotNote": "Screenshots use sample data, with no connected account or real API key.",
+    "syncScreenshot": "A guide to where you connect an account, not a live sync result.",
+    "skip": "Skip to content",
+    "featurePrev": "Previous feature",
+    "featureNext": "Next feature"
+  },
+  "features": [
+    {
+      "id": "collections",
+      "title": "Keep each project’s links together",
+      "intro": "Create a folder for each project or topic and keep its useful links together.",
+      "extra": "Changes are saved in Chrome bookmarks. Check the folder name before deleting any content.",
+      "steps": [
+        {
+          "title": "Add a folder",
+          "text": "In Collections & bookmarks, choose Add new, then Folder.",
+          "image": "assets/steps/en-add-menu.png",
+          "focus": [
+            35.27777777777778,
+            39.70540364583333,
+            29.444444444444446,
+            26.422526041666668
+          ]
+        },
+        {
+          "title": "Name it and choose a location",
+          "text": "Enter a clear name, choose where to save it, then select Create folder.",
+          "image": "assets/steps/en-create-folder.png",
+          "focus": [
+            33.33333333333333,
+            32.8515625,
+            33.33333333333333,
+            34.296875
+          ]
+        },
+        {
+          "title": "Add your project links",
+          "text": "Open the folder and use Add new to save links inside it. Use the ⋯ menu to edit an item.",
+          "image": "assets/workspace-photo-en.png",
+          "focus": null
+        }
+      ]
+    },
+    {
+      "id": "quick",
+      "title": "Keep everyday sites close",
+      "intro": "Choose existing bookmarks or create a new link. Pinning gives you a shortcut without moving the bookmark.",
+      "extra": "Removing a pin or deleting a Quick Access group does not delete its original bookmark. Each group has its own order.",
+      "steps": [
+        {
+          "title": "Open the Quick Access picker",
+          "text": "Select Add new beside Quick access.",
+          "image": "assets/workspace-photo-en.png",
+          "focus": [
+            6,
+            25,
+            88,
+            8
+          ]
+        },
+        {
+          "title": "Choose a bookmark or create a link",
+          "text": "Find a saved bookmark and select it, or choose Create and pin a link to add a website.",
+          "image": "assets/steps/en-quick-picker.png",
+          "focus": [
+            33.33333333333333,
+            12.156575520833334,
+            33.33333333333333,
+            75.68684895833333
+          ]
+        },
+        {
+          "title": "Find it in Quick Access",
+          "text": "Your pin appears in the selected group. Use ＋ to create a group, or the item menu to remove a pin.",
+          "image": "assets/workspace-photo-en.png",
+          "focus": [
+            6,
+            25,
+            88,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "title": "Save tabs and return to them later",
+      "intro": "Starting a project? Keep its design files, references and task board in a named session.",
+      "extra": "Opening a session does not delete it. To sync sessions, connected devices need version 0.29.0 or later.",
+      "steps": [
+        {
+          "title": "Open Work sessions",
+          "text": "Select Work sessions in the top bar to see saved sessions and the Save current tabs button.",
+          "image": "assets/workspace-photo-en.png",
+          "focus": [
+            77.47721354166667,
+            1.25,
+            9.13302951388889,
+            4.270833333333333
+          ]
+        },
+        {
+          "title": "Capture your tabs",
+          "text": "Select Save current tabs. If Chrome asks, allow access to tabs so the extension can read them.",
+          "image": "assets/steps/en-sessions.png",
+          "focus": [
+            35.27777777777778,
+            48.66536458333333,
+            10.321180555555555,
+            4.095052083333333
+          ]
+        },
+        {
+          "title": "Name the session and select tabs",
+          "text": "Enter your project’s name, select the tabs to keep, then choose Save session. Your original tabs stay open.",
+          "image": "assets/steps/en-session-capture.png",
+          "focus": [
+            33.33333333333333,
+            20.799153645833332,
+            33.33333333333333,
+            58.400065104166664
+          ]
+        },
+        {
+          "title": "Review and reopen your session",
+          "text": "Choose Review and open on a saved session, select its tabs, then Open selected tabs. You can skip websites that are already open.",
+          "image": "assets/steps/en-session-review.png",
+          "focus": [
+            55.43077256944444,
+            72.83040364583333,
+            9.291449652777779,
+            4.095052083333333
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Find the link you need",
+      "intro": "You don’t need to remember where every link lives. Type part of a name or address and check the results.",
+      "extra": "This searches saved bookmarks. Web search engines are also available in the main search box.",
+      "steps": [
+        {
+          "title": "Open bookmark search",
+          "text": "Press Ctrl / ⌘ K, or select the shortcut inside the search box.",
+          "image": "assets/workspace-photo-en.png",
+          "focus": [
+            25,
+            12,
+            50,
+            7
+          ]
+        },
+        {
+          "title": "Type a website or folder name",
+          "text": "Try GitHub. Results include each item’s path so you can tell similar links apart.",
+          "image": "assets/steps/en-search-results.png",
+          "focus": [
+            33.33333333333333,
+            30.95703125,
+            33.33333333333333,
+            38.0859375
+          ]
+        },
+        {
+          "title": "Choose a result",
+          "text": "Use the arrow keys and Enter, or select a result. Press Esc to leave search without opening anything.",
+          "image": "assets/steps/en-search.png",
+          "focus": [
+            38.54166666666667,
+            19.8681640625,
+            23.12717013888889,
+            5.421549479166667
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backgrounds",
+      "title": "Make the workspace your own",
+      "intro": "Start with an image from your device. Changing the background needs no account or API key.",
+      "extra": "Do not share your key or full backup files. Full backups and sync may include the saved key.",
+      "steps": [
+        {
+          "title": "Open Background settings",
+          "text": "Use the gear icon to open Settings, then choose Backgrounds.",
+          "image": "assets/workspace-photo-en.png",
+          "focus": [
+            95,
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "title": "Upload an image",
+          "text": "Under Upload background image, choose a PNG, JPEG or WebP file smaller than 2 MB.",
+          "image": "assets/steps/en-backgrounds.png",
+          "focus": null
+        },
+        {
+          "title": "Adjust the look",
+          "text": "Try brightness, dimming and blur, or choose a preset. Changes save automatically.",
+          "image": "assets/steps/en-backgrounds.png",
+          "focus": null
+        },
+        {
+          "title": "Use the optional photo library",
+          "text": "If you have an eligible, valid Pexels key, open Browse backgrounds, enter the key and save it. Read the provider notes below.",
+          "image": "assets/steps/en-pexels.png",
+          "focus": [
+            20.48611111111111,
+            19.931640625,
+            59.02777777777778,
+            60.13509114583333
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "title": "Continue on another device",
+      "intro": "Use the same Google account on the devices you want to sync. Local use remains available without an account.",
+      "extra": "Screenshots show where to connect, without a signed-in account. Chrome must be running for scheduled sync. Connectivity, sleep and sign-in can delay it. Resolving a conflict may replace conflicting content.",
+      "steps": [
+        {
+          "title": "Connect Google Drive",
+          "text": "In Settings, choose Storage & sync and connect the Google account you want to use.",
+          "image": "assets/steps/en-sync.png",
+          "focus": null
+        },
+        {
+          "title": "Start the first sync",
+          "text": "Once connected, select Sync now. The cycle reads Drive, merges independent changes, applies the result locally, then uploads it.",
+          "image": "assets/steps/en-sync.png",
+          "focus": null
+        },
+        {
+          "title": "Set an interval and check any alerts",
+          "text": "Sync now also enables automatic sync. Choose an interval for each device. If a conflict needs a decision, review it before choosing a version.",
+          "image": "assets/steps/en-sync.png",
+          "focus": null
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "id": "workspace",
+      "tab": "Workspace",
+      "title": "Start the day with your links in reach",
+      "text": "Your links and everyday tools, in one place.",
+      "image": "assets/workspace-photo-en.png",
+      "position": "overview",
+      "guide": "quick"
+    },
+    {
+      "id": "collections",
+      "tab": "Bookmarks",
+      "title": "Keep each project’s links together",
+      "text": "Group references and tools in folders, with names and covers that are easy to recognize.",
+      "image": "assets/workspace-photo-en.png",
+      "position": "collections",
+      "guide": "collections"
+    },
+    {
+      "id": "sessions",
+      "tab": "Work sessions",
+      "title": "Save tabs and return to them later",
+      "text": "Save the tabs for a project or task as a session and reopen them when you’re ready.",
+      "image": "assets/steps/en-sessions.png",
+      "position": "sessions",
+      "guide": "sessions"
+    },
+    {
+      "id": "backgrounds",
+      "tab": "Backgrounds",
+      "title": "Make the workspace your own",
+      "text": "Choose a background, theme and folder covers, including your own images.",
+      "image": "assets/workspace-photo-en.png",
+      "position": "backgrounds",
+      "guide": "backgrounds"
+    },
+    {
+      "id": "sync",
+      "tab": "Sync",
+      "title": "Continue on another device",
+      "text": "Optionally connect Google Drive to sync bookmarks and settings across devices.",
+      "image": "assets/steps/en-sync.png",
+      "position": "sync",
+      "guide": "sync"
+    }
+  ]
+}

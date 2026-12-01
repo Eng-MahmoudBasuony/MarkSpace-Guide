@@ -46,3 +46,7 @@ Public documentation, screenshots and support information only. The application 
 Built with TypeScript, React, WXT, Manifest V3 and Zustand; optional sync uses Google Drive. Bookmark reconciliation integrates Floccus, with a dedicated layer for workspace settings and media.
 
 © Mahmoud Basuony. Product branding and application rights remain with their respective owners.
+
+## Illustrated guides
+
+The guide includes a manual feature carousel, six numbered feature cards and step-by-step screenshot walkthroughs, with image enlargement and Arabic/English support. Read [validation and limits](VALIDATION.md) and [publishing instructions](PUBLISHING.md).
