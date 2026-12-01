@@ -32,3 +32,9 @@ The carousel includes a real example folder, website link and sticky note in one
 - Five extraction/persistence tests pass: listing identity, whitespace and four-part versions, missing/ambiguous metadata, invalid components and no repeated commit for unchanged data.
 - Browser checks pass in both languages at 360 and 1440 pixels, including update from mocked published metadata, rejection of development metadata, and network/no-script fallback. The full 221 interaction checks also pass.
 - The automatic workflow is verified separately after pushing; live approval of a future extension revision cannot be simulated as a real store publication.
+
+Automatic refresh verification on December 1, 2026:
+
+- Push-triggered store check: https://github.com/Eng-MahmoudBasuony/MarkSpace-Guide/actions/runs/46570579595 — succeeded.
+- Manual end-to-end refresh, including the explicit Pages build request: https://github.com/Eng-MahmoudBasuony/MarkSpace-Guide/actions/runs/46571046259 — succeeded.
+- Both live language pages display 0.29.2, matching the published-channel metadata and public store listing. No private-source release number is exposed as published.
