@@ -6,7 +6,7 @@
 
 A local-first visual workspace for your bookmarks, tabs and daily links.
 
-[Install free](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa) · [العربية](README.ar.md) · [Illustrated guide](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en.html)
+[Install free](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa) · [العربية](README.ar.md) · [Illustrated guide](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en.html) · [Release notes](releases/README.md)
 
 </div>
 

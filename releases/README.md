@@ -1,0 +1,707 @@
+# MarkSpace release notes
+
+[MarkSpace project guide](../README.md) · [Chrome Web Store](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa)
+
+Version numbers, dates, and English notes from the in-app release history. Dates refer to the release notes. The Chrome Web Store shows the version currently available to install.
+
+## Latest versions
+
+### 1.1.1 · December 7, 2026
+
+**Easier reading in Qiyam al-Layl**
+
+- Read hadiths and duas in a dedicated view within the same dialog, with a compact countdown, a fixed Back button, and a reading area that adapts to the window.
+
+### 1.1.0 · December 7, 2026
+
+**Qiyam al-Layl and the last third of the night**
+
+- See the last third beside the prayer countdown and open Qiyam al-Layl for a live countdown to its start and then Fajr, an hourglass and both calendar dates.
+- Read sourced hadiths and duas, and enable an optional reminder with a silent notification or a short tone. Skip tonight or switch the reminder off at any time.
+
+### 1.0.1 · December 6, 2026
+
+**Recover from temporary Google connection failures**
+
+- Distinguish temporary Chrome token acquisition failures from rejected authorization and retry approved automatic sync with capped backoff, without hidden sign-in prompts or pre-verification data writes.
+- Preserve conflict/recovery decisions, manual pause, sign-out and account boundaries, with safe diagnostic categories instead of collapsing every failure into a generic sign-in error.
+
+## Earlier versions
+
+<details>
+<summary>Show earlier versions (1.0.0 to 0.1.0)</summary>
+
+### 1.0.0 · December 6, 2026
+
+**Review sync conflicts without replacing the workspace**
+
+- Retain conflict variants privately while merging independent changes, with a persistent review badge and per-record choices: one or both bookmark versions, one active settings version.
+- Disable whole-workspace conflict replacement and durably prepare recovery before bookmark writes. Retained alternatives can be reviewed again from saved history.
+- Backup schema 4 preserves conflict records and review decisions. Older clients must update before continuing synchronization of this format.
+
+### 0.34.1 · December 4, 2026
+
+**Background library ordering**
+
+- Place Unsplash before Pexels in the source picker, keeping both provider keys independent and available without repeating setup.
+
+### 0.34.0 · December 4, 2026
+
+**Background sources in one place**
+
+- Choose built-in, device, Pexels or Unsplash backgrounds inline in Settings, with provider-specific key setup steps and links.
+- Preview images and tuning before applying, preserving the current background until confirmed. Unsplash photos retain their image links and attribution; its key stays on this device.
+
+### 0.33.3 · December 4, 2026
+
+**Compatible sign-in and complete update notes**
+
+- Use the existing Google web sign-in in Brave instead of the Chrome-profile shortcut, preserving account selection and upload consent rules.
+- Show changes across all releases between the previous and installed versions, and allow workspace return when Chrome installs a newer version than originally prepared.
+
+### 0.33.2 · December 4, 2026
+
+**Return to MarkSpace after updating**
+
+- Preserve the return destination on Update now and reopen it after installation, without overwriting pages navigated elsewhere, duplicating return tabs or replaying stale requests.
+- If Chrome hides the tab URL or closes an extension page during updating, tab safety takes priority over replacing its contents.
+
+### 0.33.1 · December 4, 2026
+
+**Consistent responsive layouts**
+
+- Shared grids adapt to available space and card size, containing long notes and titles without squeezing adjacent cards or clipping the page.
+- Shared spacing, dialog and content constraints, with a library disclosure on narrow screens.
+
+### 0.33.0 · December 3, 2026
+
+**Quiet, guarded update notices**
+
+- A compact header notice when Chrome confirms an update is ready, with an on-demand panel and Update now/Later actions. No automatic popup or new tab.
+- Manual update restarts are refused during saves, imports, synchronization, open editing dialogs or pending background drafts across extension tabs. Finish the work and try again.
+- After a version upgrade, a dismissible notice shows the installed release's actual changes. Update state stays local, outside sync and exports, without an external service or added permissions.
+- Capture settings selections immediately so another tab's UI refresh cannot replace the user's choice while saving waits.
+
+### 0.32.4 · December 3, 2026
+
+**Safer concurrent synchronization and recovery**
+
+- Prevent a new bookmark or folder from inheriting a deleted item's pins, cover or notes when Chrome reuses its numeric ID after restart. Identity evidence stays local; older releases did not retain it, so reuse predating this update cannot be established retroactively.
+- Sign out durably stops the local connection before optional cache/token cleanup, with an accurate warning if account cleanup does not finish.
+- Preserve local notes, groups and sessions during first enrollment, join equivalent revision records without false conflicts, and reject automatic rollback when the latest acknowledged revision is absent from a Drive listing.
+- Detect concurrent edits, moves and additions during sync application, and use non-recursive deletion to preserve children added during folder removal.
+- Resume transient upload failures automatically only when a durable, unchanged applied result is verified, with bounded retries and a pending message instead of a false success claim.
+- Export reads current Chrome bookmarks rather than a delayed UI tree; import and duplication retain newer metadata edits, and synced prayer, audio and background preferences share the write lock.
+
+### 0.32.3 · December 3, 2026
+
+**Preserve sync history and verify applied data**
+
+- Allow browsing older backups in batches and explain saved-image or audio loading failures instead of showing only a generic error.
+- Preserve bookmark and nested-folder identities when syncing a new subtree, keeping covers, pins and group references attached and avoiding unnecessary review conflicts.
+- Keep synchronization and recovery snapshots instead of deleting copies needed by delayed devices or unfinished uploads. Identical media is reused; retained backups consume the available Google Drive storage.
+- Verify applied data matches the agreed snapshot before acknowledging sync, so a newer local edit cannot be marked as cloud-saved without being uploaded.
+
+### 0.32.2 · December 3, 2026
+
+**Consistent workspace loading and background controls**
+
+- Wait for saved settings and images before showing the workspace; ignore stale reads. Loading preferences no longer rewrites them during sync, and failed refreshes retain the last good state. Tabs and the sync worker share a lock when writing workspace metadata.
+- Preview background sliders immediately with coalesced saves, and apply Reset without older pending values returning. Export waits for the latest background edit to save.
+
+### 0.32.1 · December 1, 2026
+
+**Correct search engine selection**
+
+- Selecting a search provider saves the choice, keeps the text and returns focus to the input without opening bookmark search or submitting. Enter uses the selected mode; the dedicated shortcut still opens bookmark search. Ignore search keys during text composition.
+
+### 0.32.0 · December 1, 2026
+
+**Open the user guide from the header**
+
+- Add a User guide link in the shared header to open the illustrated tutorial in a new tab, with Arabic/English labels and responsive layout.
+
+### 0.31.0 · December 1, 2026
+
+**Quick Access groups in separate rows**
+
+- Choose separate rows for all groups or keep the group switcher, and rename Primary. Each row retains its links, order and add/remove actions. Layout and names are included in backups and sync.
+
+### 0.30.1 · December 1, 2026
+
+**A cleaner layout with the version below the brand**
+
+- Remove the bottom strip and show the installed runtime version below MarkSpace in the header. Keep the What's new link and version details in Settings and About.
+
+### 0.30.0 · December 1, 2026
+
+**A bundled nature background**
+
+- New profiles start with the bundled forest and mountain image at 100% brightness, 0 blur and 30% dimming, without a connection or key. Preserve existing preferences and allow restoring the default image or choosing a color, gradient, upload or library image.
+
+### 0.29.2 · November 30, 2026
+
+**Independent sync scheduling and recovery audit**
+
+- Preserve scheduled sync deadlines across worker wakes and process the alarm that woke the worker. Report alarm or continuation-read failures without disabling status and manual controls. Surface stale status reads instead of cached success, retry status without uploading from stale state, and stop automatic intent before sign-out cleanup.
+
+### 0.29.1 · November 30, 2026
+
+**Recover sync after worker interruption**
+
+- Status reads no longer pause sync. Safe interrupted operations resume automatically with bounded attempts after worker restart, preserving manual pause, incomplete local-apply safety and true conflicts. Show scheduled recovery consistently and retain interrupted-stage diagnostics.
+
+### 0.29.0 · November 29, 2026
+
+**Work sessions, command search and Quick Access groups**
+
+- Save selected work tabs from the app bar, review/edit sessions and reopen them while skipping existing websites. Tab-read permission is optional and requested only on use.
+- Organize Quick Access into independently ordered groups. Existing pins stay in Primary; create, rename or remove groups without deleting bookmarks.
+- Find bookmarks and folders from the existing search field or Ctrl/⌘ K, with paths, arrow navigation and Enter to open. Sessions and groups are included in protected-format backups and sync; connected devices need 0.29.0 or later.
+
+### 0.28.10 · November 29, 2026
+
+**Show every Quick Access pin**
+
+- Show pins beyond the first ten, and keep the count and sorting consistent with displayed bookmarks without removing saved data. Improve row wrapping and restore keyboard reordering.
+
+### 0.28.9 · October 7, 2026
+
+**Consistent sync status and recovery**
+
+- Unify toolbar and settings sync status, clear stale alerts after another tab succeeds, refresh on tab resume, and reject outdated status responses.
+- Use one toolbar action and show the actionable error beside sync status while keeping technical details collapsed.
+- Preserve automatic-sync intent across reauthentication, separate post-commit maintenance failures from data-sync success, and distinguish applied sync events from genuine pending local edits.
+
+### 0.28.8 · October 7, 2026
+
+**Show complete link actions**
+
+- Fix clipped link-card menus in grid view so Edit, Move, Duplicate and Delete remain accessible while preserving card artwork boundaries.
+
+### 0.28.7 · September 16, 2026
+
+**Protect local additions during sync**
+
+- Before applying a Drive result, sync verifies that every bookmark or folder added locally since the previous sync remains present and that a one-sided device change is preserved completely, including the background, settings, and key. If a merge loses any of it, sync stops for review instead of changing the device.
+
+### 0.28.6 · September 16, 2026
+
+**Complete sync storage fix**
+
+- Store CSS-wrapped backgrounds as separate Drive assets instead of embedding the full image in the sync snapshot, and fail a stalled local media database operation instead of waiting indefinitely.
+
+### 0.28.5 · September 16, 2026
+
+**Remove Chrome local storage limit**
+
+- Restore unlimited storage permission and move CSS-wrapped backgrounds, the large sync continuation record and the revision cache out of extension settings. Existing data migrates automatically, so Chrome no longer stops syncing at the 10 MB local limit.
+
+### 0.28.4 · September 16, 2026
+
+**Store media outside extension quota**
+
+- Move background images, folder images, and custom audio from chrome.storage.local into the extension's local media database, retaining only compact references in storage. Existing data migrates automatically when MarkSpace opens and media remains included in backup and sync without hitting Chrome local-storage quota.
+
+### 0.28.3 · September 16, 2026
+
+**Identify Chrome storage limits**
+
+- Distinguish Chrome extension local-storage limits from Google Drive storage and request unlimited storage for large workspaces. Older installed versions that hit the limit show the precise cause.
+
+### 0.28.2 · September 16, 2026
+
+**Stop Drive quota failure loops**
+
+- Distinguish full Google Drive storage from permission and network failures, and stop automatic sync immediately instead of retrying uploads. The UI explains that Drive space must be freed while local data stays safe.
+
+### 0.28.1 · September 16, 2026
+
+**Use the latest Drive data**
+
+- The latest Drive choice uses the state read at click time instead of rejecting changes since the conflict dialog appeared. Local edits during execution remain protected.
+
+### 0.28.0 · September 15, 2026
+
+**Drag-to-reorder Quick access**
+
+- Reorder Quick access shortcuts directly with mouse or keyboard drag-and-drop, with clear movement feedback and immediate persistence through MarkSpace's sync- and backup-compatible data. Regular click-to-open and the three-dot editing menu continue to work as before.
+
+### 0.27.1 · September 15, 2026
+
+**Automatic sync that tolerates active editing**
+
+- Distinguish local edits made while sync is preparing from genuine cross-device conflicts. Automatic sync now defers until changes settle instead of showing a false device-versus-Drive choice or stopping, while retaining the recovery boundary for collisions after data writes begin.
+- Make Drive snapshot and revision commits resumable with deterministic identities. If Drive saves a file but its response is lost, MarkSpace verifies and reuses that file instead of reporting a generic failure or creating a duplicate sync head.
+
+### 0.27.0 · September 15, 2026
+
+**Website identity on link cards**
+
+- Show the website logo automatically and fully inside each link-card background, with ambient color and a contrast layer that keeps the title and domain readable. The preview uses Chrome's local favicon data without sending URLs to an external service or requesting new permissions, and falls back cleanly when no logo is available.
+
+### 0.26.0 · September 15, 2026
+
+**A clearer professional folder customizer**
+
+- Redesign folder customization with a live preview and clearer visual flow, plus one exclusive identity choice: a preset or custom folder color, an image from the device or photo library, or an icon only. Colors and images work across every folder style, while changes remain per-folder and sync safely only after Save appearance is pressed.
+
+### 0.25.5 · September 15, 2026
+
+**Customization matches the folder**
+
+- Keep the rendered folder style aligned with the option selected in customization, including folders using the global default, and make Restore defaults follow the user's current setting. Icon and background changes now persist only with Save appearance, so Cancel discards all unsaved edits without affecting sync.
+
+### 0.25.4 · September 15, 2026
+
+**Folder names stay visible**
+
+- Prevent glass-folder titles from shrinking out of view when card content is crowded, and rebalance compact spacing so names remain readable without affecting folder data or sync.
+
+### 0.25.3 · September 14, 2026
+
+**A more macOS-like folder shape**
+
+- Rebuild the glass folder with separate body and raised tab layers for genuinely rounded edges instead of clipped corners, and reduce compact, standard and large widths for a more macOS-like proportion while keeping the wide option expanded when selected.
+
+### 0.25.2 · September 14, 2026
+
+**Fixed sizes across every folder style**
+
+- Apply compact, standard, large and two-column wide dimensions consistently to glass folder, cover, content preview and simple styles. Glass-folder and preview content now adapt inside compact cards instead of stretching them, while size remains independently stored per folder.
+
+### 0.25.1 · September 14, 2026
+
+**Cleaner glass folders by default**
+
+- Refine the folder icon, title, item count and decorative-line layout, remove the unintended circular glow, and combine controls into a calm glass strip with a subtle lift. Upgrade existing users to the glass-folder default once while preserving every prior per-folder customization.
+
+### 0.25.0 · September 14, 2026
+
+**Customizable glass folders**
+
+- Add a glass folder style with a raised tab and automatic folder-like colors, plus a visual picker for glass folder, cover, content preview and simple styles. Color, gradient, background image, size and style remain independent per folder and participate safely in sync and backups, with a restore-default action.
+
+### 0.24.1 · September 14, 2026
+
+**Direct quick-access editing**
+
+- Add a three-dot action button to every quick-access item for renaming folders, editing links and removing shortcuts. It appears on hover or focus, stays visible on touch devices, and keeps the primary click dedicated to opening the item.
+
+### 0.24.0 · September 14, 2026
+
+**Adjustable sync frequency**
+
+- Add a per-device automatic sync interval from 5 to 60 minutes, with 5, 15, 30 and 60-minute presets plus a custom slider. The background service validates the value and reschedules immediately while manual sync and older saved states remain unchanged.
+
+### 0.23.4 · September 14, 2026
+
+**Richer quick-access icons**
+
+- Enlarge quick-access artwork to fill dock-like tiles, let folder images use the full tile, increase site icons and symbols, and refine shadows, magnification and spacing without changing shortcut order or behavior.
+
+### 0.23.3 · September 14, 2026
+
+**Clearer action names**
+
+- Replace the generic Edit action with Rename for folders and Edit link for links, so menus and their dialogs describe the result precisely.
+
+### 0.23.2 · September 14, 2026
+
+**Refined light-theme details**
+
+- Give the settings drawer a clear glass surface, replace native checkboxes and switches with controls consistent with MarkSpace, and improve footer and version-badge contrast over custom wallpapers while preserving RTL and keyboard focus.
+
+### 0.23.1 · September 14, 2026
+
+**Independent folder sizing**
+
+- Prevent neighboring folder cards from stretching with a customized folder; the selected size now affects only that folder in both display and saved data while preserving the responsive grid.
+
+### 0.23.0 · September 14, 2026
+
+**Easier background library setup**
+
+- Add a focused setup state when no Pexels key exists, with a direct free-key link, three short steps and a clear paste-and-save action that disappears automatically after setup succeeds.
+
+### 0.22.1 · September 14, 2026
+
+**A clearer light theme**
+
+- Fix light-theme contrast over custom wallpapers with a responsive light overlay, then refine glass surfaces, fields, borders and shadows for clearer reading while keeping the wallpaper visible.
+
+### 0.22.0 · September 14, 2026
+
+**Per-folder size presets**
+
+- Add four fixed presets to each folder’s customization: compact, standard, large and wide, with visual previews and responsive fallback from wide to one column on smaller screens. The size persists with synchronized folder appearance while remaining compatible with older data.
+
+### 0.21.1 · September 14, 2026
+
+**A refined version badge**
+
+- Refine the footer version into a quiet, coordinated badge while keeping it linked to What’s New and sourced from the installed extension manifest.
+
+### 0.21.0 · September 14, 2026
+
+**Professional background controls**
+
+- Add a live preview and four polished background looks, with manual brightness, blur and overlay controls plus a reset action. Effects apply only to the wallpaper and persist with synchronized settings without reducing content clarity.
+
+### 0.20.0 · September 14, 2026
+
+**A clearer, focused workspace**
+
+- Redesign the app bar with a lower profile, segmented navigation and compact sync status, then combine search and the prayer strip in one glass card below the motivation and breadcrumb. The responsive layout preserves search, prayer and Drive behavior while leaving more room for content.
+
+### 0.19.1 · September 14, 2026
+
+**Polished rounded app bar**
+
+- Add balanced rounding to both bottom corners of the app bar with a subtle shadow, adapting the radius for smaller screens without changing header content or behavior.
+
+### 0.19.0 · September 14, 2026
+
+**Professional sticky notes**
+
+- Add sticky notes as a third item type alongside folders and links, with multiple colors, an expanded editor, card minimize and restore controls, and content search. Notes retain folder placement and ordering, and their data participates in backups and two-way sync while remaining compatible with older backups.
+
+### 0.18.0 · September 14, 2026
+
+**Floccus bookmark reconciliation engine**
+
+- Run Floccus bookmark diff, reconciliation and execution on in-memory snapshots before persisting, replacing the previous bookmark ordering algorithm. Retain review for true conflicts and MarkSpace settings sync, and identify conflict causes in technical details.
+
+### 0.17.8 · September 14, 2026
+
+**Bookmark identity and upload continuation**
+
+- Integrate Floccus-derived identity mappings and uniquely match identical bookmarks during enrollment. Persist completed local application to resume failed uploads without reapplying changes, retaining review for concurrent edits.
+
+### 0.17.7 · September 14, 2026
+
+**Recover pre-write sync races**
+
+- Recapture and reconcile once when local data changes before writing. Ignore object-property ordering during comparison and mark recovery only at the write phase, preserving real conflict protection.
+
+### 0.17.6 · September 14, 2026
+
+**Preserve downloaded preferences**
+
+- Apply preference edits against fresh persisted settings rather than stale page state. Tolerate obsolete snapshots already deleted by another device during cleanup while retaining current snapshot verification.
+
+### 0.17.5 · September 14, 2026
+
+**Sync different Chrome root layouts**
+
+- Project equivalent browser roots across different IDs and root counts, preserving unavailable root contents in ordinary folders. Preserve Chrome folder types in new backups and apply background and credentials with the other synced data.
+
+### 0.17.4 · September 14, 2026
+
+**Refresh synced background credentials**
+
+- Refresh Pexels credential readiness when sync updates storage while the library is open. Preserve conflict choices on application failure and report a specific reason without exposing data or credentials.
+
+### 0.17.3 · September 14, 2026
+
+**Recover stale sync baselines**
+
+- Expose conflict choices when a local baseline references a removed cloud graph, and allow adopting the current Drive snapshot. Revalidate snapshot identities before applying a choice and distinguish invalid graphs from data conflicts.
+
+### 0.17.2 · September 14, 2026
+
+**Parallel legacy snapshot reads**
+
+- Read legacy snapshot chunks with eight bounded concurrent requests and report progress instead of waiting for each chunk serially. Preserve integrity and expansion limits, and distinguish the total cycle budget from a stalled network request.
+
+### 0.17.1 · September 14, 2026
+
+**Correct device registration**
+
+- Separate device registration from backup history. Legacy sources no longer appear as verified devices. Preserve device name and confirmed legacy links across sign-out, and update the same registration on repeated sync or rename.
+
+### 0.17.0 · September 14, 2026
+
+**Simpler sync and explicit conflict recovery**
+
+- Sync now enables automatic two-way bookmark, settings and background sync, with device or Drive choices on conflict. Cache immutable revision reads, bound network waits before Chrome worker termination, and skip bookmark traversal for settings-only changes.
+
+### 0.16.2 · September 14, 2026
+
+**Readable deletion controls**
+
+- Fix destructive and disabled control contrast over light wallpapers, and hide bulk deletion when no editable bookmarks or folders exist.
+
+### 0.16.1 · September 14, 2026
+
+**Bounded automatic session recovery**
+
+- Renew rejected authentication once before data writes; pause when sign-in is required or failures repeat. Remove duplicate alerts and distinguish interrupted work from sign-in failures.
+
+### 0.16.0 · September 14, 2026
+
+**Reduce Drive requests and organize device identities**
+
+- Store bookmark structure in one manifest with reusable media, persist installation identity, and allow explicitly merging old device records. Retain one current cloud snapshot after verified synchronization, with an account-isolated local baseline. Competing heads suspend cleanup.
+
+### 0.15.1 · September 14, 2026
+
+**Report sync progress and bound Chrome waits**
+
+- Report read, merge, apply and upload stages instead of stale account verification. Bound Chrome calls during application and pause sync on timeout.
+
+### 0.15.0 · September 13, 2026
+
+**Two-way sync preview**
+
+- Opt-in remote-first sync merges additions, edits and deletions against the last shared state, applies the result, then uploads it. Conflicts and interrupted application pause for review. Real two-device validation remains required.
+
+### 0.14.2 · September 13, 2026
+
+**Bound sign-in waiting**
+
+- Limit sign-in waiting, clear orphaned progress after worker restart, and skip automatic verification when automatic backup is off.
+
+### 0.14.1 · September 13, 2026
+
+**Stable test identity**
+
+- Add a separate test package using the store public key and OAuth client for a consistent extension identity across devices.
+
+### 0.14.0 · September 13, 2026
+
+**Control bookmark deletion**
+
+- Clear bookmarks, collections and Quick access with typed confirmation, optional cloud backup deletion, and automatic backup paused before deletion. Clarify individual deletion and Chrome sync effects.
+
+### 0.13.2 · September 13, 2026
+
+**Clear resolved sign-in guidance**
+
+- Dismiss resolved sign-in guidance and highlights, and derive attention from current state instead of stale page parameters.
+
+### 0.13.1 · September 13, 2026
+
+**Clearer tagline**
+
+- Update the footer and Settings tagline to Your bookmarks organized. Your day simplified.
+
+### 0.13.0 · September 13, 2026
+
+**Automatic account session renewal**
+
+- Authorization-code sign-in and automatic renewal through a separate account service with encrypted renewal credentials. Requires service deployment and configuration before use.
+
+### 0.12.2 · September 13, 2026
+
+**Email contact options**
+
+- Add Gmail compose and email copying alongside the mail app option in the developer introduction.
+
+### 0.12.1 · September 13, 2026
+
+**Account session recovery**
+
+- Add session renewal with account identity verification while preserving backup history and consent.
+
+### 0.12.0 · September 13, 2026
+
+**Meet the developer**
+
+- Add a bilingual developer introduction with mobile development experience, community interests and contact links to About MarkSpace.
+
+### 0.11.0 · September 13, 2026
+
+**Google account options**
+
+- Add a separate Google account selection flow alongside Chrome sign-in, with temporary sessions and account-specific upload consent. The new flow requires its OAuth client configuration.
+
+### 0.10.3 · September 13, 2026
+
+**Background download hardening**
+
+- Bound background and search responses during download, add search timeouts, tighten URL validation, and cap total cloud restore expansion.
+
+### 0.10.2 · September 12, 2026
+
+**Store account connection configuration**
+
+- Configure the store build with its Google client, separate its output from development, and credit the Muezzin recording to Mahmoud Basuony based on the publisher declaration.
+
+### 0.10.1 · September 12, 2026
+
+**Adhan voice label update**
+
+- Label the bundled voice Muezzin in prayer settings and app information while preserving existing audio preferences.
+
+### 0.10.0 · September 12, 2026
+
+**Privacy and data validation hardening**
+
+- Bundled bilingual privacy policy, streaming Drive response limits, pagination validation, guarded audio messages and bounded JSON bookmark imports.
+
+### 0.9.1 · September 12, 2026
+
+**Clear backup outcome messages**
+
+- Explicit confirmations for saving changes, already up-to-date backups and pausing automatic backup, plus clearer header status wording.
+
+### 0.9.0 · September 12, 2026
+
+**Device cards and network status**
+
+- Device cards highlight this device, its browser network state and last backup, including before the first upload, without implying live presence for other devices.
+
+### 0.8.3 · September 12, 2026
+
+**Bound stalled Drive requests**
+
+- Bound the request and response body with cancellation and timeout guidance, limit the transport lifetime, and show ongoing work consistently across tabs.
+
+### 0.8.2 · September 12, 2026
+
+**Drive failure recovery**
+
+- A bounded retry policy for transient read failures with exponential delay, no replay of uncertain writes or permission failures, and clearer guidance on reusing uploaded parts.
+
+### 0.8.1 · September 12, 2026
+
+**Refined backup progress bar**
+
+- A thicker progress bar with blue, teal and green gradients based on stage completion, smooth transitions and reduced-motion support.
+
+### 0.8.0 · September 12, 2026
+
+**Current upload items**
+
+- Show bookmark and folder titles in the active upload batch, plus media and structural data labels without exposing settings values or keys.
+
+### 0.7.3 · September 12, 2026
+
+**Fix account status during upload**
+
+- Read account status without waiting for queued uploads, and distinguish loading or read failures from signed-out and unconfigured states.
+
+### 0.7.2 · September 12, 2026
+
+**Numeric header upload progress**
+
+- Show completed and remaining parts and the current stage percentage in the header, with a determinate progress bar.
+
+### 0.7.1 · September 12, 2026
+
+**Consistent storage status**
+
+- Use matching green check badges for active local storage and connected Drive, while keeping backup completion separate from account connection.
+
+### 0.7.0 · September 12, 2026
+
+**Live backup progress**
+
+- Show upload stages, completed part counts and stage percentages, plus waiting feedback while Drive responds.
+
+### 0.6.1 · September 12, 2026
+
+**Responsive sync status and actionable guidance**
+
+- Keep sync status within responsive headers and navigate directly to upload approval or error guidance with scrolling, focus and a highlighted decision area.
+
+### 0.6.0 · September 12, 2026
+
+**Redesigned storage and backup experience**
+
+- A status-first backup overview, green account connection state, one primary backup action, expandable account, device, history and privacy sections, and reuse of existing account upload consent.
+
+### 0.5.0 · September 12, 2026
+
+**Inline workspace backup**
+
+- Start backups from the workspace with an indeterminate progress indicator until completion, highlight errors in red and open details on demand without automatically redirecting to settings.
+
+### 0.4.2 · September 12, 2026
+
+**Fix device name save feedback**
+
+- Show saved device names immediately with confirmation and pending-upload status, restore the input on reopening, and schedule updates when automatic backup is enabled.
+
+### 0.4.1 · September 12, 2026
+
+**Clearer account and backup controls**
+
+- Separate account actions from backup controls, clarify sign-out and upload consent, and improve account switching and saved copies layout.
+
+### 0.4.0 · September 12, 2026
+
+**Upload status and account devices**
+
+- Compact header shows the account, last upload and pending changes, with consent-gated manual upload and green success status.
+- List devices with saved account revisions, editable device labels and last recorded upload times without implying live presence.
+
+### 0.3.0 · September 12, 2026
+
+**Incremental uploads and account reconnection**
+
+- After the first revision, upload only changed data parts and reuse unchanged parts and media, with transfer counts.
+- Self-contained revision references, integrity-checked restoration and reuse of completed same-device revisions on retry.
+- Reconnect to change the account available through Chrome, pausing uploads first and requiring fresh upload consent while retaining local data and old revisions.
+- Legacy cloud revisions remain readable; restoration is reviewed and this release does not automatically merge devices.
+
+### 0.2.3 · September 12, 2026
+
+**Fix background Google requests**
+
+- Fix the native fetch receiver in the background worker that prevented Google account verification and Drive requests.
+
+### 0.2.2 · September 12, 2026
+
+**Check loaded extension permissions**
+
+- Check declared hosts before Google connection, explain when an extension reload is required, and avoid showing a previous account error for a new permission failure.
+
+### 0.2.1 · September 12, 2026
+
+**Fix Google account verification**
+
+- Use Google's official OpenID Connect userinfo endpoint instead of the endpoint returning 404, requesting its host permission on connection.
+
+### 0.2.0 · September 12, 2026
+
+**Your version at a glance**
+
+- Installed version in the footer links to release history, with consistent version display in Settings and About.
+- Adopt SemVer for future deliveries: patch fixes, minor features and major incompatible changes.
+
+### 0.1.0 · September 12, 2026
+
+**Your bookmarks, your own space**
+
+**New features**
+
+- An extension management shortcut in settings opens the current MarkSpace installation in Chrome.
+- Show Google Drive error details and HTTP status in settings with a copy button and authentication-data redaction.
+- Refresh cloud worker state after failed connections to show the recorded failure stage.
+- Identify stale tabs, missing background replies and browser permission failures when connecting Google.
+- Distinguish Google sign-in errors and show the failed connection step instead of labeling all failures as offline.
+- Configure Google sign-in with the OAuth client for the current MarkSpace extension.
+- Organize Chrome bookmarks and folders with search, creation, editing and moving.
+- Quick access with individual visibility controls for home collections and right-click unpinning.
+- Location-based prayer times, countdown, color-changing progress and sourced sunnah details.
+- Optional offline adhan with Sheikh Nasr El Din Tobar as the default, audio preview, volume controls and custom recordings.
+- Search bookmarks or the web with Google, Bing and DuckDuckGo.
+- Portable JSON and HTML exports include wallpaper, folder images and icons, quick access, prayer settings, custom audio and the background key, with legacy backup support.
+
+**Latest improvements & fixes**
+
+- Replaced previous bundled recordings with Sheikh Nasr El Din Tobar, automatically mapping old voice selections to the new default.
+- Choose folder icons and covers from the image library or upload your own images.
+- Improved search engine selection and added optional daily motivational messages in Arabic and English.
+- Fixed a blank screen caused by the motivational message component loading.
+
+**Design & usability**
+
+- Arabic and English interface, El Messiri typography and a new MarkSpace identity.
+- Pexels and uploaded backgrounds with one-click application.
+- Wallpaper-based automatic themes, glass surfaces and a macOS-inspired style.
+- Settings organized into clear sections, with Recently added optional and hidden by default.
+
+</details>
