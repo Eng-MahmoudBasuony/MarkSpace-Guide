@@ -6,11 +6,31 @@ Version numbers, dates, and English notes from the in-app release history. Dates
 
 ## Latest versions
 
+### 1.3.1 · December 7, 2026
+
+**Preserve special bookmark URLs during sync**
+
+Status: submitted manually to Chrome Web Store review; the publisher confirmed automatic publication after approval. Not yet publicly available at the latest verification.
+
+- Preserve existing browser-page, local-file and bookmarklet URLs during sync and MarkSpace backup restoration, while retaining workspace navigation restrictions.
+- Keep one or both special-URL conflict versions without losing the recovery archive; independent changes continue syncing.
+- Report malformed stored bookmark URLs as invalid backup data rather than a network failure.
+
+### 1.3.0 · December 7, 2026
+
+**Responsive notes and checklists**
+
+Status: published on Chrome Web Store; verified in the publisher dashboard and public listing on December 7, 2026.
+
+- Write text or checklists on a live paper preview with four colors, lined or plain styles, text sizes and card previews; save actions remain visible while long content scrolls.
+- Complete tasks on workspace cards with completion counts and progress gradients that change with completion, plus bounded previews that open the full note.
+- Preserve task state as readable text in backups, with guards for unsaved and stale edits.
+
 ### 1.2.1 · December 7, 2026
 
 **Visual workspace creation menu**
 
-Status: submitted to Chrome Web Store review; automatic publication after approval. Not yet publicly available at the latest verification.
+Status: previously published on Chrome Web Store; superseded by 1.3.0.
 
 - Choose a folder, link or sticky note using illustrated previews, with horizontal cards on wide screens, compact rows in narrow windows and keyboard navigation.
 - Includes the folder customization and Quick Access improvements listed below; 1.2.0 and 1.1.2 were development milestones included in this store submission.
