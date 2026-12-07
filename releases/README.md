@@ -6,6 +6,28 @@ Version numbers, dates, and English notes from the in-app release history. Dates
 
 ## Latest versions
 
+### 1.2.1 · December 7, 2026
+
+**Visual workspace creation menu**
+
+Status: submitted to Chrome Web Store review; automatic publication after approval. Not yet publicly available at the latest verification.
+
+- Choose a folder, link or sticky note using illustrated previews, with horizontal cards on wide screens, compact rows in narrow windows and keyboard navigation.
+- Includes the folder customization and Quick Access improvements listed below; 1.2.0 and 1.1.2 were development milestones included in this store submission.
+
+### 1.2.0 · December 7, 2026
+
+**Responsive folder customization**
+
+- Customize identity, style and adjustments in separate views with a live preview and visible save actions across window sizes.
+- Choose folder images from Unsplash or Pexels with independent key setup and photographer credit. Preview changes before saving the folder appearance.
+
+### 1.1.2 · December 7, 2026
+
+**Responsive Quick Access picker**
+
+- Keep bookmark and folder titles readable in a responsive results list, with scrolling results and visible search and dialog actions.
+
 ### 1.1.1 · December 7, 2026
 
 **Easier reading in Qiyam al-Layl**
