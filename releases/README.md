@@ -10,7 +10,7 @@ Version numbers, dates, and English notes from the in-app release history. Dates
 
 **Preserve special bookmark URLs during sync**
 
-Status: submitted manually to Chrome Web Store review; the publisher confirmed automatic publication after approval. Not yet publicly available at the latest verification.
+Status: published on Chrome Web Store; verified in the refreshed publisher dashboard, public listing and signed download on December 7, 2026.
 
 - Preserve existing browser-page, local-file and bookmarklet URLs during sync and MarkSpace backup restoration, while retaining workspace navigation restrictions.
 - Keep one or both special-URL conflict versions without losing the recovery archive; independent changes continue syncing.
