@@ -6,6 +6,102 @@ Version numbers, dates, and English notes from the in-app release history. Dates
 
 ## Latest versions
 
+### 1.7.1 · December 8, 2026
+
+**Smoother raised note tabs**
+
+Submitted to Chrome Web Store for review on December 8, 2026.
+
+- The raised tab curves smoothly into the note's green top edge on both sides.
+
+### 1.7.0 · December 8, 2026
+
+**Sticky note card shapes**
+
+- Choose from four live card previews for each note. Existing notes keep their appearance, and new notes use the top edge shape by default.
+- Adjust hours and minutes by typing or using the step buttons. Both running counter styles animate and respect reduced motion.
+
+### 1.6.2 · December 8, 2026
+
+**More visible note backing**
+
+- The green backing is more visible, with a subtle highlight that follows the paper's curve.
+
+### 1.6.1 · December 8, 2026
+
+**Smoother sticky note edges**
+
+- The green backing and folded corner follow the sticky note card's curve.
+
+### 1.6.0 · December 8, 2026
+
+**Custom sticky note colors**
+
+- Choose a custom color alongside the presets, with a live paper preview and readable text.
+
+### 1.5.6 · December 8, 2026
+
+**Closing notes and saving drafts**
+
+- Blank new notes close immediately. If a draft has unsaved edits, choose to save, continue editing, or close without saving.
+
+### 1.5.5 · December 8, 2026
+
+**Note dragging and move confirmation**
+
+- Visible note drag handles and a paper preview during reordering or moving. Dropping inside a folder asks for confirmation before moving the item.
+
+### 1.5.4 · December 8, 2026
+
+**Clearer task timer controls**
+
+- A gold alarm-clock button for adding a timer, and labeled Start, Pause, and Resume controls alongside the remaining and elapsed times.
+
+### 1.5.3 · December 8, 2026
+
+**Clearer checklist timer saving**
+
+- The timer start button waits for the checklist to be saved, including notes converted to checklists, with a clear prompt to save.
+
+### 1.5.2 · December 8, 2026
+
+**Clearer task timer alerts**
+
+- A glass task timer alert with a clearer header and icon, distinct ringing and silent states, and emphasis on stopping sound or adding five minutes as appropriate.
+
+### 1.5.1 · December 8, 2026
+
+**Digital task timer reminder**
+
+Published on Chrome Web Store. Verified in the publisher dashboard and public listing on December 8, 2026.
+
+- The new task reminder uses three rising digital notes. Preview it in timer settings. It repeats up to three times when time is up and can be silenced immediately.
+
+### 1.5.0 · December 7, 2026
+
+**Per-task focus timers**
+
+- Choose preset or custom durations and soft-ring or flip-digit counters, with distinct elapsed and remaining times in a compact task row.
+- Pause and resume across browser tabs with device-local running state. Only task duration and counter appearance sync; starting another task pauses the previous one.
+- Optional notification-only or notification-and-sound reminders use a bundled chime up to three times, with immediate sound dismissal and a five-minute extension. Reminder preferences stay on this device.
+
+### 1.4.1 · December 7, 2026
+
+**More natural note editing**
+
+- Click blank note lines to continue writing at that row, accounting for wrapped text and preserving existing content.
+- Enter creates and focuses the next task while retaining text and completion state; clicking blank checklist space adds a task at the writing position.
+- Add task now fits its label and icon, with a subtle paper-colored hover instead of a full-width dark bar.
+
+### 1.4.0 · December 7, 2026
+
+**Clear drag-and-drop ordering**
+
+Previously published on Chrome Web Store.
+
+- Reorder using insertion carets between cards, or hold over a folder for half a second to move inside. Drag previews retain folder artwork, with grid/list, RTL/LTR and cancellation support.
+- Recheck item positions before saving a move to reject stale ordering, preserving bookmark identities, metadata and independent Quick Access ordering. Preserve a device reorder alongside an independent addition during sync.
+
 ### 1.3.1 · December 7, 2026
 
 **Preserve special bookmark URLs during sync**
