@@ -6,6 +6,56 @@ Version numbers, dates, and English notes from the in-app release history. Dates
 
 ## Latest versions
 
+### 1.10.0 · December 8, 2026
+
+**Flexible workspace grid**
+
+Release candidate. The Chrome Web Store listing shows the version currently available.
+
+- Place notes, links and folders in empty grid cells and keep deliberate gaps. Drop between cards to reorder, or confirm a move into a folder.
+- Set card size and spacing per folder on this device. Preview packing gaps, resize a note, or restore its standard size.
+- Recently added stays hidden by default. Before enabling it, MarkSpace explains that bookmarks may appear twice on the home page.
+- Task timers stay visible beyond a note’s short preview. Duplicate bookmark IDs in older Quick access data appear once per group.
+
+### 1.9.0 · December 8, 2026
+
+**Task sorting and completed groups**
+
+- Completed tasks move below open tasks into a group that starts collapsed. Drag open tasks to reorder them or uncheck a task to restore its position.
+- When a timer runs out, use the completion button next to the expired timer.
+
+### 1.8.4 · December 8, 2026
+
+**Clearer checklist separators**
+
+- Checklist cards use subtle task separators and keep each timer in its task row. Text mode retains its lined or plain paper preference.
+
+### 1.8.3 · December 8, 2026
+
+**Easier note editor navigation**
+
+- Selecting Checklist brings the start of the list into view. Expanding More options reveals the text size control.
+- Lined and plain paper are available in Text mode, and your choice is preserved when switching modes.
+
+### 1.8.2 · December 8, 2026
+
+**Aligned sticky note cards**
+
+- Raised-tab notes now sit flush with neighboring grid cards, with room above the paper for the title.
+
+### 1.8.1 · December 8, 2026
+
+**More reliable note shape saves**
+
+- A legacy note's new card shape can be saved when a concurrent write only records its existing Classic appearance.
+
+### 1.8.0 · December 8, 2026
+
+**Note saving and customization**
+
+- Save uses the selected note type and preserves independent edits. If edits conflict, the draft stays open and can be copied.
+- The note menu groups related actions and opens card settings directly from Customize appearance.
+
 ### 1.7.1 · December 8, 2026
 
 **Smoother raised note tabs**
