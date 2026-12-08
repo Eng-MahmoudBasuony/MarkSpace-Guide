@@ -6,6 +6,38 @@ Version numbers, dates, and English notes from the in-app release history. Dates
 
 ## Latest versions
 
+### 1.11.2 · December 8, 2026
+
+**More informative header widgets**
+
+- See calendar event markers, a progress bar for pinned priorities, and elapsed time alongside the focus countdown.
+- Preview the first tab of a saved work session and find search, prayer and daily encouragement controls more easily.
+
+### 1.11.1 · December 8, 2026
+
+**Adaptive glass widget library**
+
+- The library follows the workspace theme and wallpaper, with larger previews and outlined Add buttons.
+
+### 1.11.0 · December 8, 2026
+
+**Customizable header widgets**
+
+- Add, hide and arrange widgets in the header grid with the customize control next to Home.
+- Keep local calendar events, priorities from notes, focus timers and saved sessions in the header.
+
+### 1.10.2 · December 8, 2026
+
+**Responsive workspace grid**
+
+- Wide folders and expanded notes fit the available columns. Reordering in a narrow window preserves unrelated card positions when you return to a wider window.
+
+### 1.10.1 · December 8, 2026
+
+**Tighter grid row spacing**
+
+- Grid rows follow the height of cards and notes while keeping saved positions and deliberate gaps.
+
 ### 1.10.0 · December 8, 2026
 
 **Flexible workspace grid**
