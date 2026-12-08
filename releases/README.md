@@ -10,7 +10,7 @@ Version numbers, dates, and English notes from the in-app release history. Dates
 
 **Flexible workspace grid**
 
-Submitted to Chrome Web Store for review on December 8, 2026, with automatic publication after approval.
+The public Chrome Web Store listing reported 1.10.0 on December 8, 2026.
 
 - Place notes, links and folders in empty grid cells and keep deliberate gaps. Drop between cards to reorder, or confirm a move into a folder.
 - Set card size and spacing per folder on this device. Preview packing gaps, resize a note, or restore its standard size.
