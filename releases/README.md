@@ -6,6 +6,12 @@ Version numbers, dates, and English notes from the in-app release history. Dates
 
 ## Latest versions
 
+### 1.16.1 · December 9, 2026
+
+**Apply wallpaper adjustments in place**
+
+- Apply appears beside the wallpaper controls when brightness, overlay, or blur changes. Revert restores your saved values from the same place.
+
 ### 1.16.0 · December 9, 2026
 
 **Background previews and image-library keys**
