@@ -6,6 +6,44 @@ Version numbers, dates, and English notes from the in-app release history. Dates
 
 ## Latest versions
 
+### 1.16.0 · December 9, 2026
+
+**Background previews and image-library keys**
+
+- Preview brightness, overlay, blur, and wallpaper choices on Settings before applying them.
+- Remove a saved Pexels or Unsplash key through a separate confirmation. Your applied wallpaper stays in place.
+
+### 1.15.0 · December 9, 2026
+
+**Flexible header widget grid**
+
+- Place widgets in empty cells and keep deliberate gaps on wide screens. Narrow layouts reflow without changing saved positions.
+- Preview the drop target and swap widgets of the same size.
+
+### 1.14.0 · December 9, 2026
+
+**Year view for calendars**
+
+- Open a Gregorian or Hijri year from its monthly widget. Browse years, return to today, or open a date’s agenda.
+
+### 1.13.0 · December 9, 2026
+
+**Monthly header calendars**
+
+- Add separate Gregorian and Hijri month widgets with today highlighted and access to the local agenda.
+
+### 1.12.1 · December 9, 2026
+
+**Size limits for header widgets**
+
+- Resize each widget within limits suited to its content. Search, prayer times, and daily encouragement stay one row tall.
+
+### 1.12.0 · December 8, 2026
+
+**Move and resize widgets from the header**
+
+- Drag a widget by its handle to place it in a suitable cell. Resize it in grid increments using its edge handles.
+
 ### 1.11.2 · December 8, 2026
 
 **More informative header widgets**
