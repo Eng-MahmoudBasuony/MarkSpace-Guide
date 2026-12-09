@@ -2,9 +2,66 @@
 
 [MarkSpace project guide](../README.md) · [Chrome Web Store](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa)
 
-Version numbers, dates, and English notes from the in-app release history. Dates refer to the release notes. The Chrome Web Store shows the version currently available to install.
+Version numbers, dates, and English notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
 ## Latest versions
+
+### 1.24.0 · December 9, 2026
+
+**Lighter images and an offline wallpaper**
+
+Submitted to the Chrome Web Store for review on December 9, 2026. The public listing still showed 1.23.0 at the last check.
+
+- New images are sized for their use as workspace wallpapers or folder covers.
+- Use the default wallpaper when Unsplash is unavailable while preserving your selection.
+
+### 1.23.0 · December 9, 2026
+
+**Preview card layout before applying**
+
+- Choose size and spacing directly, preview named cards, and compare the current layout with the packed layout before applying.
+
+### 1.22.0 · December 9, 2026
+
+**Clearer Quick Access group settings**
+
+- Preview both group layouts and see pin counts and management actions on each group card.
+
+### 1.21.0 · December 9, 2026
+
+**Weekend highlights**
+
+- A small sparkle marks Friday and Saturday in the Week and prayer widget and its library preview.
+
+### 1.20.1 · December 9, 2026
+
+**Clearer Week and prayer preview**
+
+- The Week and prayer preview puts both dates above the seven-day row, with the prayer progress and countdown below.
+
+### 1.20.0 · December 9, 2026
+
+**Search beside Week and prayer**
+
+- The default header shows two widgets, Search and Week and prayer. They sit side by side on wide screens and stack on narrow screens. Existing saved layouts keep their arrangement.
+
+### 1.19.0 · December 9, 2026
+
+**Week and prayer widget**
+
+- A new widget combines the week, the Hijri date, and next-prayer progress. Open the year from the icon or a month from its date, and use the speaker to toggle adhan.
+
+### 1.18.0 · December 9, 2026
+
+**A wider header widget layout**
+
+- Arrange widgets across the workspace width. A subtle boundary and a single drop outline guide placement, and your wide-screen anchors survive a window resize.
+
+### 1.17.1 · December 9, 2026
+
+**Next prayer in the compact widget**
+
+- The compact prayer widget prioritizes the next prayer, its countdown, and the progress bar. Last-third details are available in the Qiyam tab.
 
 ### 1.17.0 · December 9, 2026
 
