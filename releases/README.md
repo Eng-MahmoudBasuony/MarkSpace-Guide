@@ -10,7 +10,7 @@ Version numbers, dates, and English notes from the in-app release history. Some 
 
 **Inline wallpaper attribution**
 
-Submitted to the Chrome Web Store for review on December 9, 2026, with automatic publication after approval.
+Published on the Chrome Web Store on December 9, 2026.
 
 - Unsplash credits appear beside the preview and at the end of page content instead of floating over the workspace.
 
