@@ -6,11 +6,43 @@ Version numbers, dates, and English notes from the in-app release history. Some 
 
 ## Latest versions
 
+### 1.25.4 · December 9, 2026
+
+**Inline wallpaper attribution**
+
+Submitted to the Chrome Web Store for review on December 9, 2026, with automatic publication after approval.
+
+- Unsplash credits appear beside the preview and at the end of page content instead of floating over the workspace.
+
+### 1.25.3 · December 9, 2026
+
+**Clearer sync diagnostics**
+
+- Technical details show the extension version, failed request and attempt count when available.
+
+### 1.25.2 · December 9, 2026
+
+**Retry slow Google Drive reads**
+
+- Sync retries stalled Drive reads within its time budget and distinguishes read and write timeouts.
+
+### 1.25.1 · December 9, 2026
+
+**Wallpaper preview while loading**
+
+- The wallpaper card shows loading and uses the default wallpaper if the image cannot load. Applying a new wallpaper shows progress while the full-size image loads.
+
+### 1.25.0 · December 9, 2026
+
+**See MarkSpace storage on Drive**
+
+- Check the space used by MarkSpace in your connected Drive account from sync settings, without changing files or starting sync.
+
 ### 1.24.0 · December 9, 2026
 
 **Lighter images and an offline wallpaper**
 
-Submitted to the Chrome Web Store for review on December 9, 2026. The public listing still showed 1.23.0 at the last check.
+Published on the Chrome Web Store on December 9, 2026.
 
 - New images are sized for their use as workspace wallpapers or folder covers.
 - Use the default wallpaper when Unsplash is unavailable while preserving your selection.
