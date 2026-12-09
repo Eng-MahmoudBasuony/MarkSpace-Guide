@@ -6,6 +6,13 @@ Version numbers, dates, and English notes from the in-app release history. Dates
 
 ## Latest versions
 
+### 1.17.0 · December 9, 2026
+
+**Add and arrange header widgets**
+
+- Open the widget library directly from the plus button beside Home. Adding a widget closes the library and saves the new widget in an available space.
+- Snap widgets toward the center as you drag. A single outline shows where the widget will land or which position it will swap into.
+
 ### 1.16.1 · December 9, 2026
 
 **Apply wallpaper adjustments in place**
