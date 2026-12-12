@@ -6,6 +6,16 @@ Version numbers, dates, and English notes from the in-app release history. Some 
 
 ## Latest versions
 
+### 1.33.1 · December 13, 2026
+
+**Liquid Glass Gray**
+
+- Choose Liquid Glass Gray in the toolbar or appearance settings for lighter charcoal surfaces with bright text and icons. Your other theme choices remain available.
+- Quick Access groups let more wallpaper show through, even when you hover over a shortcut.
+- Glass highlights follow folder edges while preserving cover images, folder shapes, blur and shading.
+
+This package includes the appearance updates from 1.32.1 through 1.33.0. The final Gray palette replaces the light preview from 1.33.0.
+
 ### 1.32.0 · December 12, 2026
 
 **Glass workspace themes**
