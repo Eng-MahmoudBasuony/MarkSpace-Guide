@@ -10,6 +10,8 @@ Version numbers, dates, and English notes from the in-app release history. Some 
 
 **Sync and restore reliability**
 
+Submitted to the Chrome Web Store for review on December 12, 2026. Automatic publication is enabled after approval.
+
 - New Drive files keep the same ID if the browser resends an upload after a connection drops, preventing a duplicate file.
 - Restore and conflict review distinguish the local bookmarks bar from the account bookmarks bar, even when IDs differ between devices.
 - Closing a backup preview returns keyboard focus to the button that opened it.
