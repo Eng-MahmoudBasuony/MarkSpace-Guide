@@ -6,6 +6,122 @@ Version numbers, dates, and English notes from the in-app release history. Some 
 
 ## Latest versions
 
+### 1.28.7 · December 12, 2026
+
+**Sync and restore reliability**
+
+- New Drive files keep the same ID if the browser resends an upload after a connection drops, preventing a duplicate file.
+- Restore and conflict review distinguish the local bookmarks bar from the account bookmarks bar, even when IDs differ between devices.
+- Closing a backup preview returns keyboard focus to the button that opened it.
+
+### 1.28.6 · December 12, 2026
+
+**Recover offline bookmark edits**
+
+- MarkSpace saves a local copy of a bookmark or folder edited offline. If it disappears from Chrome bookmarks, you can review it and restore it to a separate folder.
+
+### 1.28.5 · December 11, 2026
+
+**Better Chrome Sync compatibility**
+
+- Sync continues when Chrome and Drive deliver the same new bookmark with different IDs, keeping one copy and preserving your other changes.
+
+### 1.28.4 · December 11, 2026
+
+**Clearer offline sync**
+
+- Sync shows a clear message when you’re offline. If automatic sync is enabled, it retries without asking you to sign in again.
+
+### 1.28.3 · December 11, 2026
+
+**Sync notice language after restore**
+
+- Sync success notices use the current language when a restored workspace changes it during the operation.
+
+### 1.28.2 · December 11, 2026
+
+**Clearer sync conflict review**
+
+- Folder conflict reviews show the folder name, including reviews saved with a child link as their heading.
+- When two devices make different decisions for the same conflict, a fresh review lets you settle it and keeps both earlier decisions for recovery.
+
+### 1.28.1 · December 11, 2026
+
+**Safer backup recovery**
+
+- Restore checks workspace limits and bookmark identities before writing, and preserves verified bookmark identities during recovery.
+
+### 1.28.0 · December 11, 2026
+
+**Backup previews and workspace restoration**
+
+- Browse backups with workspace cards and compare them with current data before restoring.
+- Restore selected items, copy into a folder, or replace the workspace after verifying a local recovery copy.
+
+### 1.27.5 · December 10, 2026
+
+**Safer sign-out and reconnection**
+
+- Signing out stops the connection on this device. Reconnecting preserves sync history and waits for your permission to sync.
+- Temporary Google connection failures show a specific message, and late results from a previous connection are ignored.
+
+### 1.27.4 · December 10, 2026
+
+**Matching conflict decisions**
+
+- Sync recognizes the same conflict decision from two devices, even when the recovery archive captions differ.
+
+### 1.27.3 · December 10, 2026
+
+**Google verification timeout**
+
+- More time to complete verification during manual Google sign-in.
+
+### 1.27.2 · December 10, 2026
+
+**Backup reliability fixes**
+
+- Handle backup library setup started from two devices at the same time.
+- Keep the newest captured backups when an older upload finishes later.
+- A skipped automatic backup can try again after the next successful sync when the previous attempt was blocked by an active operation.
+
+### 1.27.1 · December 10, 2026
+
+**More accurate next sync times**
+
+- Keep the next sync time current across tabs after rescheduling, including retry delays.
+
+### 1.27.0 · December 10, 2026
+
+**Sync status on this device**
+
+- See pending changes in a dedicated notice and the next scheduled sync alongside the last successful one.
+
+### 1.26.2 · December 10, 2026
+
+**Scheduled backup times**
+
+- See the expected day and time under each automatic backup schedule.
+
+### 1.26.1 · December 10, 2026
+
+**Consistent backup terminology**
+
+- Consistent backup wording in settings, scheduling, creation and restore dialogs.
+
+### 1.26.0 · December 10, 2026
+
+**Independent backup library**
+
+- Separate sync, backup and storage tabs, with an interval slider and each device’s last successful sync.
+- Create backups manually or enable a daily, weekly or monthly schedule. Keep the latest 2, 3, 5 or 10 copies in the separate library.
+
+### 1.25.5 · December 10, 2026
+
+**Clearer device-specific sync pause**
+
+- The sync status, pause button and confirmation clarify that pausing applies only to this device.
+
 ### 1.25.4 · December 9, 2026
 
 **Inline wallpaper attribution**
