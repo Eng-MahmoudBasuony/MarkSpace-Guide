@@ -6,6 +6,67 @@ Version numbers, dates, and English notes from the in-app release history. Some 
 
 ## Latest versions
 
+### 1.32.0 · December 12, 2026
+
+**Glass workspace themes**
+
+- Choose Liquid Glass Dark or Liquid Glass MarkSpace for widgets, cards, menus and settings while keeping your folder styles.
+- Narrow calendars show weekday initials. Opening another card menu closes the previous one.
+
+### 1.31.1 · December 12, 2026
+
+**Compact theme picker**
+
+- A compact icon aligned with the app bar controls opens the theme picker. Theme names appear in the menu.
+
+### 1.31.0 · December 12, 2026
+
+**Theme picker in the app bar**
+
+- Choose Classic, wallpaper-adaptive Liquid Glass or Liquid Glass Dark from the app bar. The Quick Access group picker uses GlassSelect in Liquid Glass.
+
+### 1.30.3 · December 12, 2026
+
+**Quick Access glass**
+
+- Liquid Glass adds a frosted group surface and highlighted icon tiles to Quick Access.
+
+### 1.30.2 · December 12, 2026
+
+**Quick Access add button**
+
+- In Liquid Glass, the Quick Access add button matches the add button in Collections & bookmarks.
+
+### 1.30.1 · December 12, 2026
+
+**Liquid Glass for the app bar**
+
+- Liquid Glass applies to the top app bar. Widgets, pages, and dialogs use the Classic appearance with your selected wallpaper and colors.
+
+### 1.30.0 · December 12, 2026
+
+**Liquid Glass across MarkSpace**
+
+- Liquid Glass now styles navigation, widgets, the bookmark manager, settings, restore dialogs, and product information. Navigation responds to hover and press, and surfaces respect reduced transparency.
+
+### 1.29.2 · December 12, 2026
+
+**Classic-inspired light glass**
+
+- The clear week strip follows its card’s tone in light and dark modes. Light Liquid Glass gives Search and Week and Prayer a shared Classic-inspired tint.
+
+### 1.29.1 · December 12, 2026
+
+**Clear glass week strip**
+
+- The seven weekdays share one clear glass surface that responds to hover and press. Select a day to open its agenda.
+
+### 1.29.0 · December 12, 2026
+
+**Liquid Glass for Week and Prayer**
+
+- Choose Liquid Glass Standard in appearance settings for a glass Week and Prayer widget. Open the calendar from the month or a day's agenda from the weekly strip.
+
 ### 1.28.7 · December 12, 2026
 
 **Sync and restore reliability**
