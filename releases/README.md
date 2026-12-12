@@ -10,6 +10,8 @@ Version numbers, dates, and English notes from the in-app release history. Some 
 
 **Liquid Glass Gray**
 
+Published on the Chrome Web Store on December 13, 2026.
+
 - Choose Liquid Glass Gray in the toolbar or appearance settings for lighter charcoal surfaces with bright text and icons. Your other theme choices remain available.
 - Quick Access groups let more wallpaper show through, even when you hover over a shortcut.
 - Glass highlights follow folder edges while preserving cover images, folder shapes, blur and shading.
