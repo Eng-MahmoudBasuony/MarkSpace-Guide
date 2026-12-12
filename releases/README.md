@@ -10,6 +10,8 @@ Version numbers, dates, and English notes from the in-app release history. Some 
 
 **Glass workspace themes**
 
+Published on the Chrome Web Store on December 13, 2026.
+
 - Choose Liquid Glass Dark or Liquid Glass MarkSpace for widgets, cards, menus and settings while keeping your folder styles.
 - Narrow calendars show weekday initials. Opening another card menu closes the previous one.
 
