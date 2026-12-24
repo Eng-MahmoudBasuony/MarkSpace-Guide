@@ -8,6 +8,8 @@
 
 Organize bookmarks, reopen a project’s tabs and turn notes into tasks. Plan your day with calendars and prayer times, then start a Pomodoro session to focus on your next priority.
 
+**Switch browsers and pick up where you left off.** Use the same extension and a full backup to [move your workspace](#browsers) from Chrome to Brave or Edge on desktop without rebuilding it from scratch.
+
 Start for free without an account. MarkSpace saves your workspace locally by default. Connect Google Drive when you want to sync across devices.
 
 [Install free](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa) · [العربية](README.ar.md) · [Illustrated guide](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en.html) · [Release notes](releases/README.md)
@@ -22,7 +24,9 @@ Start for free without an account. MarkSpace saves your workspace locally by def
 
 [Widget library](#widgets) · [Pomodoro](#pomodoro) · [Calendars and agenda](#calendars) · [Prayer times and Qiyam al-Layl](#prayer)
 
-[Themes and language](#themes) · [Wallpapers and rotation](#wallpapers) · [Google Drive sync](#sync) · [Backups, import and recovery](#backups)
+[Themes and language](#themes) · [Wallpapers and rotation](#wallpapers)
+
+[Move your workspace between browsers](#browsers) · [Google Drive sync](#sync) · [Backups, import and recovery](#backups)
 
 <a name="bookmarks"></a>
 
@@ -131,6 +135,18 @@ Start for free without an account. MarkSpace saves your workspace locally by def
 - **Photo libraries** — Search Unsplash and Pexels from the picker with a connected provider. Check available request limits and usage estimates before searching again.
 - **Photo selection** — Mix local photos and favorites, or use random results. Rotate every 5, 15 or 30 minutes, every 1 or 3 hours, or daily.
 - **Transitions** — Choose crossfade, gentle zoom, slide or no motion. Pause rotation or step through photos. Settings follows the same schedule.
+
+<a name="browsers"></a>
+
+## Move your workspace between browsers
+
+Install the same MarkSpace extension from the Chrome Web Store in [Brave](https://support.brave.app/hc/en-us/articles/360017909112-How-can-I-add-extensions-to-Brave) or [Microsoft Edge](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge) on desktop. Support for individual features, especially Google sign-in and sync, can vary across browsers that accept Chrome extensions.
+
+1. **In your current browser** — Open Settings → Import & export → Full backup. The file includes bookmarks, folders, notes, Quick Access groups and saved work sessions.
+2. **In the new browser** — Open Import & export, select the backup file and preview its contents. If you already have work there, back it up before choosing a full replacement.
+3. **After restoring** — Check your folders, notes and saved sessions before removing anything from the original browser.
+
+Installing the extension alone does not transfer data. A file transfer works without an account. For ongoing Google Drive sync, connect both browsers where Google sign-in is supported.
 
 <a name="sync"></a>
 
