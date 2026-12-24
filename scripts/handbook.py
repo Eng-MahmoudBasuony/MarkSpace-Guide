@@ -3,6 +3,7 @@ from html import escape as e
 from pathlib import Path
 import json, re
 from directory_labels import GROUP_LABELS, LABELS
+from step_visuals import STEPS, visual_html
 import guide_daily, guide_advanced, guide_widgets
 
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
@@ -16,9 +17,7 @@ GROUPS = [
     ('Your data','بياناتك','sync backups browsers privacy'),
     ('Help & updates','المساعدة والتحديثات','troubleshooting releases')]
 IDS = ' '.join(g[2] for g in GROUPS).split()
-IMAGES = dict(start='workspace',workspace='workspace bookmarks',collections='quick collections manager',
-    quick='picker',pomodoro='pomodoro pomodoro-2 pomodoro-3',backgrounds='providers rotation wallpaper',
-    providers='unsplash pexels',backups='backup',browsers='backup sync',privacy='sync',troubleshooting='search sync',releases='releases')
+
 
 def build(lang, store):
     ar = lang == 'ar'
@@ -30,7 +29,9 @@ def build(lang, store):
     assert len(data)==len(IDS) and set(topics)==set(IDS),set(topics)^set(IDS)
     out = DOCS / lang
     out.mkdir(exist_ok=True)
-    (out/'search.json').write_text(json.dumps(topics,ensure_ascii=False))
+    index = {key: [*topic, [t(en, arabic) for _, en, arabic in STEPS[key]]]
+             for key, topic in topics.items()}
+    (out/'search.json').write_text(json.dumps(index,ensure_ascii=False))
     def prose(value):
         text = e(value)
         if not ar: return text
@@ -49,15 +50,15 @@ def build(lang, store):
         def adjacent(j,label):
             if not 0<=j<len(IDS): return ''
             return f'<a rel="{"next" if j>i else "prev"}" href="{IDS[j]}.html"><small>{label}</small>{title(IDS[j])}</a>'
-        pictures=IMAGES.get(key,key).split()
-        if (DOCS/f'assets/v2/{key}-2-{lang}.jpg').exists() and key not in IMAGES:
-            pictures += [f'{key}-{n}' for n in range(2,10) if (DOCS/f'assets/v2/{key}-{n}-{lang}.jpg').exists()]
         zoom=t('Enlarge image','تكبير الصورة')
-        def picture(n,img):
-            label=caption(img,ar) or name
-            return f'<figure><a class="zoom" href="../assets/v2/{img}-{lang}.jpg" aria-label="{zoom} · {e(label)}"><img src="../assets/v2/{img}-{lang}.jpg" alt="{e(label)}" loading="lazy"><span>⤢</span></a><figcaption>{prose(label)} · <bdi dir="ltr">{n}/{len(pictures)}</bdi></figcaption></figure>'
-        gallery=''.join(picture(n,img) for n,img in enumerate(pictures,1))
-        actions=''.join(f'<li id="step-{n}"><a href="#step-{n}" aria-label="{t("Link to step","رابط الخطوة")} {n}">{n}</a><div><h3>{prose(label)}</h3><p>{prose(text)}</p></div></li>' for n,(label,text) in enumerate(steps,1))
+        assert len(STEPS[key]) == len(steps), key
+        def action(n, step, illustration):
+            source, en, arabic = illustration
+            heading = t(en, arabic)
+            media = visual_html(source, lang, step[0], zoom, prose)
+            return f"""<li id="step-{n}"><a href="#step-{n}" aria-label="{t('Link to step','رابط الخطوة')} {n}">{n}</a>
+<div><h3>{prose(heading)}</h3><p>{prose(step[1])}</p></div>{media}</li>"""
+        actions=''.join(action(n, step, STEPS[key][n-1]) for n,step in enumerate(steps,1))
         choices=''.join(f'<div><dt>{prose(label)}</dt><dd>{prose(text)}</dd></div>' for label,text in options)
         expanded = ' open' if key in ('backups','sync','privacy','providers','browsers') else ''
         reference = f'<details class="help reference"{expanded}><summary>{t("More about the options","شرح الخيارات")}</summary><dl>{choices}</dl></details>' if choices else ''
@@ -73,7 +74,7 @@ def build(lang, store):
         page=f'''<!doctype html>
 <html lang="{lang}" dir="{t('ltr','rtl')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(name)} · MarkSpace {guide}</title><meta name="description" content="{e(intro)}">
-<link rel="icon" href="../assets/markspace.png"><link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../glass.css"><script src="../theme.js"></script><script src="../guide.js" defer></script></head>
+<link rel="icon" href="../assets/markspace.png"><link rel="stylesheet" href="../guide.css?v=illustrated"><link rel="stylesheet" href="../glass.css"><script src="../theme.js"></script><script src="../guide.js" defer></script></head>
 <body data-topic="{key}"><a class="skip" href="#article">{t('Skip to article','انتقل للشرح')}</a>
 <header><div><a class="brand" href="../{home}"><img src="../assets/markspace.png" width="36" height="36" alt="">MarkSpace</a><span>/ {guide}</span>
 <a lang="{other}" id="lang" href="../{other}/{key}.html">{t('العربية','English')}</a><button data-theme aria-label="{t('Change theme','تغيير المظهر')}">◐</button>
@@ -85,8 +86,7 @@ def build(lang, store):
 <main id="article"><div class="crumb"><a href="../{home}">{t('Home','الرئيسية')}</a> / {guide} / {section}</div>
 <small>{section}　·　<bdi dir="ltr">{i+1:02} / {len(IDS)}</bdi></small><h1>{title(key)}</h1><p class="intro">{prose(intro)}</p>
 <div class="path">{prose(path)}</div>{extra}
-<div class="lesson">{gallery if len(pictures)==1 else '<div class="gallery">'+gallery+'</div>'}
-<div class="instructions"><h2>{t('Step by step','الخطوات')}</h2><ol>{actions}</ol></div></div>
+<div class="instructions"><h2>{t('Step by step','الخطوات')}</h2><ol>{actions}</ol></div>
 {reference}
 <aside><strong>{t('Tip','نصيحة')}</strong><p>{prose(tip)}</p></aside>
 <details class="help"><summary>{t('If something goes wrong','لو واجهتك مشكلة')}</summary><p>{prose(problem)}</p></details>
@@ -107,24 +107,3 @@ def build(lang, store):
         return f'<div><h3><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="{icons[GROUPS.index(row)]}"/></svg>{t(*GROUP_LABELS[row[2].split()[0]])}</h3>{links}</div>'
     return f'''<section class="directory" id="handbook"><p class="section-label">MarkSpace · v{VERSION}</p>
 <h2>{t('How can MarkSpace help you today?','كيف يساعدك MarkSpace في يومك؟')}</h2><div>{''.join(map(directory,GROUPS))}</div></section>'''
-
-def caption(img,ar):
-    return {
-    'providers':('Background settings','إعدادات الخلفية'),
-    'unsplash':('Unsplash · Access Key','مفتاح الوصول إلى Unsplash'),
-    'pexels':('Pexels · API key','مفتاح Pexels'),
-    'manager':('Bookmark manager and folder tree','مدير العلامات وشجرة المجلدات'),
-    'workspace':('A new tab with widgets, shortcuts and collections','تبويب جديد يضم الودجات والاختصارات والمجموعات'),
-    'quick':('Choose what to add to your workspace','اختيار ما تضيفه لمساحتك'),
-    'picker':('Pin a saved item to Quick Access','تثبيت عنصر محفوظ في الوصول السريع'),
-    'collections':('Folder cards in the workspace','بطاقات المجلدات في مساحة العمل'),
-    'bookmarks':('Bookmark settings','إعدادات العلامات المرجعية'),
-    'pomodoro':('Choose a timer face','اختيار شكل المؤقّت'),
-    'pomodoro-2':('Set the session lengths','ضبط مدد الجلسات'),
-    'pomodoro-3':('Preview sounds and adjust alerts','معاينة الأصوات وضبط التنبيهات'),
-    'sync':('Storage and sync controls','خيارات التخزين والمزامنة'),
-    'backup':('Import and export settings','إعدادات الاستيراد والتصدير'),
-    'search':('Search results for TypeScript','نتائج البحث عن TypeScript'),
-    'rotation':('Automatic wallpaper rotation','تغيير الخلفيات تلقائيًا'),
-    'wallpaper':('Background editor','محرّر الخلفيات')
-    }.get(img,('',''))[int(ar)]

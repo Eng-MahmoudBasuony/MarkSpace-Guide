@@ -601,37 +601,43 @@ main footer small {
     gap: 11px;
   }
 }
-@media (min-width: 1200px) {
-  .lesson:has(> figure) {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(24px, 2.4vw, 44px);
-    margin-block: 30px;
-  }
-  .lesson > figure {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0;
-  }
-  .lesson > figure img {
-    max-height: min(68vh, 680px);
-  }
-  .lesson > figure + .instructions {
-    grid-area: 1 / 1;
-  }
-  .lesson > figure + .instructions h2 {
-    margin-block-start: 0;
-  }
-  .gallery img {
-    height: clamp(235px, 20vw, 380px);
-  }
-  .gallery + .instructions ol {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 36px;
-  }
-  .gallery + .instructions li {
-    border-block-start: 1px solid var(--edge);
-  }
+
+.instructions li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(20px, 3vw, 40px);
+}
+.instructions li > div { min-width: 0; }
+.instructions figure { grid-column: 1 / -1; margin: 0; min-width: 0; }
+.instructions figcaption { text-align: center; }
+.instructions .zoom img { max-height: 320px; }
+.process > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--shine);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  gap: 8px;
+  padding: 24px 12px;
+}
+.process b {
+  background: var(--mint);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  text-align: center;
+  padding: 10px;
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+.process i { color: var(--accent); font: 22px system-ui; }
+@media (min-width: 1024px) {
+  .instructions li { grid-template-columns: 34px minmax(0,1fr) minmax(0,1fr); }
+  .instructions figure { grid-column: 3; margin-inline-start: 12px; }
+}
+@media (max-width: 560px) {
+  .process > div { flex-direction: column; gap: 3px; padding: 12px; }
+  .process i { transform: rotate(90deg); }
+  [dir=rtl] .process i { transform: rotate(-90deg); }
 }

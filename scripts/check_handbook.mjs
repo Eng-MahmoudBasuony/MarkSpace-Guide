@@ -72,6 +72,16 @@ try {
             url + " unbalanced gutters " + width,
           );
         }
+        const illustrated = await p.locator(".instructions li").evaluateAll(rows =>
+          rows.length > 0 && rows.every(row => {
+            const media = row.querySelector("figure");
+            if (!media || !media.offsetWidth || media.scrollWidth > media.clientWidth + 1) return false;
+            const img = media.querySelector("img");
+            return img ? img.naturalWidth > 0 && img.alt.length > 0 &&
+              img.closest("a").href === img.src : media.querySelectorAll("b").length >= 2;
+          })
+        );
+        assert(illustrated, url + " step illustration " + width);
         const layoutOK = await p.evaluate(() => {
           const size = (selector) =>
             parseFloat(
