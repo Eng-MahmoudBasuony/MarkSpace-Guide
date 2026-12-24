@@ -58,6 +58,8 @@ def build(lang, store):
         gallery=''.join(picture(n,img) for n,img in enumerate(pictures,1))
         actions=''.join(f'<li id="step-{n}"><a href="#step-{n}" aria-label="{t("Link to step","رابط الخطوة")} {n}">{n}</a><div><h3>{prose(label)}</h3><p>{prose(text)}</p></div></li>' for n,(label,text) in enumerate(steps,1))
         choices=''.join(f'<div><dt>{prose(label)}</dt><dd>{prose(text)}</dd></div>' for label,text in options)
+        expanded = ' open' if key in ('backups','sync','privacy','providers','browsers') else ''
+        reference = f'<details class="help reference"{expanded}><summary>{t("More about the options","شرح الخيارات")}</summary><dl>{choices}</dl></details>' if choices else ''
         extra={'releases':f'<a href="{HISTORY}">{t("Full release history in English","كل الإصدارات بالإنجليزية")} ↗</a>',
         'privacy':f'<a href="../privacy.html">{t("Privacy policy","سياسة الخصوصية")} ↗</a>',
         'providers':'<a href="https://unsplash.com/developers">Unsplash ↗</a> · <a href="https://www.pexels.com/api/">Pexels ↗</a>',
@@ -83,7 +85,7 @@ def build(lang, store):
 <small>{section}　·　<bdi dir="ltr">{i+1:02} / {len(IDS)}</bdi></small><h1>{title(key)}</h1><p class="intro">{prose(intro)}</p>
 <div class="path">{prose(path)}</div>{extra}{gallery if len(pictures)==1 else '<div class="gallery">'+gallery+'</div>'}
 <h2>{t('Step by step','الخطوات')}</h2><ol>{actions}</ol>
-{'<h2>'+t('Details & options','التفاصيل والخيارات')+'</h2><dl>'+choices+'</dl>' if choices else ''}
+{reference}
 <aside><strong>{t('Tip','نصيحة')}</strong><p>{prose(tip)}</p></aside>
 <details class="help"><summary>{t('If something goes wrong','لو واجهتك مشكلة')}</summary><p>{prose(problem)}</p></details>
 <footer>{adjacent(i-1,t('Previous','السابق'))}{adjacent(i+1,t('Next','التالي'))}</footer></main></div>
