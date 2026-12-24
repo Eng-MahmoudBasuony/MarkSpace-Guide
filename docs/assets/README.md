@@ -15,3 +15,9 @@ Photos used inside the example workspace:
 - Daily Essentials: https://images.unsplash.com/photo-1495474472287-4d71bcdd2085
 
 The El Messiri font is redistributed with its accompanying OFL license in `fonts/ElMessiri-OFL.txt`.
+
+## README screenshots for 1.38.7
+
+The [Arabic and English captures](../../releases/1.38.7/) come from the 1.38.7 Chrome package in isolated Chromium profiles with sample bookmarks, events and sessions. The wallpaper rotation example uses four local pictures. No personal account or provider key was used.
+
+The workspace uses the bundled landscape. The code, design and library covers use the photo sources listed above. The [coffee cover](https://images.unsplash.com/photo-1442512595331-e89e73853f31) is specific to this set.

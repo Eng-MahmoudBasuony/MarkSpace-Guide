@@ -14,7 +14,7 @@ MarkSpace turns your bookmarks into a visual workspace with notes, calendars and
 
 **Switching browsers?** [Take your workspace with you](#browsers) using a full backup. Install the same extension in Chrome, Brave or Microsoft Edge on desktop.
 
-![MarkSpace workspace](docs/assets/workspace-photo-en.png)
+![MarkSpace 1.38.7 with a calendar, Pomodoro timer, pinned folders and four project covers](releases/1.38.7/workspace-en.jpg)
 
 ## Get started
 
@@ -69,6 +69,8 @@ MarkSpace turns your bookmarks into a visual workspace with notes, calendars and
 - **Quick search** — Find a bookmark or folder by name or website. Use the arrow keys to select a result, Enter to open it and Esc to close search.
 - **Web search** — Switch the search bar from saved bookmarks to Google, Bing or DuckDuckGo.
 
+![Quick search showing the folder path for TypeScript docs](releases/1.38.7/search-en.jpg)
+
 <a name="sessions"></a>
 
 ### Work sessions
@@ -77,6 +79,8 @@ MarkSpace turns your bookmarks into a visual workspace with notes, calendars and
 
 - **Save a session** — Select the tabs you need and name the session. Your original tabs stay open.
 - **Resume a project** — Review saved tabs, reopen a selection in a new window and skip sites that are already open. Edit or delete sessions as projects change.
+
+![Two saved work sessions with tab counts and review controls](releases/1.38.7/sessions-en.jpg)
 
 <a name="plan"></a>
 
@@ -111,6 +115,8 @@ MarkSpace turns your bookmarks into a visual workspace with notes, calendars and
 - **Time** — Start with 25 minutes of focus, a 5-minute break and a 15-minute break after four rounds. Use a preset or set your own durations and round count.
 - **Timer style** — Switch between a progress bar, a ring and a flip clock without resetting the session.
 - **Alerts** — Preview separate sounds for focus and break endings, adjust volume or mute sounds, and toggle browser notifications.
+
+![Pomodoro timer settings with progress bar, ring and flip clock previews](releases/1.38.7/pomodoro-en.jpg)
 
 <a name="calendars"></a>
 
@@ -153,8 +159,12 @@ MarkSpace turns your bookmarks into a visual workspace with notes, calendars and
 
 - **Backgrounds** — Use the default photo, upload your own image, choose a solid color or gradient, or remove the image. Adjust brightness, overlay and blur.
 - **Photo libraries** — Search Unsplash and Pexels from the picker with a connected provider. Check available request limits and usage estimates before searching again.
+![Preview brightness, overlay and blur on a mountain wallpaper](releases/1.38.7/wallpaper-en.jpg)
+
 - **Photo selection** — Mix local photos and favorites, or use random results. Rotate every 5, 15 or 30 minutes, every 1 or 3 hours, or daily.
 - **Transitions** — Choose crossfade, gentle zoom, slide or no motion. Pause rotation or step through photos. Settings follows the same schedule.
+
+![Four favorites set to rotate every 15 minutes with a crossfade](releases/1.38.7/rotation-en.jpg)
 
 <a name="transfer"></a>
 
@@ -192,6 +202,8 @@ Installing the extension alone does not transfer data. A file transfer works wit
 - **Bookmark files** — Export bookmarks as HTML. Preview imports, check possible duplicates and merge items, import into a new folder or replace the destination’s contents.
 - **Backup library** — Save a full backup locally or create backups on Drive. Set a schedule and choose how many cloud copies to keep.
 - **Restore options** — Preview a backup, recover selected items, restore a folder as a separate copy or review a full workspace replacement.
+
+![Import bookmarks, export HTML or save a full backup](releases/1.38.7/backup-en.jpg)
 
 ## Common questions
 
