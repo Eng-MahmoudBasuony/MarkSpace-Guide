@@ -1,26 +1,26 @@
 {
   "lang": "en",
   "ui": {
-    "brandline": "Your links and everyday tools, in one place.",
+    "brandline": "Your links, notes and tasks together in every new tab.",
     "title": "Less time searching.<br>More focus on your work.",
-    "intro": "Organize links into groups, keep frequent sites close, and save project tabs for later. MarkSpace turns a new tab into a workspace you can make your own.",
+    "intro": "Keep links, notes and tasks in every new tab. Follow illustrated steps to save work sessions and move your workspace between supported browsers.",
     "install": "Add to Chrome — free ↗",
     "installshort": "Install free ↗",
     "explore": "See how it works ↓",
     "trust": "Free to use · Arabic & English · Local use needs no account",
     "latest": "Latest version",
-    "features": "MarkSpace features",
-    "featuresTitle": "Your links, ready when you need them.",
-    "featuresIntro": "Choose a feature for a step-by-step visual guide.",
-    "how": "How to use it",
+    "features": "Illustrated guides",
+    "featuresTitle": "From saving one link to reopening a project",
+    "featuresIntro": "Open a page every day? Pin it to Quick Access. Need several pages for one task? Save them as a work session.",
+    "how": "View steps",
     "start": "Getting started",
-    "startTitle": "Start with the sites you use every day.",
+    "startTitle": "Put your daily essentials one click away",
     "faq": "Questions",
-    "faqTitle": "A few questions before you start?",
-    "cta": "Bring the sites you keep coming back to together.",
+    "faqTitle": "What do you need to start, and where is your work saved?",
+    "cta": "Start with a site you use every day. Pin it to every new tab.",
     "copyright": "All rights reserved.",
     "creator": "Created by",
-    "support": "Support & contact ↗",
+    "support": "Get help or report a problem ↗",
     "privacy": "Privacy policy ↗",
     "guide": "User guide",
     "links": "Useful links",
@@ -28,7 +28,7 @@
     "close": "Close",
     "next": "Next",
     "previous": "Previous",
-    "done": "Back to features",
+    "done": "Back to guides",
     "topics": "Guide topics",
     "topicDone": "Choose another topic",
     "step": "Step",
@@ -44,7 +44,7 @@
   "features": [
     {
       "id": "collections",
-      "title": "Keep each project’s links together",
+      "title": "Keep project references together",
       "intro": "Create a folder for each project or topic and keep its useful links together.",
       "extra": "Changes are saved in Chrome bookmarks. Check the folder name before deleting any content.",
       "steps": [
@@ -396,7 +396,7 @@
     },
     {
       "id": "quick",
-      "title": "Keep everyday sites close",
+      "title": "Open a daily site in one click",
       "intro": "Choose existing bookmarks or create a new link. Pinning gives you a shortcut without moving the bookmark.",
       "extra": "Removing a pin or deleting a Quick Access group does not delete its original bookmark. Each group has its own order.",
       "steps": [
@@ -484,7 +484,7 @@
     },
     {
       "id": "sessions",
-      "title": "Save tabs and return to them later",
+      "title": "Close your tabs without losing your place",
       "intro": "Starting a project? Keep its design files, references and task board in a named session.",
       "extra": "Opening a session does not delete it. To sync sessions, connected devices need version 0.29.0 or later.",
       "steps": [
@@ -594,7 +594,7 @@
     },
     {
       "id": "search",
-      "title": "Find the link you need",
+      "title": "Forgot the page title? Try the site name",
       "intro": "You don’t need to remember where every link lives. Type part of a name or address and check the results.",
       "extra": "This searches saved bookmarks. Web search engines are also available in the main search box.",
       "steps": [
@@ -682,7 +682,7 @@
     },
     {
       "id": "backgrounds",
-      "title": "Make the workspace your own",
+      "title": "Keep your links easy to read",
       "intro": "Start with an image from your device. Changing the background needs no account or API key.",
       "extra": "Do not share your key or full backup files. Full backups and sync may include the saved key.",
       "steps": [
@@ -861,7 +861,7 @@
     },
     {
       "id": "item-types",
-      "title": "Folder, link or sticky note?",
+      "title": "Should you save a folder, link or note?",
       "intro": "The screenshot shows all three together: a project folder, a link to a page, and a note for tasks.",
       "extra": "Use folders to organize, links to open pages, and notes for text. Links and notes can be saved inside a folder, and items edited from their ⋯ menu.",
       "steps": [
@@ -1032,8 +1032,8 @@
     {
       "id": "workspace",
       "tab": "Workspace",
-      "title": "Start the day with your links in reach",
-      "text": "Your links and everyday tools, in one place.",
+      "title": "Which site do you open first each morning?",
+      "text": "Pin your inbox or task board to Quick Access so you can open it straight from a new tab.",
       "image": "assets/workspace-photo-en.png",
       "position": "overview",
       "guide": "quick",
@@ -1042,28 +1042,28 @@
     {
       "id": "item-types",
       "tab": "Item types",
-      "title": "Folder, link or sticky note?",
-      "text": "Choose what you want to save: a collection of links, a single page, or a written idea.",
+      "title": "Should you save a folder, link or note?",
+      "text": "Preparing for a meeting? Group the documents in a folder, save the meeting link and jot down your questions in a note.",
       "image": "assets/steps/en-item-types.png",
       "position": "item-types",
       "guide": "item-types",
       "choices": [
         {
           "title": "Folder",
-          "text": "Groups links and folders for a project or topic.",
-          "action": "Add a folder",
+          "text": "Keep the agenda and references together.",
+          "action": "See how to create a folder",
           "step": 2
         },
         {
           "title": "Link",
-          "text": "Saves a page or website address to open later.",
-          "action": "Add a link",
+          "text": "Join the meeting without searching your inbox.",
+          "action": "See how to save a link",
           "step": 3
         },
         {
           "title": "Sticky note",
-          "text": "Keeps ideas, tasks or meeting notes without a URL.",
-          "action": "Add a note",
+          "text": "Write down questions before the meeting and action items afterward.",
+          "action": "See how to write a note",
           "step": 4
         }
       ]
@@ -1071,8 +1071,8 @@
     {
       "id": "collections",
       "tab": "Bookmarks",
-      "title": "Keep each project’s links together",
-      "text": "Group references and tools in folders, with names and covers that are easy to recognize.",
+      "title": "Keep project references together",
+      "text": "Keep designs, documentation and your task board in one folder. Give it a cover you can spot among your other projects.",
       "image": "assets/workspace-photo-en.png",
       "position": "collections",
       "guide": "collections",
@@ -1081,8 +1081,8 @@
     {
       "id": "sessions",
       "tab": "Work sessions",
-      "title": "Save tabs and return to them later",
-      "text": "Save the tabs for a project or task as a session and reopen them when you’re ready.",
+      "title": "Close your tabs without losing your place",
+      "text": "Save your research tabs as a named session and reopen just the pages you need tomorrow. Save edits in each page before closing it.",
       "image": "assets/steps/en-sessions.png",
       "position": "sessions",
       "guide": "sessions",
@@ -1091,8 +1091,8 @@
     {
       "id": "backgrounds",
       "tab": "Backgrounds",
-      "title": "Make the workspace your own",
-      "text": "Choose a background, theme and folder covers, including your own images.",
+      "title": "Keep your links easy to read",
+      "text": "Try a photo from your device. If the details compete with your titles, darken the photo slightly and check the preview.",
       "image": "assets/workspace-photo-en.png",
       "position": "backgrounds",
       "guide": "backgrounds",
@@ -1102,7 +1102,7 @@
       "id": "sync",
       "tab": "Sync",
       "title": "Continue on another device",
-      "text": "Optionally connect Google Drive to sync bookmarks and settings across devices.",
+      "text": "Connect both devices to the same Google account. Check the last successful sync before adding a missing link again.",
       "image": "assets/steps/en-sync.png",
       "position": "sync",
       "guide": "sync",

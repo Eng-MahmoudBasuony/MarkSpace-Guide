@@ -358,7 +358,7 @@
   async function initialize() {
     try {
       const response = await fetch(
-        `content-${language}.json?v=20261201-suggestions`,
+        `content-${language}.json?v=20261224-tours`,
       );
       if (!response.ok) throw new Error("Guide content unavailable");
       content = await response.json();
