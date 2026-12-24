@@ -116,35 +116,45 @@ add("search", [
 add("sessions", [
     "Save and reopen work sessions", "Save several tabs under one name. Later, reopen the whole group or just the pages you need.", "App bar → Work sessions → Save current tabs",
     [["Select project tabs", "Open Work sessions and click Save current tabs. Select the pages you want to reopen together."],
-     ["Name the session", "Enter a name such as Review slides and save. Your tabs stay open."],
-     ["Resume work", "In Work sessions, select the session and choose Review and open. Search by page title or URL. Expand a site to select individual pages or use compact view. With tab access, check the counts before opening. If 30 of 47 selected pages are open, skipping duplicates opens 17. If all are open, the button is disabled."]],
+     ["Name the session", "Enter a name such as Review slides and save. Your tabs stay open. Use the pencil to edit the saved session or the bin to delete it."],
+     ["Resume work", "In Work sessions, select the session and choose Review and open. Search by page title or URL. Expand a site to select individual pages or use compact view. With tab access, check the counts before opening. If 30 of 47 selected pages are open, skipping duplicates opens 17. If all are open, the button is disabled."],
+     ["Tab access", "A dash in the counts means the check is pending. Click Check open tabs and allow access to see which pages are already open."],
+     ["Work sessions widget", "Add Work sessions from the widget library. Hover over a shortened title to read it in full, then choose Resume session."]],
     [["Skip open sites", "Avoid opening another copy of a page already in use."], ["New window", "Keep the selected pages together away from your current tabs."], ["Edit session", "Update the saved selection as the project changes."], ["Delete session", "Remove an obsolete session from your saved list."]],
     "Save work in web apps before closing their tabs. A session reopens addresses and cannot recover unsaved form entries.",
     "If a page is missing, check for duplicate addresses or unsupported browser pages. When reopening, check whether the site is already open."
 ], [
     "احفظ جلسات العمل واستأنفها", "احفظ مجموعة تبويبات باسم واحد لتفتحها معًا أو تختار بعضها لاحقًا.", "الشريط العلوي ← جلسات العمل ← حفظ التبويبات الحالية",
     [["حدّد تبويبات المشروع", "افتح «جلسات العمل» واضغط «حفظ التبويبات الحالية». حدّد الصفحات التي تريد فتحها معًا لاحقًا."],
-     ["سمِّ الجلسة", "اكتب اسمًا للجلسة مثل «مراجعة العرض» واضغط حفظ. ستبقى التبويبات مفتوحة."],
-     ["استأنف العمل", "من «جلسات العمل»، اختر الجلسة ثم راجع الصفحات وحدّد ما تريد فتحه. ابحث بالعنوان أو الرابط، ووسّع اسم الموقع لتحديد صفحاته أو اختر العرض المختصر. عند السماح بقراءة التبويبات وتفعيل التخطّي، إذا كانت ٣٠ صفحة من أصل ٤٧ مفتوحة، يفتح الزر ١٧ فقط. إذا كانت كلها مفتوحة يتعطّل الزر."]],
+     ["سمِّ الجلسة", "اكتب اسمًا للجلسة مثل «مراجعة العرض» واضغط حفظ. ستبقى التبويبات مفتوحة. لتعديل الجلسة المحفوظة اضغط على القلم، ولحذفها اضغط على سلّة المهملات."],
+     ["استأنف العمل", "من «جلسات العمل»، اختر الجلسة ثم راجع الصفحات وحدّد ما تريد فتحه. ابحث بالعنوان أو الرابط، ووسّع اسم الموقع لتحديد صفحاته أو اختر العرض المختصر. عند السماح بقراءة التبويبات وتفعيل التخطّي، إذا كانت ٣٠ صفحة من أصل ٤٧ مفتوحة، يفتح الزر ١٧ فقط. إذا كانت كلها مفتوحة يتعطّل الزر."],
+     ["إذن التبويبات", "إذا ظهرت شرطة مكان العدد، اضغط «فحص التبويبات المفتوحة» واسمح بقراءة التبويبات لمعرفة الصفحات المفتوحة بالفعل."],
+     ["ويدجت جلسات العمل", "أضف «جلسات العمل» من مكتبة الويدجتس. مرّر المؤشر فوق العنوان المختصر لقراءته كاملًا، ثم اضغط «استكمال الجلسة»."]],
     [["تخطّي المواقع المفتوحة", "تجنّب فتح نسخة إضافية من صفحة تعمل عليها بالفعل."], ["نافذة جديدة", "اجمع الصفحات المختارة في نافذة مستقلة عن تبويباتك الحالية."], ["تعديل الجلسة", "حدّث الصفحات المحفوظة مع تطور المشروع."], ["حذف الجلسة", "أزل جلسة انتهى العمل عليها من القائمة المحفوظة."]],
     "احفظ تعديلاتك في تطبيقات الويب قبل إغلاقها. تعيد الجلسة فتح العناوين ولا تستعيد النصوص غير المحفوظة في النماذج.",
     "إذا غابت صفحة، راجع العناوين المكررة وصفحات المتصفح غير المدعومة. عند الاستئناف تأكد أيضًا مما إذا كانت الصفحة مفتوحة بالفعل."
 ])
 add("notes", [
     "Turn sticky notes into tasks", "Create a note in a folder and turn it into a checklist to track your progress.", "Workspace → Add new → Note",
-    [["Write a note", "Open the folder, click Add new and choose Note. Enter a title such as Prepare slides."],
+    [["Write a note", "Open the folder, click Add new and choose Note. Enter a title such as Prepare slides. Choose a paper color and switch between lined and plain paper."],
      ["Build a checklist", "Select Checklist. Add Write the introduction and Choose images as separate items. Tick a completed item to update the progress bar."],
      ["Choose today’s work", "Save the checklist. Add Today’s priorities from the widget library and select up to three tasks."],
-     ["Time a task", "Set the task duration and reminder, then start its timer. Open Focus now to check elapsed time or pause."]],
+     ["Timer settings", "Click the alarm clock with a plus beside a task. Choose a preset or enter hours and minutes. Pick a ring or flip digits, choose a reminder, then save the changes and the checklist."],
+     ["Ring", "Reopen the checklist and click Start under the task. The ring shows progress beside the remaining time. Pause when you step away."],
+     ["Flip digits", "For larger individual digits, click the duration and select the flip style. Elapsed time shows how long you have worked. Remaining time counts down to zero."],
+     ["Card shape", "Open Card shape and select one of the four previews. The green check marks your choice. Save the checklist to see the card in the folder."]],
     [["Appearance and size", "Use color to distinguish projects and choose a size that leaves enough space for the checklist."], ["Pin or collapse", "Keep an important note prominent or fold a long one to save space."], ["Move", "Use the note menu to move it to another folder as the project changes."]],
     "Use Focus now for a specific timed task. Choose Pomodoro when you want a cycle of work and breaks.",
     "If a note is missing from the task picker, check that it contains checklist tasks. If Focus now is empty, start a task timer first."
 ], [
     "حوّل الملاحظات إلى مهام", "أنشئ ملاحظة داخل مجلد، ثم حوّلها إلى قائمة مهام تتابع إنجازها.", "مساحة العمل ← إضافة جديد ← ملاحظة",
-    [["اكتب ملاحظة", "افتح المجلد المطلوب. اضغط «إضافة جديد» ثم «ملاحظة». اكتب عنوانًا مثل «تجهيز العرض»."],
+    [["اكتب ملاحظة", "افتح المجلد المطلوب. اضغط «إضافة جديد» ثم «ملاحظة». اكتب عنوانًا مثل «تجهيز العرض». اختر لون الورقة وجرّب المظهر المسطّر أو السادة."],
      ["أنشئ قائمة مهام", "اختر «قائمة مهام». أضف «كتابة المقدمة» و«اختيار الصور» كلًّا في سطر. ضع علامة صح عند إنهاء مهمة ليتحدّث شريط التقدم."],
      ["حدّد عمل اليوم", "احفظ القائمة. من مكتبة الويدجتس أضف «أولويات اليوم»، ثم اختر حتى ثلاث مهام من القائمة."],
-     ["وقّت مهمة", "حدّد مدة المهمة وتذكيرها، ثم شغّل المؤقّت. افتح «التركيز الآن» لمتابعة الوقت أو إيقاف المؤقّت مؤقتًا."]],
+     ["إعدادات التايمر", "اضغط على المنبّه بعلامة + بجوار المهمة. اختر مدة جاهزة أو أدخل الساعات والدقائق. حدّد شكل العدّاد والتذكير، ثم اضغط «حفظ التغييرات» واحفظ القائمة."],
+     ["حلقة ناعمة", "افتح القائمة مجددًا واضغط «ابدأ» أسفل المهمة. تظهر حلقة بجوار الوقت المتبقي. اضغط «إيقاف مؤقت» إذا احتجت إلى التوقف."],
+     ["أرقام متقلّبة", "اضغط على مدة المهمة واختر «أرقام متقلّبة» لعرض كل رقم في خانة. يوضح «المنقضي» الوقت الذي قضيته في المهمة، ويعدّ «المتبقي» تنازليًا حتى الصفر."],
+     ["شكل البطاقة", "افتح «شكل البطاقة» واختر إحدى المعاينات الأربع. تظهر علامة صح خضراء بجوار اختيارك. احفظ القائمة لترى البطاقة داخل المجلد."]],
     [["المظهر والحجم", "ميّز المشاريع بالألوان واختر حجمًا يتّسع لقائمة المهام."], ["التثبيت والطيّ", "ثبّت الملاحظة المهمة أو اطوِ الملاحظة الطويلة لتوفير المساحة."], ["النقل", "استخدم قائمة الملاحظة لنقلها إلى مجلد آخر مع تطوّر المشروع."]],
     "استخدم «التركيز الآن» لمهمة محددة بوقت، واختر «بومودورو» للتناوب بين العمل والاستراحة.",
     "إذا لم تظهر الملاحظة عند اختيار المهام، فتأكد من احتوائها على قائمة مهام. وإذا كان «التركيز الآن» فارغًا، شغّل مؤقّت مهمة أولًا."

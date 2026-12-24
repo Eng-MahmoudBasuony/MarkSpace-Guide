@@ -32,17 +32,22 @@ search|Tell similar results apart|ميّز النتائج المتشابهة م�
 @engines|Select a web engine|اختر محرك البحث
 sessions
 @session-capture|Save just the tabs for this project|احفظ تبويبات المشروع وحدها
-sessions|Name and save the session|سمِّ الجلسة واحفظها
+~library|Name and save the session|سمِّ الجلسة واحفظها
 @grouped|Reopen only the pages you need|افتح فقط الصفحات التي تحتاجها الآن
+~tree|Check tab access|تحقّق من إذن قراءة التبويبات
+~resume|Resume from the widget|استأنف من الويدجت
 notes
-@create-note|Create a note in your folder|أنشئ ملاحظة داخل مجلدك
-notes|Create a checklist|أنشئ قائمة مهام
+~paper|Create a note in your folder|أنشئ ملاحظة داخل مجلدك
+~list|Create a checklist|أنشئ قائمة مهام
 widgets|Bring today’s tasks into view|ضع مهام اليوم أمامك
-Task > Timer > Focus now/المهمة > المؤقّت > التركيز الآن|See how long a task takes|تابع الوقت الذي تستغرقه المهمة
+~timer|Choose a timer for this task|اختر مؤقّتًا لهذه المهمة
+~ring|Start the countdown|ابدأ العد التنازلي
+~running|Read the flip digits|تابع الوقت بالأرقام المتقلّبة
+~shapes|Preview the saved card|عاين شكل البطاقة
 widgets
 widgets|Add two widgets|أضف أداتين من المكتبة
 workspace|Place related widgets together|ضع الودجات المرتبطة بجوار بعضها
-notes|Pick up to three priorities from your notes|اختر من ملاحظاتك ثلاث أولويات كحد أقصى
+~list|Pick up to three priorities from your notes|اختر من ملاحظاتك ثلاث أولويات كحد أقصى
 Start > Focus now > Pause/ابدأ > التركيز الآن > إيقاف مؤقت|Track time while you work|تابع الوقت أثناء العمل
 pomodoro
 pomodoro|Choose a timer style|اختر شكل المؤقّت
@@ -123,6 +128,9 @@ def visual_html(source, lang, label, zoom, prose):
     legacy = source.startswith('@')
     asset = f'steps/{lang}-{source[1:]}.png' if legacy else f'v2/{source}-{lang}.jpg'
     note = ('لقطة من إصدار سابق' if lang == 'ar' else 'Earlier version') if legacy and source not in {"@grouped","@engines"} else ''
+    if source.startswith('~'):
+        asset = f'preview-1.40.7/{source[1:]}-{lang}.png'
+        note = 'معاينة 1.40.7 · قد يختلف إصدار المتجر' if lang == 'ar' else '1.40.7 preview · Your installed version may differ'
     caption = f'<figcaption>{note}</figcaption>' if note else ''
     return f'''<figure><a class="zoom" href="../assets/{asset}" aria-label="{zoom} · {escape(label)}">
 <img src="../assets/{asset}" alt="{escape(label)}" loading="lazy"><span>⤢</span></a>

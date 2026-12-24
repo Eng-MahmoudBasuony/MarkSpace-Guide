@@ -67,3 +67,9 @@ Automatic refresh verification on December 1, 2026:
 - No live suggestion was created for testing. Final authenticated GitHub submission was not exercised. Existing application/store release remains unchanged.
 
 Reference: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue
+
+## Checklist and session previews · December 24, 2026
+
+Captured 18 localized images in isolated Chromium using synthetic data on development build 1.40.7. Verified the countdown with both counter styles after saving and reopening a checklist. The initial fixture used a regular bookmark URL and the timer rejected it. Repeating with a MarkSpace note URL worked.
+
+The guide checker passed 44 pages. The reader suite passed 294 layouts. After updating the widget illustration, all preview images decoded without horizontal page overflow on notes, sessions and widgets in both languages at 320 and 1440 pixels. The 74 suggestion checks and five version tests passed. These previews do not establish store availability or test live sync.
