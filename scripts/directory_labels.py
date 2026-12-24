@@ -9,7 +9,7 @@ GROUP_LABELS = {
 }
 
 LABELS = {
-    'start': ('Put your first project on the new tab page', 'ابدأ بأول مشروع في تبويب جديد'),
+    'start': ('Install MarkSpace and add a shortcut', 'ثبّت الإضافة وأضف اختصارًا'),
     'workspace': ('Choose where you start and save links', 'حدّد أين تبدأ وأين تحفظ الروابط'),
     'collections': ('Group related links in one folder', 'اجمع المراجع المرتبطة في مجلد واحد'),
     'folders': ('Spot folders by their cover or icon', 'ميّز مجلداتك من الغلاف أو الأيقونة'),

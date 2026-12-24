@@ -4,81 +4,81 @@ from html import escape
 
 ROWS = """
 start
-workspace|Start working without an account|ابدأ العمل دون حساب
-collections|Find the folders you already use|اعثر على مجلداتك المعتادة
-picker|Keep your project board one click away|افتح لوحة مشروعك بنقرة
-sessions|Reopen your research pages together|عُد إلى صفحات البحث معًا
+workspace|Install the extension and open a new tab|ثبّت الإضافة وافتح تبويبًا جديدًا
+@workspace|Click Add new in Quick Access|اضغط «إضافة جديد» في «الوصول السريع»
+picker|Search for Gmail and select it|ابحث عن Gmail واختره
+@create-link|If Gmail is missing, add its address|إذا لم تجد Gmail، أضف عنوانه
 workspace
-bookmarks|Open your work folder first|ابدأ يومك من مجلد العمل
-Work > Save link > Read later/العمل > حفظ رابط > للقراءة لاحقًا|Choose where new links go|حدّد أين تُحفظ الروابط الجديدة
+bookmarks|Choose a home folder|اختر المجلد الرئيسي
+Settings > Bookmarks > Default folder/الإعدادات > العلامات > مجلد الحفظ|Choose where new links go|حدّد أين تُحفظ الروابط الجديدة
 manager|Go up one folder without starting over|ارجع مستوى واحدًا دون العودة للبداية
 collections
-@create-folder|Give project references a home|اجمع مراجع المشروع في مجلد
-@create-link|Save a page you’ll need again|احفظ صفحة ستحتاجها لاحقًا
+@create-folder|Create a folder called References|أنشئ مجلدًا باسم «المراجع»
+@create-link|Choose a link to move|اختر الرابط الذي تريد نقله
 Link > Folder outline > Release/الرابط > ظهور الإطار > أفلت الرابط|Wait for the outline before dropping|انتظر ظهور الإطار قبل إفلات الرابط
 manager|Check the link appears only once|تأكد أن الرابط موجود مرة واحدة
 folders
-@item-menu|Make the folder easy to spot|ميّز المجلد من النظرة الأولى
+@item-menu|Change the folder icon or colour|غيّر أيقونة المجلد أو لونه
 folders|Choose what the card shows|اختر ما يظهر على البطاقة
 @folder-cover|Keep the name clear over the photo|اجعل الاسم واضحًا فوق الصورة
 quick
-workspace|Keep work shortcuts together|اجمع اختصارات العمل في مجموعة
+workspace|Select a Quick Access group|اختر مجموعة الوصول السريع
 picker|Use the path to pick the right folder|ميّز المجلد الصحيح من مساره
-Invoices > Pin > First position/الفواتير > تثبيت > أول المجموعة|Put your most-used shortcut first|ضع الاختصار الأكثر استخدامًا أولًا
+Folder > Pin > Drag/المجلد > تثبيت > سحب|Pin and reorder the folder|ثبّت المجلد وغيّر ترتيب الاختصار
 search
 @search|Find a page by its domain|ابحث باسم الموقع إذا نسيت العنوان
 search|Tell similar results apart|ميّز النتائج المتشابهة من مسارها
-↑ ↓ > Enter or Esc/↑ ↓ > Enter أو Esc|Open a match or return to work|افتح النتيجة أو ارجع إلى عملك
+↑ ↓ > Enter or Esc/↑ ↓ > Enter أو Esc|Open a result or close search|افتح النتيجة أو ارجع إلى عملك
 sessions
 @session-capture|Save just the tabs for this project|احفظ تبويبات المشروع وحدها
-sessions|Name the next action so you remember it|سمّ الجلسة بما تريد فعله عند العودة
+sessions|Name and save the session|سمِّ الجلسة واحفظها
 @session-review|Reopen only the pages you need|افتح فقط الصفحات التي تحتاجها الآن
 notes
-@create-note|Keep the idea beside its references|احتفظ بالفكرة بجوار مراجعها
-notes|Turn a presentation into small tasks|قسّم إعداد العرض إلى مهام صغيرة
+@create-note|Create a note in your folder|أنشئ ملاحظة داخل مجلدك
+notes|Create a checklist|أنشئ قائمة مهام
 widgets|Bring today’s tasks into view|ضع مهام اليوم أمامك
 Task > Timer > Focus now/المهمة > المؤقّت > التركيز الآن|See how long a task takes|تابع الوقت الذي تستغرقه المهمة
 widgets
-widgets|Choose what you want to see each morning|اختر ما تراه كل صباح
+widgets|Add two widgets|أضف أداتين من المكتبة
 workspace|Place related widgets together|ضع الودجات المرتبطة بجوار بعضها
 notes|Pick up to three priorities from your notes|اختر من ملاحظاتك ثلاث أولويات كحد أقصى
 Start > Focus now > Pause/ابدأ > التركيز الآن > إيقاف مؤقت|Track time while you work|تابع الوقت أثناء العمل
 pomodoro
-pomodoro|Choose a timer you can read at a glance|اختر مؤقّتًا تقرؤه بنظرة
-pomodoro-2|Fit the session to your task|اضبط مدة التركيز حسب مهمتك
+pomodoro|Choose a timer style|اختر شكل المؤقّت
+pomodoro-2|Set focus and break times|حدّد مدة التركيز والاستراحة
 pomodoro-3|Tell a break from a new session by sound|ميّز بداية الاستراحة من صوت التنبيه
 workspace|Pause and continue without starting over|أوقف المؤقّت مؤقتًا وأكمل من حيث توقفت
 calendar
-workspace|Check the day before scheduling|تأكد من اليوم قبل تحديد الموعد
-calendar|Add your review meeting to the agenda|أضف اجتماع المراجعة إلى جدولك
-Next month > Today > Agenda/الشهر التالي > اليوم > جدول الأعمال|Return to today after browsing ahead|عُد إلى اليوم بعد تصفّح الأشهر القادمة
+workspace|Select the date|اختر تاريخ الموعد
+calendar|Enter the event name and time|أدخل اسم الموعد ووقته
+Next month > Today > Agenda/الشهر التالي > اليوم > جدول الأعمال|Switch months or return to today|تنقّل بين الشهور أو عُد إلى اليوم
 prayer
-prayer|Match the times to your city|اضبط المواقيت حسب مدينتك
+prayer|Set your city and time zone|حدّد المدينة والمنطقة الزمنية
 Method > Next prayer > Local timetable/طريقة الحساب > الصلاة القادمة > التوقيت المحلي|Compare with your local timetable|قارن الموعد بجدول منطقتك
 widgets|See the next prayer beside your plans|اعرض الصلاة القادمة بجوار مواعيدك
 Preview > Select prayers > Reminders/معاينة > اختيار الصلوات > التذكيرات|Choose when to hear an alert|اختر متى تسمع التنبيه
 appearance
-appearance|Read menus in your preferred language|اقرأ القوائم بلغتك المفضلة
+appearance|Select the interface language|اختر لغة الواجهة
 workspace|Check menu contrast on your wallpaper|تأكد أن القوائم واضحة فوق خلفيتك
 Small > Medium > Large/صغير > متوسط > كبير|Balance card size and visible detail|وازن بين حجم البطاقات ووضوح النص
 collections|Make sure names still fit a narrow window|تأكد من وضوح الأسماء عند تضييق النافذة
 backgrounds
 providers|Start with photos from your device|ابدأ بصور من جهازك
 Favorites > Select two > Rotation/المفضلة > اختيار صورتين > التغيير التلقائي|Skip a picture without losing it|استبعد صورة من التغيير دون حذفها
-rotation|Choose how often the scene changes|حدّد متى تتغيّر الخلفية وكيف
+rotation|Set the interval and transition|حدّد متى تتغيّر الخلفية وكيف
 Previous > Pause > Next/السابقة > إيقاف مؤقت > التالية|Keep a favorite on screen longer|احتفظ بخلفيتك المفضلة مدة أطول
 providers
-providers|Pick a source that works for you|اختر مصدر الصور المناسب لك
+providers|Choose a photo service|اختر خدمة الصور
 unsplash|Find the Unsplash Access Key|اعثر على مفتاح الوصول إلى Unsplash
-pexels|Match each key to its service|احفظ كل مفتاح في خانة خدمته
+pexels|Save the key under the correct service|احفظ كل مفتاح في خانة خدمته
 Balance > Last update > Search/المتبقي > آخر تحديث > بحث|Check your quota before searching again|راجع الحصة المتبقية قبل تكرار البحث
 sync
-backup|Give each device its own recovery copy|احتفظ بنسخة مستقلة لكل جهاز
+backup|Back up both devices|احفظ نسخة احتياطية من كل جهاز
 sync|Confirm the account on your first device|تأكد من الحساب على الجهاز الأول
 Device A > Same account > Device B/الجهاز الأول > نفس الحساب > الجهاز الثاني|Compare changes before accepting them|قارن التغييرات قبل اعتمادها
 manager|Test one folder move before moving more|جرّب نقل مجلد واحد قبل نقل الباقي
 backups
-backup|Keep a way back to today’s data|احفظ نسخة من بيانات اليوم قبل الاستعادة
+backup|Back up your current workspace|احفظ نسخة من مساحة العمل الحالية
 Backup date > Preview > Missing folder/تاريخ النسخة > المعاينة > المجلد المفقود|Locate the folder before restoring|ابحث عن المجلد في المعاينة أولًا
 Original > Separate copy > Compare/الأصل > نسخة مستقلة > مقارنة|Recover a folder alongside your current work|استعد المجلد مع الاحتفاظ بعملك الحالي
 manager|Check both old and new links|جرّب رابطًا مستعادًا وآخر حديثًا
@@ -88,7 +88,7 @@ New browser > Profile > MarkSpace/المتصفح الجديد > الملف ال�
 Backup > Preview > Import/نسخة احتياطية > معاينة > استيراد|Check what the import will change|راجع ما سيتغيّر قبل الاستيراد
 workspace|Compare your shortcuts in both browsers|قارن اختصاراتك في المتصفحين
 privacy
-Browser > Profile > Workspace/المتصفح > الملف الشخصي > مساحة العمل|Keep personal notes in your own profile|احفظ ملاحظاتك في ملفك الشخصي
+Browser > Profile > Workspace/المتصفح > الملف الشخصي > مساحة العمل|Check the active browser profile|تحقّق من الملف الشخصي في المتصفح
 sync|See which account receives your data|تحقّق من الحساب الذي يستقبل بياناتك
 Extensions > MarkSpace > Site access/الإضافات > MarkSpace > الوصول للمواقع|Review which sites the extension can access|راجع المواقع التي يمكن للإضافة الوصول إليها
 troubleshooting
@@ -122,6 +122,7 @@ def visual_html(source, lang, label, zoom, prose):
     legacy = source.startswith('@')
     asset = f'steps/{lang}-{source[1:]}.png' if legacy else f'v2/{source}-{lang}.jpg'
     note = ('لقطة من إصدار سابق' if lang == 'ar' else 'Earlier version') if legacy else ''
+    caption = f'<figcaption>{note}</figcaption>' if note else ''
     return f'''<figure><a class="zoom" href="../assets/{asset}" aria-label="{zoom} · {escape(label)}">
 <img src="../assets/{asset}" alt="{escape(label)}" loading="lazy"><span>⤢</span></a>
-<figcaption>{prose(label)}{' · ' + note if note else ''}</figcaption></figure>'''
+<span hidden>{prose(label)}</span>{caption}</figure>'''
