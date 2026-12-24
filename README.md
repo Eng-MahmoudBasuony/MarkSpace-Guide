@@ -2,37 +2,49 @@
 
 <img src="docs/assets/markspace.png" width="96" height="96" alt="MarkSpace logo">
 
-# MarkSpace — Free Chrome Extension
+# MarkSpace — Your workspace in every new tab
 
-**Your projects, daily plan and focus timer in every new tab.**
+**Save a project’s tabs, plan your next task and start a focus timer in one place.**
 
-Organize bookmarks, reopen a project’s tabs and turn notes into tasks. Plan your day with calendars and prayer times, then start a Pomodoro session to focus on your next priority.
-
-**Switch browsers and pick up where you left off.** Use the same extension and a full backup to [move your workspace](#browsers) from Chrome to Brave or Edge on desktop without rebuilding it from scratch.
-
-Start for free without an account. MarkSpace saves your workspace locally by default. Connect Google Drive when you want to sync across devices.
+MarkSpace turns your bookmarks into a visual workspace with notes, calendars and a Pomodoro timer. Start for free without an account.
 
 [Install free](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa) · [العربية](README.ar.md) · [Illustrated guide](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en.html) · [Release notes](releases/README.md)
 
 </div>
 
+**Switching browsers?** [Take your workspace with you](#browsers) using a full backup. Install the same extension in Chrome, Brave or Microsoft Edge on desktop.
+
 ![MarkSpace workspace](docs/assets/workspace-photo-en.png)
 
-## Explore features
+## Get started
 
-[Bookmarks and folders](#bookmarks) · [Quick Access](#quick-access) · [Search](#search) · [Work sessions](#sessions) · [Sticky notes and tasks](#notes)
+1. **Open a new tab** after installing MarkSpace. Choose a folder from your existing bookmarks.
+2. **Pin a daily link** with **Quick Access → ＋**. For example, pin your project board so you can open it without browsing folders.
+3. **Save your open tabs** from **Work sessions → Save current tabs**. Name the session after your project and reopen it tomorrow.
 
-[Widget library](#widgets) · [Pomodoro](#pomodoro) · [Calendars and agenda](#calendars) · [Prayer times and Qiyam al-Layl](#prayer)
+## Find a feature
 
+**[Organize your links and tabs](#organize)**<br>
+[Bookmarks and folders](#bookmarks) · [Quick Access](#quick-access) · [Search](#search) · [Work sessions](#sessions)
+
+**[Plan your day and focus](#plan)**<br>
+[Widget library](#widgets) · [Sticky notes and tasks](#notes) · [Pomodoro](#pomodoro) · [Calendars and agenda](#calendars) · [Prayer times and Qiyam al-Layl](#prayer)
+
+**[Personalize your workspace](#personalize)**<br>
 [Themes and language](#themes) · [Wallpapers and rotation](#wallpapers)
 
+**[Move, sync and restore your work](#transfer)**<br>
 [Move your workspace between browsers](#browsers) · [Google Drive sync](#sync) · [Backups, import and recovery](#backups)
+
+<a name="organize"></a>
+
+## Organize your links and tabs
 
 <a name="bookmarks"></a>
 
-## Bookmarks and folders
+### Bookmarks and folders
 
-*Workspace → Add new · Bookmark manager*
+> Workspace → Add new · Bookmark manager
 
 - **Chrome bookmarks** — Organize your browser bookmarks into nested folders. Choose a home folder and a default destination for new links. Open links in the current tab or a new one.
 - **Cards and lists** — Switch views, adjust card size and spacing, and preview the layout before applying it.
@@ -41,56 +53,60 @@ Start for free without an account. MarkSpace saves your workspace locally by def
 
 <a name="quick-access"></a>
 
-## Quick Access
+### Quick Access
 
-*Quick Access → ＋*
+> Quick Access → ＋
 
 - **Pins** — Pin a saved link or folder, or create a link and pin it in one step. You can hide pinned items from Collections to avoid showing them twice.
 - **Groups** — Create or rename groups and arrange their shortcuts. Removing a group keeps the original bookmarks. Switch between them with a selector or show each group in its own row.
 
 <a name="search"></a>
 
-## Search
+### Search
 
-*Search widget · Ctrl + K on Windows or ⌘ + K on Mac*
+> Search widget · <kbd>Ctrl</kbd> + <kbd>K</kbd> on Windows or <kbd>⌘</kbd> + <kbd>K</kbd> on Mac
 
 - **Quick search** — Find a bookmark or folder by name or website. Use the arrow keys to select a result, Enter to open it and Esc to close search.
 - **Web search** — Switch the search bar from saved bookmarks to Google, Bing or DuckDuckGo.
 
 <a name="sessions"></a>
 
-## Work sessions
+### Work sessions
 
-*App bar → Work sessions*
+> App bar → Work sessions
 
 - **Save a session** — Select the tabs you need and name the session. Your original tabs stay open.
 - **Resume a project** — Review saved tabs, reopen a selection in a new window and skip sites that are already open. Edit or delete sessions as projects change.
 
-<a name="notes"></a>
+<a name="plan"></a>
 
-## Sticky notes and tasks
-
-*Workspace → Add new → Note*
-
-- **Notes** — Write a note or build a checklist. Change its color and size, pin it or collapse it to save space.
-- **Task progress** — Reorder tasks, mark them complete and track progress on the note. Choose up to three tasks for Today’s priorities.
-- **Task timers** — Set a duration and reminder for a task. Pause or resume it and follow the timer in Focus now.
+## Plan your day and focus
 
 <a name="widgets"></a>
 
-## Widget library
+### Widget library
 
-*Home → ＋*
+> Home → ＋
 
 - **Layout** — Add, move, resize or remove widgets to fit your workspace.
 - **Daily tools** — Keep Search, Work sessions and Daily encouragement within reach.
 - **Planning and focus** — Combine Today’s priorities, Focus now and Pomodoro with your preferred calendar and prayer widgets.
 
+<a name="notes"></a>
+
+### Sticky notes and tasks
+
+> Workspace → Add new → Note
+
+- **Notes** — Write a note or build a checklist. Change its color and size, pin it or collapse it to save space.
+- **Task progress** — Reorder tasks, mark them complete and track progress on the note. Choose up to three tasks for Today’s priorities.
+- **Task timers** — Set a duration and reminder for a task. Pause or resume it and follow the timer in Focus now.
+
 <a name="pomodoro"></a>
 
-## Pomodoro
+### Pomodoro
 
-*Widget library → Pomodoro → Settings*
+> Widget library → Pomodoro → Settings
 
 - **Time** — Start with 25 minutes of focus, a 5-minute break and a 15-minute break after four rounds. Use a preset or set your own durations and round count.
 - **Timer style** — Switch between a progress bar, a ring and a flip clock without resetting the session.
@@ -98,9 +114,9 @@ Start for free without an account. MarkSpace saves your workspace locally by def
 
 <a name="calendars"></a>
 
-## Calendars and agenda
+### Calendars and agenda
 
-*Widget library → Calendar*
+> Widget library → Calendar
 
 - **Calendar views** — Use a weekly view, browse Gregorian or Hijri months, or open the year view.
 - **Events** — Choose a day to review its agenda or add an event with a title and time.
@@ -108,37 +124,45 @@ Start for free without an account. MarkSpace saves your workspace locally by def
 
 <a name="prayer"></a>
 
-## Prayer times and Qiyam al-Layl
+### Prayer times and Qiyam al-Layl
 
-*Settings → Prayer times*
+> Settings → Prayer times
 
 - **Local timetable** — Choose a city or use your location, select a calculation method and adjust individual times in minutes.
 - **Adhan and reminders** — Preview a recording, choose which prayers play the adhan and follow the countdown to the next prayer.
 - **Night prayer** — Check when the last third of the night begins, set a reminder and read or copy duas from the Qur’an and Sunnah.
 
+<a name="personalize"></a>
+
+## Personalize your workspace
+
 <a name="themes"></a>
 
-## Themes and language
+### Themes and language
 
-*Settings → Language & appearance*
+> Settings → Language & appearance
 
 - **Interface** — Choose Classic, Liquid Glass Dark, Liquid Glass MarkSpace or Liquid Glass Gray from the toolbar. Adjust motion and the visibility of recently added items.
 - **Language** — Use English, Arabic with a right-to-left layout, or the system language setting.
 
 <a name="wallpapers"></a>
 
-## Wallpapers and rotation
+### Wallpapers and rotation
 
-*Settings → Backgrounds*
+> Settings → Backgrounds
 
 - **Backgrounds** — Use the default photo, upload your own image, choose a solid color or gradient, or remove the image. Adjust brightness, overlay and blur.
 - **Photo libraries** — Search Unsplash and Pexels from the picker with a connected provider. Check available request limits and usage estimates before searching again.
 - **Photo selection** — Mix local photos and favorites, or use random results. Rotate every 5, 15 or 30 minutes, every 1 or 3 hours, or daily.
 - **Transitions** — Choose crossfade, gentle zoom, slide or no motion. Pause rotation or step through photos. Settings follows the same schedule.
 
+<a name="transfer"></a>
+
+## Move, sync and restore your work
+
 <a name="browsers"></a>
 
-## Move your workspace between browsers
+### Move your workspace between browsers
 
 Install the same MarkSpace extension from the Chrome Web Store in [Brave](https://support.brave.app/hc/en-us/articles/360017909112-How-can-I-add-extensions-to-Brave) or [Microsoft Edge](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge) on desktop. Support for individual features, especially Google sign-in and sync, can vary across browsers that accept Chrome extensions.
 
@@ -150,9 +174,9 @@ Installing the extension alone does not transfer data. A file transfer works wit
 
 <a name="sync"></a>
 
-## Google Drive sync
+### Google Drive sync
 
-*Settings → Storage & sync*
+> Settings → Storage & sync
 
 - **Optional sync** — Connect your Google account to sync bookmarks and workspace settings across devices. Run a manual sync or set a schedule per device.
 - **Devices and status** — Review connected devices, storage usage, pending changes and the last successful sync. Pause automatic sync on this device.
@@ -160,36 +184,46 @@ Installing the extension alone does not transfer data. A file transfer works wit
 
 <a name="backups"></a>
 
-## Backups, import and recovery
+### Backups, import and recovery
 
-*Settings → Import & export · Storage & sync → Backups*
+> Settings → Import & export<br>
+> Settings → Storage & sync → Backups
 
 - **Bookmark files** — Export bookmarks as HTML. Preview imports, check possible duplicates and merge items, import into a new folder or replace the destination’s contents.
 - **Backup library** — Save a full backup locally or create backups on Drive. Set a schedule and choose how many cloud copies to keep.
 - **Restore options** — Preview a backup, recover selected items, restore a folder as a separate copy or review a full workspace replacement.
 
-## Read the illustrated guide
+## Common questions
 
-- [English guide](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en.html)
-- [الدليل العربي](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/)
-- [Backgrounds and Pexels setup](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en.html#backgrounds)
+**Do I need a Google account?**
 
-**Pexels update — November 30, 2026:** new key issuance is currently paused according to [Pexels](https://www.pexels.com/api/). The guide covers existing eligible keys. Uploading your own image needs no API key. Do not buy or share someone else’s key.
+You can use MarkSpace locally and transfer a full backup without signing in. Google Drive sync is optional and uses your account’s storage allowance.
 
-## Privacy and sync
+**What should I check if sync is delayed?**
 
-Local use needs no account. Optional Drive sync uses your own Google account and storage limits. Scheduled sync requires Chrome to be running. Sleep, connectivity or account authorization can delay it. Conflicts can require a decision. Connected devices need 0.29.0+ for sessions and groups. Full backups may include images, audio, prayer location and a saved Pexels key. Keep them private.
+Keep the browser running and check connectivity, account access and pending conflicts in **Storage & sync**. Sleep can delay scheduled checks. Sessions and Quick Access groups require version 0.29.0 or later on connected devices.
 
-[Privacy policy](https://basuony.com/markspace/privacy/) · [Support](https://basuony.com/markspace/)
+**Which file should I keep when moving browsers?**
 
-## About this repository
+Choose **Full backup** for your workspace or **Export HTML** for bookmarks alone. Keep full backups private. They can contain images, audio, prayer location and a saved Pexels key.
 
-Public documentation, screenshots and support information only. The application source is not published here. Screenshots use synthetic examples with no connected account or real API key. Features and labels may vary by installed version.
+**Do wallpapers require an API key?**
 
-Built with TypeScript, React, WXT, Manifest V3 and Zustand. Optional sync uses Google Drive. Bookmark reconciliation integrates Floccus, with a dedicated layer for workspace settings and media.
+Local images need no key. For online libraries, see the [illustrated setup guide](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en.html#backgrounds). The guide covers existing Pexels keys. Check [Pexels](https://www.pexels.com/api/) for current availability.
+
+## Help and resources
+
+[Illustrated guide](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en.html) · [Release notes](releases/README.md) · [Privacy policy](https://basuony.com/markspace/privacy/) · [Support](https://basuony.com/markspace/)
+
+<details>
+<summary>About this documentation</summary>
+
+This repository contains public guides and screenshots with sample data. Labels may vary by installed version. The extension source is maintained separately.
+
+MarkSpace uses TypeScript, React, WXT, Manifest V3 and Zustand. Google Drive sync uses Floccus for bookmarks and a separate layer for settings and media.
+
+[Validation and limits](VALIDATION.md) · [Publishing instructions](PUBLISHING.md)
+
+</details>
 
 © Mahmoud Basuony. Product branding and application rights remain with their respective owners.
-
-### Guide resources
-
-The guide includes a manual feature carousel, six numbered feature cards and task-based screenshot guides with a desktop topic sidebar, a mobile topic menu, image enlargement and Arabic/English support. Read [validation and limits](VALIDATION.md) and [publishing instructions](PUBLISHING.md).
