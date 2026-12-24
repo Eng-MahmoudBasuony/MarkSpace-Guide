@@ -10,6 +10,8 @@ MarkSpace turns your bookmarks into a visual workspace with notes, calendars and
 
 [Install free](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa) · [العربية](README.ar.md) · [Illustrated guide](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en.html) · [Release notes](releases/README.md)
 
+[Step-by-step handbook](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/start.html)
+
 </div>
 
 **Switching browsers?** [Take your workspace with you](#browsers) using a full backup. Install the same extension in Chrome, Brave or Microsoft Edge on desktop.

@@ -1,3 +1,13 @@
+# Illustrated guide 2.0 · December 24, 2026
+
+The manual covers MarkSpace 1.38.7. This documentation update leaves the extension and its store listing unchanged.
+
+- Verified 21 chapters with 75 numbered steps per language. The build checks local links, matching step anchors, release history and documented version across 44 HTML pages.
+- Captured 50 localized screenshots from the extension using sample data. Older interactive walkthroughs remain available and are labeled separately.
+- Checked all 168 reader layouts in Chromium at 320, 390, 768 and 1440 CSS pixels in Arabic and English. Exercised menu focus, search, language switching, zoom, Escape, appearance preferences, reading position and no-script access.
+- The existing walkthrough and suggestion suites passed 335 and 74 checks respectively. Five version extraction tests passed.
+- These are documentation checks. They do not certify third-party account access, live sync, store distribution, API eligibility or behavior in other browsers.
+
 # Guide redesign validation — December 1, 2026
 
 This change updates the public documentation site only. It does not change the extension package, store version or private application source.

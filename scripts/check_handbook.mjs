@@ -1,0 +1,120 @@
+import { createRequire } from "node:module";
+import { mkdir } from "node:fs/promises";
+import assert from "node:assert/strict";
+const { chromium, expect } = createRequire(
+  process.env.PLAYWRIGHT_PACKAGE_JSON ||
+    new URL("../package.json", import.meta.url),
+)("@playwright/test");
+const base = process.env.GUIDE_URL || "http://127.0.0.1:4179/";
+const browser = await chromium.launch();
+await mkdir(".preview", { recursive: true });
+let count = 0;
+try {
+  for (const lang of ["en", "ar"]) {
+    const prefix = base + lang + "/";
+    for (const width of [320, 390, 768, 1440]) {
+      const p = await browser.newPage({
+        viewport: { width, height: 840 },
+        colorScheme: width === 390 ? "dark" : "light",
+      });
+      const errors = [];
+      p.on("pageerror", (e) => errors.push(e.message));
+      p.on("response", (r) => {
+        if (r.status() >= 400) errors.push(r.url());
+      });
+      await p.goto(base + (lang === "ar" ? "index.html" : "en.html"));
+      await p.evaluate(() => document.fonts.ready);
+      assert(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        lang + " landing " + width,
+      );
+      await p.screenshot({ path: ".preview/landing-" + lang + width + ".jpg" });
+      const topics = await p
+        .locator(".directory a")
+        .evaluateAll((as) => as.map((a) => a.href));
+      assert.equal(topics.length, 21);
+      for (const url of topics) {
+        await p.goto(url);
+        await p.evaluate(() => document.fonts.ready);
+        assert(
+          await p.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          url + " overflow " + width,
+        );
+        await expect(p.locator("h1")).toBeVisible();
+        assert.equal(await p.locator("[aria-current=page]").count(), 1);
+        await p.evaluate(async () =>
+          Promise.all(
+            [...document.querySelectorAll("img[src]")].map((i) => {
+              i.loading = "eager";
+              return i.decode();
+            }),
+          ),
+        );
+        count++;
+      }
+      await p.goto(prefix + "pomodoro.html#step-2");
+      await expect(p.locator("#step-2")).toBeInViewport();
+      await p.locator("#lang").click();
+      assert(p.url().endsWith("/pomodoro.html#step-2"));
+      await p.goto(prefix + "pomodoro.html");
+      await p.screenshot({ path: ".preview/reader-" + lang + width + ".jpg" });
+      await p.locator(".zoom").first().click();
+      await expect(p.locator("dialog")).toBeVisible();
+      await p.locator("#next").click();
+      await expect(p.locator("dialog img")).toHaveAttribute(
+        "src",
+        /pomodoro-2-/,
+      );
+      await p.keyboard.press("Escape");
+      await expect(p.locator(".zoom").first()).toBeFocused();
+      if (width <= 800) await p.locator("#toggle").click();
+      await p.locator("input").fill("zzzzz");
+      await expect(p.locator("[role=status]")).toBeVisible();
+      if (width <= 800) {
+        await p.keyboard.press("Tab");
+        await p.keyboard.press("Tab");
+        assert(
+          await p.evaluate(
+            () =>
+              document.querySelector("main").inert &&
+              !document.activeElement.closest("main"),
+          ),
+        );
+      }
+      await p.locator("input").fill("pomodoro");
+      await expect(p.locator("[data-key=pomodoro]")).toBeVisible();
+      if (width <= 800) {
+        await p.keyboard.press("Escape");
+        await expect(p.locator("main")).toHaveJSProperty("inert", false);
+      }
+      await p.locator("[data-theme]").click();
+      const mode = await p.locator("html").getAttribute("data-mode");
+      await p.goto(prefix + "backups.html");
+      await expect(p.locator("html")).toHaveAttribute("data-mode", mode);
+      await expect(p.locator("#resume")).toHaveAttribute(
+        "href",
+        /pomodoro.html/,
+      );
+      assert.deepEqual(errors, []);
+      await p.close();
+    }
+    const plain = await browser.newPage({
+      javaScriptEnabled: false,
+      viewport: { width: 360, height: 720 },
+    });
+    await plain.goto(prefix + "sync.html");
+    await expect(plain.locator("nav")).toBeVisible();
+    await expect(plain.locator("li").first()).toBeVisible();
+    await plain.close();
+  }
+  console.log(
+    count,
+    "reader layouts passed, plus navigation, zoom, preferences, search and native fallback",
+  );
+} finally {
+  await browser.close();
+}

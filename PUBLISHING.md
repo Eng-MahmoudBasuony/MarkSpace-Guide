@@ -44,3 +44,11 @@ Run extraction tests with `python3 -m unittest discover -s scripts -p 'test_stor
 ## Suggestions
 
 The public suggestion form opens `.github/ISSUE_TEMPLATE/feature-request.yml` in this repository. Keep its `use-case` and `behavior` IDs aligned with the prefill parameters in `docs/site.js`. GitHub Issues must remain enabled. Review and editing happen only in page memory; do not add tracking, automatic issue creation or a credential to client code. The visitor completes submission on GitHub. Test with `node scripts/check_suggestions.mjs` using the same Playwright setup above.
+
+## Illustrated guide 2.0
+
+Edit paired chapters in `scripts/guide_daily.py`, `scripts/guide_widgets.py` and `scripts/guide_advanced.py`. Each entry includes the heading, summary, UI path, ordered steps, options, tip and recovery advice. Keep the same step order in both languages. Reader URLs use `{lang}/{topic}.html#step-N`. Keep existing IDs stable.
+
+Use isolated sample profiles and capture both interface languages. Save the reviewed JPEG pairs in `docs/assets/v2/`. Check every screenshot for account details, key fields, private URLs and unrelated tabs. Map each picture to its task in `scripts/handbook.py`. Update its VERSION only after comparing the actual release and both translations. The public badge is independent. Its refresh workflow checks the guide and release history after updating the badge, so stale coverage triggers review without relabeling screenshots.
+
+Run the build above and then `python3 scripts/check_guide.py`. With the local server running, run `node scripts/check_handbook.mjs`, `node scripts/check_site.mjs` and `node scripts/check_suggestions.mjs`. Commit both generated reader directories, indexes and the two landing pages with the source. The reader uses local search indexes and saves a theme and reading position in browser local storage. It works as plain linked HTML when scripts are unavailable.

@@ -12,6 +12,8 @@
 
 [ثبّت الإضافة مجانًا](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa) · [الدليل المصوّر](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/) · [سجل الإصدارات](releases/README.md) · [English](README.md)
 
+[دليل الاستخدام خطوة بخطوة](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/start.html)
+
 </div>
 
 **هتغيّر المتصفح؟** [انقل مساحة عملك](#browsers) بنسخة احتياطية كاملة واستخدم نفس الإضافة على Chrome أو Brave أو Microsoft Edge على الكمبيوتر.
