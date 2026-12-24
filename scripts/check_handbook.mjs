@@ -72,6 +72,19 @@ try {
             url + " unbalanced gutters " + width,
           );
         }
+        if (url.endsWith("/backgrounds.html")) {
+          await expect(p.locator('main a[href="providers.html#unsplash"]')).toBeVisible();
+        }
+        if (url.endsWith("/providers.html")) {
+          await p.locator('main a[href="#unsplash"]').click();
+          await expect(p.locator("#unsplash h2")).toBeInViewport();
+          assert.equal(await p.locator("#unsplash .key-row").count(), 5);
+          assert.equal(await p.locator("#unsplash .zoom").count(), 2);
+          await expect(p.locator("#unsplash .key-example b").last()).toContainText("Access Key");
+          await p.locator("#unsplash .zoom").last().click();
+          await expect(p.locator("dialog img")).toHaveAttribute("src", new RegExp("unsplash-" + lang));
+          await p.keyboard.press("Escape");
+        }
         const illustrated = await p.locator(".instructions li").evaluateAll(rows =>
           rows.length > 0 && rows.every(row => {
             const media = row.querySelector("figure");

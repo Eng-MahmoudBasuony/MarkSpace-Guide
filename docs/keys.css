@@ -1,0 +1,34 @@
+#unsplash { scroll-margin-top: 110px; overflow-wrap: anywhere; }
+#unsplash h2 { margin-bottom: 6px; }
+#unsplash a:not(.zoom) { display: inline-block; text-decoration: underline; text-underline-offset: 4px; margin-block: 8px; }
+.key-row {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+  border-block-start: 1px solid var(--edge);
+  margin-top: 20px;
+  padding-block: 22px 6px;
+}
+.key-row h3 { margin: 0 0 10px; }
+.key-row p { color: var(--muted); line-height: 1.9; }
+.key-row .zoom img { max-height: 310px; }
+.key-example {
+  display: grid;
+  gap: 10px;
+  padding: clamp(12px, 2vw, 26px);
+  background: var(--shine);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  text-align: left;
+  font: 1rem/1.5 system-ui;
+}
+.key-example :is(span,b) {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+}
+.key-example span { color: var(--muted); }
+.key-example b { background: var(--mint); color: var(--accent); border-color: currentColor; }
+@media (min-width: 1024px) {
+  .key-row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+}
