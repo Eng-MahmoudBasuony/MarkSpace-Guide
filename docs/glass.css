@@ -1,0 +1,260 @@
+:root {
+  --paper: #ecf6f1;
+  --muted: #38594e;
+  --pane: rgba(255, 255, 255, 0.58);
+  --rim: #ffffffd9;
+  --glint: #fff;
+  --shade: #12443712;
+  --sea: #8edeca7a;
+  --sky: #94cde672;
+  --leaf: #c8ee957a;
+  --edge: #144c391f;
+  --shine: #ffffff85;
+  --glyph: #145c46;
+}
+:root[data-mode="dark"] {
+  --paper: #081917;
+  --muted: #c7ded6;
+  --pane: rgba(20, 46, 43, 0.59);
+  --rim: #d7fff82e;
+  --glint: #ffffff32;
+  --shade: #010d0b44;
+  --sea: #15977560;
+  --sky: #24769050;
+  --leaf: #87b66536;
+  --edge: #ccffed24;
+  --shine: #ffffff14;
+  --glyph: #adf1ce;
+}
+body {
+  background: transparent;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 54% 72% at 12% 24%, var(--sea), transparent 95%),
+    radial-gradient(ellipse 52% 58% at 95% 72%, var(--sky), transparent 96%),
+    radial-gradient(ellipse 38% 40% at 44% 105%, var(--leaf), transparent 95%),
+    var(--paper);
+}
+html:lang(en) body::before {
+  transform: scaleX(-1);
+}
+header.topbar,
+body[data-topic] > header,
+.directory > div > div,
+.cover,
+.welcome .secondary,
+[data-theme],
+#topics,
+.layout .help,
+.layout aside,
+.layout .zoom,
+body[data-topic] dialog,
+.layout #toggle {
+  background:
+    linear-gradient(145deg, var(--shine), transparent 52%), var(--pane);
+  border: 1px solid var(--rim);
+  box-shadow:
+    inset 0 1px 0 var(--glint),
+    inset 0 -1px 0 var(--edge),
+    0 10px 30px var(--shade);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+}
+header.topbar,
+body[data-topic] > header {
+  border-width: 0 0 1px;
+  box-shadow: 0 4px 22px var(--shade);
+}
+.cover {
+  padding: 2.4%;
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 1px var(--glint),
+    0 20px 52px var(--shade);
+}
+.cover img {
+  border-radius: 15px;
+  box-shadow: 0 2px 8px var(--shade);
+}
+.welcome .button,
+.install,
+.header-actions .button {
+  border-radius: 999px;
+}
+.welcome .primary,
+.header-actions .primary,
+.install {
+  background: linear-gradient(165deg, #d3ffe6, #8fe4bf);
+  color: #103c30;
+  border: 1px solid #ffffffa6;
+  box-shadow:
+    inset 0 1px 1px white,
+    inset 0 -2px 3px #29735833,
+    0 6px 18px var(--shade);
+}
+.directory {
+  border-color: var(--edge);
+}
+.directory > div > div {
+  border-radius: 23px;
+}
+.directory h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--edge);
+}
+.directory svg {
+  box-sizing: content-box;
+  flex: none;
+  padding: 8px;
+  border-radius: 13px;
+  background: var(--shine);
+  border: 1px solid var(--rim);
+  color: var(--glyph);
+}
+.directory a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9px;
+  margin-inline: -8px;
+  padding-inline: 8px;
+}
+.directory a::after {
+  content: "›";
+  font: 21px/1 system-ui;
+  color: var(--glyph);
+}
+[dir="rtl"] .directory a::after {
+  transform: scaleX(-1);
+}
+.directory a:is(:hover, :focus-visible) {
+  text-decoration: none;
+  background: var(--shine);
+  color: var(--ink);
+}
+.layout .zoom {
+  padding: 12px;
+}
+.layout .zoom img {
+  display: block;
+}
+.layout .help,
+.layout aside {
+  padding: 20px;
+}
+.layout aside strong {
+  color: var(--glyph);
+}
+#topics {
+  padding-inline: 14px;
+}
+#topics .find {
+  box-shadow: none;
+  background: transparent;
+  backdrop-filter: blur(24px);
+  border-radius: 12px;
+}
+#topics input {
+  background: var(--panel);
+}
+@media (min-width: 801px) {
+  #topics {
+    top: 92px;
+    margin-top: 16px;
+    border-radius: 20px;
+    height: calc(100dvh - 108px);
+    padding-block: 14px;
+  }
+}
+@media (max-width: 800px) {
+  #topics.open,
+  .layout #toggle {
+    background-color: var(--paper);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .directory > div > div,
+  .cover,
+  .welcome .button,
+  .layout .zoom {
+    transition:
+      transform 0.22s ease,
+      border-color 0.22s ease;
+  }
+  .directory > div > div:hover,
+  .cover:hover,
+  .welcome .button:hover,
+  .layout .zoom:hover {
+    transform: translateY(-3px);
+    border-color: var(--glint);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --pane: var(--paper);
+  }
+}
+body :is(.feature-card, .showcase, .site-footer, .cta, .suggestion-card) {
+  background:
+    linear-gradient(150deg, var(--shine), transparent 60%), var(--pane);
+  border: 1px solid var(--rim);
+  box-shadow:
+    inset 0 1px 0 var(--glint),
+    0 12px 30px var(--shade);
+  backdrop-filter: blur(14px);
+}
+:root[data-mode="dark"]
+  :is(.feature-card, .showcase, .site-footer, .cta, .suggestion-card) {
+  --ink: #effaf1;
+  --muted: #c7ded6;
+  color: var(--ink);
+}
+:root[data-mode="dark"]
+  :is(
+    .card-number,
+    .signature small,
+    .signature b,
+    .footer-links,
+    .image-note
+  ) {
+  color: var(--muted);
+}
+:root[data-mode="dark"] :is(.slide-choices article, .suggestion-form) {
+  --ink: #183235;
+  --muted: #38594e;
+  color: var(--ink);
+}
+[data-mode="dark"] #suggestion-form :is(input, textarea) {
+  background: #102622;
+  color: #effaf1;
+  color-scheme: dark;
+}
+[data-mode="dark"] #suggestion-error {
+  color: #ffb6b6;
+}
+html[dir="rtl"] body {
+  font-family: system-ui, "Geeza Pro", Tahoma, Arial, sans-serif;
+}
+html[dir="rtl"] :is(h1, h2, h3) {
+  font-family: GuideArabic, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+html[dir="rtl"] .directory a,
+html[dir="rtl"] .welcome p {
+  line-height: 1.9;
+}
+html[dir="rtl"] .directory a {
+  font-size: 16px;
+}

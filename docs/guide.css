@@ -470,3 +470,99 @@ html:not(.js) .zoom span {
 nav a {
   scroll-margin-top: 70px;
 }
+body[data-topic] main {
+  text-align: start;
+}
+main :is(p, dd) {
+  text-wrap: pretty;
+}
+main h2 {
+  font-size: clamp(1.46rem, 2.2vw, 1.9rem);
+  margin-block: 40px 16px;
+}
+main h3 {
+  font-size: 1.24rem;
+  margin-block-end: 5px;
+}
+main :is(li p, dd, aside p, .help p) {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-inline-size: 65ch;
+}
+main :is(aside, .help) p {
+  margin-block-start: 8px;
+}
+main li {
+  margin-block: 0;
+  padding-block: 18px;
+  align-items: flex-start;
+}
+main li + li {
+  border-block-start: 1px solid var(--edge);
+}
+main li > a {
+  background: var(--mint);
+  color: var(--accent);
+  border: 1px solid var(--edge);
+  font: 650 16px/32px system-ui;
+}
+main dl > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 20px;
+}
+main dt {
+  font-size: 1.05rem;
+}
+main .path {
+  font-size: 0.92rem;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--accent);
+}
+main figcaption {
+  font-size: 0.88rem;
+}
+main footer [rel="next"] {
+  margin-inline-start: auto;
+  text-align: end;
+}
+main footer [rel="prev"] {
+  text-align: start;
+}
+main footer small {
+  margin-bottom: 6px;
+}
+[dir="rtl"] main :is(li p, dd, aside p, .help p) {
+  font-size: 1.06rem;
+  line-height: 1.95;
+  max-inline-size: 58ch;
+}
+[dir="rtl"] main .intro {
+  line-height: 1.85;
+  font-size: 1.21rem;
+}
+[dir="rtl"] main h3 {
+  font-size: 1.34rem;
+}
+[dir="rtl"] #topics a {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+[dir="rtl"] #topics summary {
+  font-size: 0.91rem;
+  letter-spacing: normal;
+}
+[dir="rtl"] bdi {
+  letter-spacing: normal;
+}
+@media (max-width: 800px) {
+  main dl > div {
+    display: block;
+  }
+  main dt {
+    margin-bottom: 4px;
+  }
+  main li {
+    gap: 11px;
+  }
+}

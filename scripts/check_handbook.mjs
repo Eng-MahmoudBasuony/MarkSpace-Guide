@@ -54,6 +54,36 @@ try {
             }),
           ),
         );
+        const layoutOK = await p.evaluate(() => {
+          const size = (selector) =>
+            parseFloat(
+              getComputedStyle(document.querySelector(selector)).fontSize,
+            );
+          const marker = document.querySelector("li a").getBoundingClientRect();
+          const heading = document
+            .querySelector("li h3")
+            .getBoundingClientRect();
+          const rtl = document.dir === "rtl";
+          return (
+            (rtl ? marker.left > heading.right : marker.right < heading.left) &&
+            size("h1") > size("h2") &&
+            size("h2") > size("li h3") &&
+            size("li h3") > size("li p") &&
+            !document.title.includes("<bdi") &&
+            !!document.querySelector("meta[name=description]").content
+          );
+        });
+        assert(layoutOK, url + " typography " + width);
+        await p.addStyleTag({
+          content:
+            "main *{line-height:1.5!important;word-spacing:.16em!important}main p{margin-block-end:2em!important}main :lang(en){letter-spacing:.12em!important}",
+        });
+        assert(
+          await p.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          url + " spacing " + width,
+        );
         count++;
       }
       await p.goto(prefix + "pomodoro.html#step-2");
