@@ -2,6 +2,7 @@
 from html import escape as e
 from pathlib import Path
 import json, re
+from directory_labels import GROUP_LABELS, LABELS
 import guide_daily, guide_advanced, guide_widgets
 
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
@@ -100,11 +101,12 @@ def build(lang, store):
         'M3 7h4m4 0h10M3 17h10m4 0h4M7 4h4v6H7zm6 10h4v6h-4z',
         'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 12l3 3 5-6',
         'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3v.1']
+    assert set(LABELS) == set(IDS)
     def directory(row):
-        links=''.join(f'<a href="{lang}/{key}.html">{title(key)}</a>' for key in row[2].split())
-        return f'<div><h3><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="{icons[GROUPS.index(row)]}"/></svg>{group(row)}</h3>{links}</div>'
+        links=''.join(f'<a href="{lang}/{key}.html"><span>{prose(t(*LABELS[key]))}</span></a>' for key in row[2].split())
+        return f'<div><h3><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="{icons[GROUPS.index(row)]}"/></svg>{t(*GROUP_LABELS[row[2].split()[0]])}</h3>{links}</div>'
     return f'''<section class="directory" id="handbook"><p class="section-label">MarkSpace · v{VERSION}</p>
-<h2>{t('What would you like to do?','ماذا تريد أن تفعل؟')}</h2><div>{''.join(map(directory,GROUPS))}</div></section>'''
+<h2>{t('How can MarkSpace help you today?','كيف يساعدك MarkSpace في يومك؟')}</h2><div>{''.join(map(directory,GROUPS))}</div></section>'''
 
 def caption(img,ar):
     return {
