@@ -9,7 +9,7 @@ import unsplash_guide
 import guide_daily, guide_advanced, guide_widgets
 
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
-VERSION = '1.38.7'
+VERSION = '1.40.0'
 HISTORY = 'https://github.com/Eng-MahmoudBasuony/MarkSpace-Guide/blob/main/releases/README.md'
 GROUPS = [
     ('Getting started','البداية','start workspace'),

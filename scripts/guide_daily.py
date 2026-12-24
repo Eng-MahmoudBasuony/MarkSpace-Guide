@@ -98,16 +98,18 @@ add("search", [
     "Find a bookmark or search the web", "Find a saved page by its domain, such as github.com, even if you forgot the page title.", "Workspace → Search · Ctrl + K on Windows · ⌘ + K on Mac",
     [["Open quick search", "Open Search and select Saved bookmarks. Type part of the page title or a domain such as github.com."],
      ["Check the path", "Use the up and down arrows to move between results. The line below each title shows its folder."],
-     ["Open a result", "Press Enter to open the selected result or Esc to close search. Use web search for pages you haven’t bookmarked."]],
-    [["Saved bookmarks", "Find links and folders already saved in your browser."], ["Web search", "Open the search widget’s selector and choose Google, Bing or DuckDuckGo. Type a query and press Enter to see results in a new tab."]],
+     ["Open a result", "Press Enter to open the selected result or Esc to close search. "],
+     ["Search the web", "Click the engine name beside the search box. Choose Brave, for example, and press Enter to open results in a new tab. Switching engines keeps your text and saves your choice."]],
+    [["Saved bookmarks", "Find links and folders already saved in your browser."], ["Web search", "Open the search widget’s selector and choose Google, Bing, DuckDuckGo, Brave, Ecosia or Yahoo. Type a query and press Enter to see results in a new tab."]],
     '',
     "Quick search shows up to 60 results. Add a distinctive word to narrow the list. If you see web results, switch back to saved bookmarks."
 ], [
     "ابحث في العلامات أو على الويب", "إذا نسيت عنوان صفحة حفظتها، ابحث باسم الموقع مثل github.com.", "مساحة العمل ← بحث · Ctrl + K على ويندوز · ⌘ + K على ماك",
     [["افتح البحث السريع", "افتح البحث واختر «العلامات المحفوظة». اكتب جزءًا من عنوان الصفحة أو اسم الموقع مثل github.com."],
      ["راجع المسار", "استخدم السهمين لأعلى ولأسفل للتنقل. يوضح السطر أسفل كل نتيجة المجلد الذي يحتويها."],
-     ["افتح النتيجة", "اضغط Enter لفتح النتيجة أو Esc لإغلاق البحث. للبحث عن صفحة لم تحفظها، اختر البحث على الويب."]],
-    [["العلامات المحفوظة", "اعثر على روابط ومجلدات محفوظة بالفعل في المتصفح."], ["البحث على الويب", "افتح قائمة ويدجت البحث واختر Google أو Bing أو DuckDuckGo. اكتب سؤالك واضغط Enter لعرض النتائج في تبويب جديد."]],
+     ["افتح النتيجة", "اضغط Enter لفتح النتيجة أو Esc لإغلاق البحث. "],
+     ["ابحث على الويب", "اضغط اسم المحرك بجوار حقل البحث واختر Brave مثلًا. سيبقى النص كما كتبته. اضغط Enter لفتح النتائج في تبويب جديد. يتذكّر MarkSpace اختيارك في المرة القادمة."]],
+    [["العلامات المحفوظة", "اعثر على روابط ومجلدات محفوظة بالفعل في المتصفح."], ["البحث على الويب", "افتح قائمة ويدجت البحث واختر Google أو Bing أو DuckDuckGo أو Brave أو Ecosia أو Yahoo. اكتب سؤالك واضغط Enter لعرض النتائج في تبويب جديد."]],
     '',
     "يعرض البحث السريع حتى 60 نتيجة. أضف كلمة مميزة لتضييق القائمة. إذا ظهرت نتائج الويب فارجع إلى العلامات المحفوظة."
 ])
@@ -115,7 +117,7 @@ add("sessions", [
     "Save and reopen work sessions", "Save several tabs under one name. Later, reopen the whole group or just the pages you need.", "App bar → Work sessions → Save current tabs",
     [["Select project tabs", "Open Work sessions and click Save current tabs. Select the pages you want to reopen together."],
      ["Name the session", "Enter a name such as Review slides and save. Your tabs stay open."],
-     ["Resume work", "In Work sessions, select the session and choose Review and open. Select the pages to reopen. The others stay saved."]],
+     ["Resume work", "In Work sessions, select the session and choose Review and open. Search by page title or URL. Expand a site to select individual pages or use compact view. With tab access, check the counts before opening. If 30 of 47 selected pages are open, skipping duplicates opens 17. If all are open, the button is disabled."]],
     [["Skip open sites", "Avoid opening another copy of a page already in use."], ["New window", "Keep the selected pages together away from your current tabs."], ["Edit session", "Update the saved selection as the project changes."], ["Delete session", "Remove an obsolete session from your saved list."]],
     "Save work in web apps before closing their tabs. A session reopens addresses and cannot recover unsaved form entries.",
     "If a page is missing, check for duplicate addresses or unsupported browser pages. When reopening, check whether the site is already open."
@@ -123,7 +125,7 @@ add("sessions", [
     "احفظ جلسات العمل واستأنفها", "احفظ مجموعة تبويبات باسم واحد لتفتحها معًا أو تختار بعضها لاحقًا.", "الشريط العلوي ← جلسات العمل ← حفظ التبويبات الحالية",
     [["حدّد تبويبات المشروع", "افتح «جلسات العمل» واضغط «حفظ التبويبات الحالية». حدّد الصفحات التي تريد فتحها معًا لاحقًا."],
      ["سمِّ الجلسة", "اكتب اسمًا للجلسة مثل «مراجعة العرض» واضغط حفظ. ستبقى التبويبات مفتوحة."],
-     ["استأنف العمل", "من «جلسات العمل»، اختر الجلسة ثم راجع الصفحات وحدّد ما تريد فتحه. تظل الصفحات الأخرى محفوظة."]],
+     ["استأنف العمل", "من «جلسات العمل»، اختر الجلسة ثم راجع الصفحات وحدّد ما تريد فتحه. ابحث بالعنوان أو الرابط، ووسّع اسم الموقع لتحديد صفحاته أو اختر العرض المختصر. عند السماح بقراءة التبويبات وتفعيل التخطّي، إذا كانت ٣٠ صفحة من أصل ٤٧ مفتوحة، يفتح الزر ١٧ فقط. إذا كانت كلها مفتوحة يتعطّل الزر."]],
     [["تخطّي المواقع المفتوحة", "تجنّب فتح نسخة إضافية من صفحة تعمل عليها بالفعل."], ["نافذة جديدة", "اجمع الصفحات المختارة في نافذة مستقلة عن تبويباتك الحالية."], ["تعديل الجلسة", "حدّث الصفحات المحفوظة مع تطور المشروع."], ["حذف الجلسة", "أزل جلسة انتهى العمل عليها من القائمة المحفوظة."]],
     "احفظ تعديلاتك في تطبيقات الويب قبل إغلاقها. تعيد الجلسة فتح العناوين ولا تستعيد النصوص غير المحفوظة في النماذج.",
     "إذا غابت صفحة، راجع العناوين المكررة وصفحات المتصفح غير المدعومة. عند الاستئناف تأكد أيضًا مما إذا كانت الصفحة مفتوحة بالفعل."

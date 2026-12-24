@@ -69,7 +69,11 @@ MarkSpace turns your bookmarks into a visual workspace with notes, calendars and
 > Search widget · <kbd>Ctrl</kbd> + <kbd>K</kbd> on Windows or <kbd>⌘</kbd> + <kbd>K</kbd> on Mac
 
 - **Quick search** — Find a bookmark or folder by name or website. Use the arrow keys to select a result, Enter to open it and Esc to close search.
-- **Web search** — Switch the search bar from saved bookmarks to Google, Bing or DuckDuckGo.
+- **Web search** — Switch the search bar from saved bookmarks to Google, Bing, DuckDuckGo, Brave, Ecosia or Yahoo.
+
+- **Keep your query** — Switch engines before pressing Enter. The next new tab remembers the engine you chose.
+
+![Six web engines and local search](docs/assets/steps/en-engines.png)
 
 ![Quick search showing the folder path for TypeScript docs](releases/1.38.7/search-en.jpg)
 
@@ -81,6 +85,10 @@ MarkSpace turns your bookmarks into a visual workspace with notes, calendars and
 
 - **Save a session** — Select the tabs you need and name the session. Your original tabs stay open.
 - **Resume a project** — Review saved tabs, reopen a selection in a new window and skip sites that are already open. Edit or delete sessions as projects change.
+
+- **Check before opening** — Search by title or URL, collapse a site or switch to compact view. With tab access and duplicate skipping enabled, selecting 47 pages with 30 already open opens only 17.
+
+![Pages grouped by site with live counts](docs/assets/steps/en-grouped.png)
 
 ![Two saved work sessions with tab counts and review controls](releases/1.38.7/sessions-en.jpg)
 

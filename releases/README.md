@@ -6,6 +6,19 @@ Version numbers, dates, and English notes from the in-app release history. Some 
 
 ## Latest versions
 
+### 1.40.0 · December 24, 2026
+
+**Web search**
+
+- Choose Brave, Ecosia or Yahoo alongside Google, Bing and DuckDuckGo. Your query stays in place when you switch engines. Scroll to reach all choices in short windows.
+
+### 1.39.0 · December 24, 2026
+
+**Work sessions**
+
+- Filter tabs by title or URL, group them by site or switch to compact view.
+- Grant tab access to preview how many selected pages are already open. When skipping duplicates, the button shows exactly how many tabs will open and stays disabled if all are open.
+
 ### 1.38.7 · December 23, 2026
 
 **Workspace startup**

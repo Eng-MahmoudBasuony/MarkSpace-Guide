@@ -29,10 +29,11 @@ search
 @search|Find a page by its domain|ابحث باسم الموقع إذا نسيت العنوان
 search|Tell similar results apart|ميّز النتائج المتشابهة من مسارها
 ↑ ↓ > Enter or Esc/↑ ↓ > Enter أو Esc|Open a result or close search|افتح النتيجة أو ارجع إلى عملك
+@engines|Select a web engine|اختر محرك البحث
 sessions
 @session-capture|Save just the tabs for this project|احفظ تبويبات المشروع وحدها
 sessions|Name and save the session|سمِّ الجلسة واحفظها
-@session-review|Reopen only the pages you need|افتح فقط الصفحات التي تحتاجها الآن
+@grouped|Reopen only the pages you need|افتح فقط الصفحات التي تحتاجها الآن
 notes
 @create-note|Create a note in your folder|أنشئ ملاحظة داخل مجلدك
 notes|Create a checklist|أنشئ قائمة مهام
@@ -121,7 +122,7 @@ def visual_html(source, lang, label, zoom, prose):
         return f'<figure class="process"><div>{nodes}</div></figure>'
     legacy = source.startswith('@')
     asset = f'steps/{lang}-{source[1:]}.png' if legacy else f'v2/{source}-{lang}.jpg'
-    note = ('لقطة من إصدار سابق' if lang == 'ar' else 'Earlier version') if legacy else ''
+    note = ('لقطة من إصدار سابق' if lang == 'ar' else 'Earlier version') if legacy and source not in {"@grouped","@engines"} else ''
     caption = f'<figcaption>{note}</figcaption>' if note else ''
     return f'''<figure><a class="zoom" href="../assets/{asset}" aria-label="{zoom} · {escape(label)}">
 <img src="../assets/{asset}" alt="{escape(label)}" loading="lazy"><span>⤢</span></a>
