@@ -6,6 +6,160 @@ Version numbers, dates, and English notes from the in-app release history. Some 
 
 ## Latest versions
 
+### 1.38.7 · December 23, 2026
+
+**Workspace startup**
+
+- Reduce startup flashes with local, Unsplash and Pexels wallpapers while keeping the workspace accessible on slow connections.
+
+### 1.38.6 · December 23, 2026
+
+**Wallpaper startup**
+
+- New tabs show the current local wallpaper with the workspace and resume active slides without waiting for the rotation lock. When the wallpaper changes, MarkSpace clears the startup image style.
+
+### 1.38.5 · December 23, 2026
+
+**Lighter wallpaper transitions**
+
+- The previous wallpaper layer is removed after transitions. Preparing a cached Pexels photo skips an extra read of its contents.
+
+### 1.38.4 · December 23, 2026
+
+**A steadier new tab**
+
+- New tabs use your saved widget layout without flashing the default wallpaper during rotation startup. Manual transitions are quicker.
+
+### 1.38.3 · December 23, 2026
+
+**Dialog scrolling and widget alignment**
+
+- Scroll through results inside the Add to Quick Access dialog. Each new search starts at the first match.
+- Glass themes keep note editor and night prayer reader controls visible while scrolling.
+- Pomodoro tools now line up with the drag and resize controls.
+
+### 1.38.2 · December 23, 2026
+
+**Clearer drop targets**
+
+- Move near a destination to reveal its outline. Enter it to see a solid border and drop prompt.
+
+### 1.38.1 · December 23, 2026
+
+**Easier folder moves**
+
+- Drag a card to Home or its parent using the targets at the top of the workspace, then confirm the move.
+
+### 1.38.0 · December 23, 2026
+
+**Customize Pomodoro**
+
+- Choose a preset or enter focus and break durations and round count. Changes preserve the current session and its break.
+- Open the info button beside Pomodoro settings for a guide using your saved durations.
+- Preview sounds and adjust volume, mute and browser notifications in the Alerts tab.
+
+### 1.37.1 · December 23, 2026
+
+**Pomodoro timer style**
+
+- A heading and hint identify the three timer styles and explain that switching styles preserves the remaining time.
+
+### 1.37.0 · December 23, 2026
+
+**Pomodoro timer**
+
+- Add Pomodoro for 25-minute focus sessions with short breaks and a longer break after four rounds. Switch between bar, ring and flip clock without interrupting a session.
+- Preview and choose separate focus and break sounds, adjust volume or mute, and opt into browser notifications once per transition across tabs.
+
+### 1.36.8 · December 23, 2026
+
+**Quick search scrolling**
+
+- The workspace stops at the top and bottom without vertical overscroll bounce.
+- Scroll through bookmarks and folders without the list jumping when the pointer crosses a partially visible result.
+
+### 1.36.7 · December 16, 2026
+
+**Wallpaper discovery**
+
+- See nature photos when you open Backgrounds with a connected provider. Recent results are reused without changing your wallpaper.
+
+### 1.36.6 · December 16, 2026
+
+**Wallpaper source selection**
+
+- Without a Pexels key, Unsplash comes first for rotation searches and random wallpapers. Explore opens the selected source directly.
+
+### 1.36.5 · December 16, 2026
+
+**Wallpaper navigation**
+
+- Wallpaper arrows handle rapid clicks in order and retrace your steps through shuffled photos.
+
+### 1.36.4 · December 16, 2026
+
+**Background controls**
+
+- Larger touch targets make it easier to adjust wallpaper brightness, overlay and blur.
+
+### 1.36.3 · December 16, 2026
+
+**Workspace usability**
+
+- Search hints adapt to the field width. Week and prayer has its own heading. Date, status and version controls have larger tap targets. Empty workspace buttons retain their glass layer when switching languages.
+
+### 1.36.2 · December 14, 2026
+
+**Downloads widget removed**
+
+- Removed the Downloads widget and its optional permission. Other widgets keep their positions. Files and browser download history are untouched.
+
+### 1.36.1 · December 14, 2026
+
+**YouTube links**
+
+- Downloads explained why YouTube links were unsupported and prevented accidentally saving the watch page.
+
+This change applied to the Downloads widget until its removal in 1.36.2.
+
+### 1.36.0 · December 14, 2026
+
+**Downloads widget**
+
+- The Downloads widget let you track and search browser downloads, start downloads from direct links, and pause or resume supported downloads.
+
+The Downloads widget was removed in 1.36.2.
+
+### 1.35.1 · December 13, 2026
+
+**Shared wallpaper playback**
+
+- Settings follows the workspace wallpaper schedule and transition while keeping manual previews visible until dismissed.
+
+### 1.35.0 · December 13, 2026
+
+**Search in the wallpaper picker**
+
+- Search Pexels and Unsplash inside the rotation picker, combine photos with favorites and save your selection in one step.
+
+### 1.34.0 · December 13, 2026
+
+**Rotating wallpapers**
+
+- Save favorites from your device or a photo library, choose pictures, timing and transitions for rotation, and check request balances in Settings.
+
+### 1.33.3 · December 13, 2026
+
+**Clearer section headings**
+
+- Liquid Glass keeps section headings and home breadcrumbs readable over bright wallpapers.
+
+### 1.33.2 · December 13, 2026
+
+**Responsive dialogs**
+
+- Folder styles adapt to the available space and keep the checkmark clear of labels. Add cards now scale with the dialog width.
+
 ### 1.33.1 · December 13, 2026
 
 **Liquid Glass Gray**
@@ -17,6 +171,44 @@ Published on the Chrome Web Store on December 13, 2026.
 - Glass highlights follow folder edges while preserving cover images, folder shapes, blur and shading.
 
 This package includes the appearance updates from 1.32.1 through 1.33.0. The final Gray palette replaces the light preview from 1.33.0.
+
+### 1.33.0 · December 13, 2026
+
+**Liquid Glass Light Gray**
+
+- The Liquid Glass Light Gray preview offered frosted light gray surfaces with dark text.
+
+This preview was replaced by Liquid Glass Gray in 1.33.1.
+
+### 1.32.5 · December 13, 2026
+
+**Quick Access transparency**
+
+- Both glass themes show more wallpaper through Quick Access groups and keep the same transparency on hover.
+
+### 1.32.4 · December 13, 2026
+
+**Folder edges**
+
+- Glass highlights now follow the edges of other folder styles and Quick Access covers, keeping images and icons clear.
+
+### 1.32.3 · December 13, 2026
+
+**Cover cards**
+
+- Glass cover cards highlight their edges on hover while keeping images and controls clear.
+
+### 1.32.2 · December 13, 2026
+
+**Folder cover clarity**
+
+- Both Liquid Glass themes preserve your folder cover, position, blur and shading without adding an extra blur over the image.
+
+### 1.32.1 · December 13, 2026
+
+**Classic theme picker**
+
+- The Classic theme picker and menu follow your light or dark colors without a black disc behind the sun icon.
 
 ### 1.32.0 · December 12, 2026
 
