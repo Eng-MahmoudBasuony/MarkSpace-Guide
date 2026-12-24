@@ -93,9 +93,6 @@ html[lang="ar"] .welcome h1 {
   .header-actions {
     gap: 7px;
   }
-  .welcome h1 br {
-    display: none;
-  }
   .welcome h1 {
     max-width: 16ch;
   }
