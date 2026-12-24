@@ -12,7 +12,7 @@ let count = 0;
 try {
   for (const lang of ["en", "ar"]) {
     const prefix = base + lang + "/";
-    for (const width of [320, 390, 768, 1440]) {
+    for (const width of [320, 390, 768, 1024, 1440, 1809, 2560]) {
       const p = await browser.newPage({
         viewport: { width, height: 840 },
         colorScheme: width === 390 ? "dark" : "light",
@@ -54,6 +54,24 @@ try {
             }),
           ),
         );
+        if (width >= 1024) {
+          assert(
+            await p.evaluate(() => {
+              const boxes = ["#topics", "main"].map((s) =>
+                document.querySelector(s).getBoundingClientRect(),
+              );
+              const left = Math.min(...boxes.map((b) => b.left));
+              const right =
+                document.documentElement.clientWidth -
+                Math.max(...boxes.map((b) => b.right));
+              return (
+                Math.abs(left - right) < 2 &&
+                (innerWidth > 1920 || left < innerWidth * 0.1)
+              );
+            }),
+            url + " unbalanced gutters " + width,
+          );
+        }
         const layoutOK = await p.evaluate(() => {
           const size = (selector) =>
             parseFloat(

@@ -83,8 +83,9 @@ def build(lang, store):
 <a id="resume" hidden>{t('Continue reading','تابع القراءة')} · </a><a class="history" href="{HISTORY}">MarkSpace v{VERSION} ↗</a></nav>
 <main id="article"><div class="crumb"><a href="../{home}">{t('Home','الرئيسية')}</a> / {guide} / {section}</div>
 <small>{section}　·　<bdi dir="ltr">{i+1:02} / {len(IDS)}</bdi></small><h1>{title(key)}</h1><p class="intro">{prose(intro)}</p>
-<div class="path">{prose(path)}</div>{extra}{gallery if len(pictures)==1 else '<div class="gallery">'+gallery+'</div>'}
-<h2>{t('Step by step','الخطوات')}</h2><ol>{actions}</ol>
+<div class="path">{prose(path)}</div>{extra}
+<div class="lesson">{gallery if len(pictures)==1 else '<div class="gallery">'+gallery+'</div>'}
+<div class="instructions"><h2>{t('Step by step','الخطوات')}</h2><ol>{actions}</ol></div></div>
 {reference}
 <aside><strong>{t('Tip','نصيحة')}</strong><p>{prose(tip)}</p></aside>
 <details class="help"><summary>{t('If something goes wrong','لو واجهتك مشكلة')}</summary><p>{prose(problem)}</p></details>
