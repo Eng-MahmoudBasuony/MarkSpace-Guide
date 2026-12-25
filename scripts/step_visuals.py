@@ -130,7 +130,7 @@ def visual_html(source, lang, label, zoom, prose):
     note = ('لقطة من إصدار سابق' if lang == 'ar' else 'Earlier version') if legacy and source not in {"@grouped","@engines"} else ''
     if source.startswith('~'):
         asset = f'preview-1.40.7/{source[1:]}-{lang}.png'
-        note = 'معاينة 1.40.7 · قد يختلف إصدار المتجر' if lang == 'ar' else '1.40.7 preview · Your installed version may differ'
+        note = 'إصدار 1.40.7' if lang == 'ar' else 'Version 1.40.7'
     caption = f'<figcaption>{note}</figcaption>' if note else ''
     return f'''<figure><a class="zoom" href="../assets/{asset}" aria-label="{zoom} · {escape(label)}">
 <img src="../assets/{asset}" alt="{escape(label)}" loading="lazy"><span>⤢</span></a>

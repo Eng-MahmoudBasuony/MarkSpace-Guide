@@ -88,7 +88,7 @@ MarkSpace turns your bookmarks into a visual workspace with notes, calendars and
 
 - **Check before opening** — Search by title or URL, collapse a site or switch to compact view. With tab access and duplicate skipping enabled, selecting 47 pages with 30 already open opens only 17.
 
-**1.40.7 preview · Your installed version may differ**
+**Version 1.40.7**
 
 Use the pencil to edit a saved session or the bin to delete it. Choose Review and open to pick pages for this visit.
 
@@ -120,7 +120,7 @@ Use the pencil to edit a saved session or the bin to delete it. Choose Review an
 - **Task progress** — Reorder tasks, mark them complete and track progress on the note. Choose up to three tasks for Today’s priorities.
 - **Task timers** — Set a duration and reminder for a task. Pause or resume it and follow the timer in Focus now.
 
-**1.40.7 preview · Your installed version may differ**
+**Version 1.40.7**
 
 Click the alarm clock with a plus beside a task to choose a ring or flip digits. [See both styles and start the timer](docs/en/notes.html#step-4).
 

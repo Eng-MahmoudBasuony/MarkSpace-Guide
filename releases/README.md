@@ -4,19 +4,35 @@
 
 Version numbers, dates, and English notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
-## Development preview · 1.40.1–1.40.7
-
-These changes are shown in the [checklist](../docs/en/notes.html) and [work session](../docs/en/sessions.html) previews. The installed store version may differ.
-
-- **1.40.7** — Follow each site's branches to its tabs and find edit and delete controls on saved sessions.
-- **1.40.6** — Long titles fit inside the Work sessions widget. Hover to read the full title.
-- **1.40.5** — A green check marks the selected card shape.
-- **1.40.4** — Card previews scroll into view. Notes, tasks and search fields have more consistent padding.
-- **1.40.3** — Colored paper extends behind tasks, with progress above the list and timer controls beside each task. Navigation and contrast improved in glass themes.
-- **1.40.2** — Switch between lined and plain paper to preview the change immediately.
-- **1.40.1** — Glass themes display the saved color of existing and new notes.
-
 ## Latest versions
+
+### 1.40.7 · December 24, 2026
+
+- Follow each site's branches to its tabs and find edit and delete controls on saved sessions.
+
+### 1.40.6 · December 24, 2026
+
+- Long titles fit inside the Work sessions widget. Hover to read the full title.
+
+### 1.40.5 · December 24, 2026
+
+- A green check marks the selected card shape.
+
+### 1.40.4 · December 24, 2026
+
+- Card previews scroll into view. Notes, tasks and search fields have more consistent padding.
+
+### 1.40.3 · December 24, 2026
+
+- Colored paper extends behind tasks, with progress above the list and timer controls beside each task. Navigation and contrast improved in glass themes.
+
+### 1.40.2 · December 24, 2026
+
+- Switch between lined and plain paper to preview the change immediately.
+
+### 1.40.1 · December 24, 2026
+
+- Glass themes display the saved color of existing and new notes.
 
 ### 1.40.0 · December 24, 2026
 

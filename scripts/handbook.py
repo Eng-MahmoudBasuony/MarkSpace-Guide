@@ -9,8 +9,21 @@ import unsplash_guide
 import guide_daily, guide_advanced, guide_widgets
 
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
-VERSION = '1.40.0'
+VERSION = '1.40.7'
 HISTORY = 'https://github.com/Eng-MahmoudBasuony/MarkSpace-Guide/blob/main/releases/README.md'
+def pending_notice(lang):
+    history = (DOCS.parent / 'releases/README.md').read_text()
+    pending = re.findall(r'^## In review · (.+)$', history, re.M)
+    if not pending:
+        return ''
+    version, = pending
+    if not re.fullmatch(r'\d+\.\d+\.\d+', version) or tuple(map(int, version.split('.'))) <= tuple(map(int, VERSION.split('.'))):
+        raise ValueError('Invalid or stale review version')
+    label = (f'إصدار {version} قيد المراجعة · اعرف الجديد' if lang == 'ar'
+             else f'Version {version} is in review · See changes')
+    return f'<p class="trust"><a href="{HISTORY}">{label}</a></p>'
+
+
 GROUPS = [
     ('Getting started','البداية','start workspace'),
     ('Bookmarks & tabs','العلامات والتبويبات','collections folders quick search sessions'),
