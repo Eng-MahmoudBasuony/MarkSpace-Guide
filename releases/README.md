@@ -4,17 +4,15 @@
 
 Version numbers, dates, and English notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
-## In review · 1.51.0
+## Latest versions
 
-Submitted to the Chrome Web Store on December 31, 2026 (pending review; current public version remains 1.40.7). Highlights since 1.40.7:
+### 1.51.0 · December 31, 2026
 
 - **App Lock and local vault (1.51.0):** Optional profile App Lock (PIN or password), independent password-protected local folders with hidden cards, secret aliases, local Trash, encrypted exports/imports, version history preview and comparison with original Chrome folders. Private folders stay local on this device and are excluded from regular Google Drive sync.
 - **Quick Capture and Smart Inbox (1.46.0–1.50.3):** Save the current page, link, or selected text as a bookmark, note, or task from the toolbar button, shortcut, or right-click menu; organize captures in Inbox and Archive with scheduled reminder delivery, reviewed file imports, and cross-device Inbox recovery.
 - **Workspaces, templates and Universal search (1.42.0–1.45.0):** Organize linked folders into separate spaces, start from guided workspace templates, and search across bookmarks, folders, notes, tasks, and workspaces.
 - **Duplicate review and sync safeguards (1.41.0, 1.47.0–1.49.8):** Review and merge duplicate items with undo receipts, preserve folder order and independent edits across Chrome profiles, and protect sync conflict history and interrupted writes.
 - **Performance (1.51.0):** Lighter new-tab loading and reduced background activity in hidden locked tabs.
-
-## Latest versions
 
 ### 1.40.7 · December 24, 2026
 
