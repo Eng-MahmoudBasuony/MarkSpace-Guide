@@ -159,3 +159,28 @@ add("notes", [
     "استخدم «التركيز الآن» لمهمة محددة بوقت، واختر «بومودورو» للتناوب بين العمل والاستراحة.",
     "إذا لم تظهر الملاحظة عند اختيار المهام، فتأكد من احتوائها على قائمة مهام. وإذا كان «التركيز الآن» فارغًا، شغّل مؤقّت مهمة أولًا."
 ])
+
+
+add("spaces", [
+    "Choose a workspace and add shortcuts", "Keep the same reference folder, link or note handy in two projects. A shortcut opens the original wherever you use it.", "Workspaces → Add new → Add shortcut",
+    [["Workspace covers and the search field", "Open Workspaces in the top bar. If your project already has a workspace, find it by name or cover, select it and skip to step 3. Other tabs stay as they are."],
+     ["Workspace templates and the blank workspace option", "Choose Explore templates, select a template and click Customize workspace. You can also start with Blank workspace. Name the workspace, review any suggested folders and choose Create workspace."],
+     ["Folder, link and note cards with search and filters", "Open your project workspace and stay outside its folders. Choose Add new, then Add shortcut. Search by name or path, or filter by type and source. Select one or more cards and confirm with Add shortcut or Add shortcuts."],
+     ["Actions in a workspace card menu", "Open the shortcut’s card menu and choose Remove shortcut. Return to the original location and check that the item still opens."]],
+    [["Already added", "That item already has a shortcut in this workspace."],
+     ["Short windows", "Scroll through the search box, filters and cards together. The add button stays within reach."],
+     ["Card actions", "Colored icons help you find an action. Check its name before you act. Renaming a linked folder also changes its original name."]],
+    "If you see the Main workspace or the inside of a folder, return to the top level of your project workspace to find Add shortcut.",
+    "If another tab changes the workspace before you save, focus moves to the error message. Press Escape, check the latest cards, then reopen Add shortcut and select only the missing items."
+], [
+    "اختر مساحة عمل وأضف اختصارات", "يمكنك فتح المجلد أو الرابط أو الملاحظة نفسها من مشروعين مختلفين. يفتح الاختصار العنصر الأصلي أينما استخدمته.", "مساحات العمل ← إضافة جديد ← إضافة اختصار",
+    [["أغلفة مساحات العمل وحقل البحث", "افتح «مساحات العمل» في الشريط العلوي. إذا كانت لديك مساحة للمشروع، ابحث عنها باسمها أو تعرّف عليها من غلافها، ثم اضغط بطاقتها وانتقل للخطوة الثالثة. تبقى التبويبات الأخرى كما هي."],
+     ["قوالب مساحات العمل وخيار المساحة الفارغة", "اضغط «استكشف القوالب»، واختر قالبًا ثم اضغط «تخصيص المساحة». يمكنك أيضًا البدء من «مساحة فارغة». اكتب اسم المساحة وراجع المجلدات المقترحة إن وُجدت ثم اضغط «إنشاء المساحة»."],
+     ["بطاقات المجلدات والروابط والملاحظات مع البحث والفلاتر", "افتح مساحة المشروع دون الدخول إلى أي مجلد. اختر «إضافة جديد» ثم «إضافة اختصار». ابحث بالاسم أو المسار أو صفِّ النتائج حسب النوع والمصدر. حدّد بطاقة أو أكثر واضغط «إضافة اختصار» أو «إضافة الاختصارات»."],
+     ["الإجراءات في قائمة بطاقة داخل مساحة العمل", "افتح قائمة بطاقة الاختصار واختر «إزالة الاختصار». ارجع إلى مكان العنصر الأصلي وتأكد من إمكان فتحه."]],
+    [["مضاف بالفعل", "للعنصر اختصار موجود في هذه المساحة."],
+     ["النوافذ القصيرة", "مرّر حقل البحث والفلاتر والبطاقات معًا. يظل زر الإضافة في متناولك."],
+     ["إجراءات البطاقة", "تساعدك الأيقونات الملوّنة على تمييز الإجراءات. راجع اسم الإجراء قبل اختياره. تغيير اسم المجلد المرتبط يغيّر اسمه الأصلي أيضًا."]],
+    "إذا كنت في المساحة الرئيسية أو داخل مجلد، انتقل إلى مساحة مشروعك وارجع إلى مستواها الأول لتجد «إضافة اختصار».",
+    "إذا تغيّرت المساحة في تبويب آخر قبل الحفظ، ينتقل التركيز إلى رسالة الخطأ. اضغط Escape وراجع أحدث البطاقات، ثم افتح «إضافة اختصار» من جديد واختر العناصر الناقصة فقط."
+])

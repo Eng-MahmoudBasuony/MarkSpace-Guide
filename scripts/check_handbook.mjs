@@ -34,7 +34,11 @@ try {
       const topics = await p
         .locator(".directory a")
         .evaluateAll((as) => as.map((a) => a.href));
-      assert.equal(topics.length, 21);
+      assert.equal(topics.length, 23);
+      assert.equal(new Set(topics).size, 23);
+      for (const key of ["spaces", "private"]) {
+        assert(topics.includes(prefix + key + ".html"));
+      }
       for (const url of topics) {
         await p.goto(url);
         await p.evaluate(() => document.fonts.ready);
@@ -70,6 +74,15 @@ try {
               );
             }),
             url + " unbalanced gutters " + width,
+          );
+        }
+        if (url.endsWith("/spaces.html") || url.endsWith("/private.html")) {
+          const stems = url.endsWith("/spaces.html")
+            ? ["spaces-switcher", "spaces-templates", "spaces-shortcuts", "spaces-menu"]
+            : ["private-create", "private-visibility", "private-cards"];
+          assert.deepEqual(
+            await p.locator(".instructions img").evaluateAll(images => images.map(i => i.getAttribute("src"))),
+            stems.map(stem => "../assets/v2/" + stem + "-" + lang + ".jpg"),
           );
         }
         if (url.endsWith("/backgrounds.html")) {

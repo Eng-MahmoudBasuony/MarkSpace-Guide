@@ -2,7 +2,31 @@
 
 [MarkSpace project guide](../README.md) · [Chrome Web Store](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa)
 
-Version numbers, dates, and English notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
+Version numbers, dates and notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
+
+## In review · 1.54.1
+
+**English**
+
+- **Workspace shortcuts (1.53.0)** — Switch by cover, explore templates or start with a blank workspace. Use Add new to find folders, links and notes by name, path, type or source. Removing a shortcut keeps the original in place. Colored card icons and browser menu symbols help you find actions.
+- **Shortcut picker (1.53.1)** — On short screens, the search box, filters and cards scroll together while the add button stays available. If another tab changes the workspace and prevents saving, focus moves to the error. Press Escape to close the picker.
+- **Consistent actions (1.53.2)** — Search, shortcuts and recovery recognize the same item types. Menus and appearance settings follow shared rules. Existing storage and backup formats stay the same.
+- **Private items (1.54.0)** — Choose Private when creating a folder, link or text note. Its contents stay encrypted on this device, outside Chrome bookmarks and Drive sync. Keep the card anonymous, show its title or hide it and unlock it with a secret alias and password.
+- **Sync and private cards (1.54.1)** — Renaming or deleting a bookmark keeps other bookmarks with the same URL independent during sync. Private cards load faster, and numbers distinguish anonymous cards of the same type in a workspace. If an item won’t open, the app explains how to import a separate encrypted copy.
+- **Private drafts and keyboard controls (1.54.1)** — Both creation steps warn that leaving the window discards your draft. Focus stays in the active dialog. Press Escape to confirm discarding a draft or to lock an open item again.
+
+[Workspace shortcuts](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/spaces.html) · [Private items](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/private.html) · [Google Drive sync](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/sync.html)
+
+**العربية**
+
+- **اختصارات مساحات العمل (1.53.0)** — اختر مساحة من بطاقات الأغلفة، أو استكشف القوالب، أو ابدأ بمساحة فارغة. من «إضافة جديد» ابحث عن مجلدات وروابط وملاحظات بالاسم أو المسار وصفِّ النتائج حسب النوع أو المصدر. إزالة الاختصار تُبقي الأصل في مكانه. تميّز الأيقونات الملوّنة إجراءات البطاقات وتظهر رموز في قائمة المتصفح.
+- **اختيار الاختصارات (1.53.1)** — في النوافذ القصيرة يمكنك تمرير البحث والفلاتر والبطاقات معًا مع بقاء زر الإضافة متاحًا. إذا تعذّر الحفظ بسبب تغيير في تبويب آخر، ينتقل التركيز إلى رسالة الخطأ. اضغط Escape لإغلاق النافذة.
+- **توحيد الإجراءات (1.53.2)** — يتعرّف البحث والاختصارات والاسترداد على أنواع العناصر بالطريقة نفسها. تتّبع القوائم وإعدادات المظهر قواعد مشتركة مع الحفاظ على تنسيق البيانات والنسخ الاحتياطية الحالي.
+- **العناصر الخاصة (1.54.0)** — اختر «خاص» عند إنشاء مجلد أو رابط أو ملاحظة نصية. يبقى المحتوى مشفّرًا على هذا الجهاز فقط، خارج علامات Chrome ومزامنة Drive. اختر بطاقة بلا عنوان أو أظهر العنوان أو أخفِ العنصر وافتحه بالاسم السرّي وكلمة المرور.
+- **المزامنة والبطاقات الخاصة (1.54.1)** — عند تغيير اسم علامة أو حذفها، تحافظ المزامنة على العلامات المستقلة التي تحمل عنوان الموقع نفسه. تظهر البطاقات الخاصة أسرع، وتميّز الأرقام البطاقات بلا عنوان من النوع نفسه داخل المساحة. إذا تعذّر فتح عنصر، ستجد إرشادات لاستيراد نسخة مشفّرة مستقلة.
+- **المسودات الخاصة ولوحة المفاتيح (1.54.1)** — تنبّهك خطوتا الإنشاء إلى أن مغادرة النافذة تُلغي المسودة. يظلّ التركيز داخل النافذة النشطة. اضغط Escape لتأكيد إلغاء المسودة أو لإعادة قفل عنصر مفتوح.
+
+[اختصارات مساحات العمل](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/spaces.html) · [العناصر الخاصة](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/private.html) · [مزامنة Google Drive](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/sync.html)
 
 ## Latest versions
 

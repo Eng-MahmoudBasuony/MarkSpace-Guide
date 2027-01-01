@@ -73,23 +73,25 @@ add('providers', [
 add('sync', [
     'Google Drive sync', "Connect both devices to the same Google account, then move a test folder and check its location on the other device.", 'Settings → Storage & sync',
     [['Protect both profiles', "Export a full backup on each device before connecting. Include the device name and date in each filename."],
-     ['Connect the first profile', "On the first device, open Storage & sync and select Google Drive. Check the email before granting access. Wait for a successful sync timestamp."],
+     ['Connect the first profile', "On the first device, open Storage & sync and select Google Drive. Check the email before granting access. Choose when to start syncing and check the last successful sync time."],
      ['Connect the second profile', "Connect the same Google account on the second device. If the contents differ, compare them before agreeing to replace anything."],
      ['Verify a small change', "Create a test folder, add one link and move the folder inside another. After sync, open the same path on the second device and check that the link appears once."]],
     [['Timing', 'Choose a sync interval or trigger a manual sync. Scheduled work needs a running browser, connectivity and available Drive storage.'],
      ['Devices and status', 'Check connected devices, storage usage and pending changes before you repeat an edit on another device.'],
      ['Conflicts', 'If both profiles changed the same item, compare the two versions and choose which to keep for that item. Check independent changes separately.'],
+     ['Same address, different bookmarks', 'From 1.54.1, renaming or deleting one bookmark leaves other bookmarks with the same URL intact during sync. Check the folder path to pick the right one.'],
      ['Pause', 'Pause updates on this device during maintenance. Resume explicitly when ready. Sign out to disconnect the account.']],
     'Browser bookmark sync can also propagate moves and deletions. Check both profiles before repeating a change that has yet to appear.',
     'If sync stops, check the account, last success and pause status on both devices. Reconnect if permission was revoked. Keep local copies until the two profiles agree.'], [
     'مزامنة Google Drive', "اربط الجهازين بحساب Google نفسه، ثم انقل مجلدًا تجريبيًا وتحقّق من مكانه على الجهاز الآخر.", 'الإعدادات ← التخزين والمزامنة',
     [['احفظ بيانات الجانبين', "صدّر نسخة احتياطية كاملة من كل جهاز قبل الربط. أضف اسم الجهاز والتاريخ إلى اسم كل ملف."],
-     ['اربط الملف الأول', "على الجهاز الأول، افتح «التخزين والمزامنة» واختر Google Drive. راجع البريد قبل منح الإذن. انتظر ظهور وقت آخر مزامنة ناجحة."],
+     ['اربط الملف الأول', "على الجهاز الأول، افتح «التخزين والمزامنة» واختر Google Drive. راجع البريد قبل منح الإذن. اختر متى تبدأ المزامنة وراجع وقت آخر مزامنة ناجحة."],
      ['اربط الملف الثاني', "على الجهاز الثاني، اربط حساب Google نفسه. إذا ظهرت اختلافات، قارن المحتوى قبل الموافقة على أي استبدال."],
      ['جرّب تغييرًا صغيرًا', "أنشئ مجلدًا تجريبيًا وأضف إليه رابطًا وانقله داخل مجلد آخر. بعد المزامنة، افتح المسار نفسه على الجهاز الثاني وتأكد أن الرابط يظهر مرة واحدة."]],
     [['التوقيت', 'اختر فترة المزامنة أو ابدأ يدويًا. تحتاج الجدولة إلى متصفح يعمل واتصال بالإنترنت ومساحة متاحة في Drive.'],
      ['الأجهزة والحالة', 'راجع الأجهزة المتصلة والمساحة المستخدمة والتغييرات المعلّقة قبل تكرار التعديل على جهاز آخر.'],
      ['التعارضات', 'عند تعديل العنصر نفسه على الجانبين قارن النسختين واختر ما تريد الاحتفاظ به لهذا العنصر. راجع بقية التغييرات على حدة.'],
+     ['علامات مختلفة لنفس العنوان', 'بدءًا من 1.54.1، عند تغيير اسم علامة أو حذفها، تُبقي المزامنة العلامات الأخرى التي تحمل عنوان الموقع نفسه كما هي. راجع مسار المجلد لتختار العلامة الصحيحة.'],
      ['الإيقاف المؤقت', 'أوقف التحديث على هذا الجهاز أثناء الصيانة واستأنفه بنفسك عند الانتهاء. سجّل الخروج لفصل الحساب.']],
     'قد تنقل مزامنة علامات المتصفح أيضًا عمليات النقل والحذف. راجع الجانبين قبل تكرار تغيير تأخّر ظهوره.',
     'إذا توقفت المزامنة فراجع الحساب ووقت آخر نجاح والإيقاف المؤقت على الجهازين. أعد الربط إذا أُلغي الإذن واحتفظ بنسخك حتى تتطابق البيانات.'])
@@ -141,7 +143,7 @@ add('browsers', [
     'إذا ظهرت لوحة أخرى فراجع الإضافة التي تتحكم في التبويب الجديد داخل الملف المطلوب. احتفظ بالملف الأصلي حتى تنتهي من التحقق.'])
 
 add('privacy', [
-    'Privacy & permissions', "Sharing a computer? Anyone who opens the same browser profile may be able to read your notes, even when you keep everything local.", 'Settings → Storage & sync · Browser → Extensions → MarkSpace → Details',
+    'Privacy & permissions', "Sharing a computer? Anyone who opens the same browser profile may be able to read your regular notes, even when you keep everything local.", 'Settings → Storage & sync · Browser → Extensions → MarkSpace → Details',
     [['Check the active profile', "Check your browser profile before writing private notes. On shared computers, use a separate profile for each person."],
      ['Review connected services', "Open Storage & sync and check the Drive email. To work locally, leave Drive disconnected and use photos from your device."],
      ['Review optional access', "Open MarkSpace details in your browser’s extensions page. Review site access, especially after switching photo providers."]],
@@ -151,7 +153,7 @@ add('privacy', [
      ['Files and keys', 'A full backup can include personal data and the Pexels key. The Unsplash Access Key is excluded from sync and backups.']],
     'Before sharing a screenshot, hide account names, personal links, API keys and notes.',
     'If a feature stops after a permission change, reopen that feature and check the specific access it requests. Keep unrelated permissions unchanged.'], [
-    'الخصوصية والأذونات', "هل تستخدم جهازًا مشتركًا؟ حتى لو حفظت بياناتك محليًا، يمكن لمن يفتح ملف المتصفح نفسه رؤية ملاحظاتك.", 'الإعدادات ← التخزين والمزامنة · المتصفح ← الإضافات ← MarkSpace ← التفاصيل',
+    'الخصوصية والأذونات', "هل تستخدم جهازًا مشتركًا؟ حتى لو حفظت بياناتك محليًا، يمكن لمن يفتح ملف المتصفح نفسه رؤية ملاحظاتك العادية.", 'الإعدادات ← التخزين والمزامنة · المتصفح ← الإضافات ← MarkSpace ← التفاصيل',
     [['راجع الملف النشط', "راجع اسم الملف الشخصي في المتصفح قبل كتابة ملاحظات خاصة. على جهاز مشترك استخدم ملفًا مستقلًا لكل شخص."],
      ['راجع الخدمات المتصلة', "افتح «التخزين والمزامنة» وراجع البريد المرتبط بـ Drive. للاستخدام المحلي، اترك Drive دون ربط واختر صورًا من جهازك."],
      ['راجع الأذونات الاختيارية', "من صفحة الإضافات في المتصفح افتح تفاصيل MarkSpace. راجع المواقع المسموح بها، خصوصًا بعد تغيير خدمة الصور."]],
@@ -188,16 +190,39 @@ add('releases', [
     'Release notes', "Compare the installed version number with the release notes to see whether you have the update.", 'Settings → What’s new',
     [['Find the installed version', "Open What’s new in Settings and copy the full installed version number."],
      ['Open the release history', "Find that number in the release history. Review the changes between your previous and installed versions."],
-     ['Check the affected feature', "Try the updated feature. For example, to check for wallpaper flicker in 1.38.7, open a new tab with your usual background."]],
+     ['Check the affected feature', "For example, in 1.54.1, open a project workspace and choose Add new. Look for Add shortcut and check which items you can select."]],
     [['Installed version', 'The version actually running in this browser profile.'], ['Store listing', 'The release shown in the Chrome Web Store. Your browser may still be updating.'],
-     ['Guide coverage', 'Screenshots reflect the documented version and sample data. Your language, theme and saved settings affect the view.']],
+     ['Guide coverage', 'Features marked as in review may be missing from the public version. Screenshots use sample data. Your language, theme and settings affect the view.']],
     'When reporting an issue after an update, include the previous working version if you know it.',
     'If the versions differ, check the correct browser profile and extension details. Keep your workspace intact while waiting for the update.'], [
     'سجل الإصدارات', "قارن رقم الإصدار المثبّت بسجل الإصدارات لتعرف هل وصلك التحديث.", 'الإعدادات ← ما الجديد',
     [['اعرف الإصدار المثبّت', "افتح «ما الجديد» في الإعدادات وانسخ رقم الإصدار المثبّت كاملًا."],
      ['افتح سجل الإصدارات', "ابحث عن الرقم في سجل الإصدارات. إذا فاتتك تحديثات، اقرأ التغييرات بين إصدارك السابق والإصدار المثبّت."],
-     ['جرّب الميزة المعنيّة', "جرّب الميزة المذكورة في التحديث. مثلًا، للتحقق من وميض الخلفية في الإصدار 1.38.7، افتح تبويبًا جديدًا بخلفيتك المعتادة."]],
+     ['جرّب الميزة المعنيّة', "مثلًا، في الإصدار 1.54.1، افتح مساحة مشروع واختر «إضافة جديد». ابحث عن «إضافة اختصار» وراجع العناصر التي يمكنك اختيارها."]],
     [['الإصدار المثبّت', 'النسخة التي تعمل فعليًا في هذا الملف الشخصي.'], ['صفحة المتجر', 'تعرض النسخة المتاحة على متجر Chrome وقد يكون المتصفح ما زال يتلقّى التحديث.'],
-     ['نطاق الدليل', 'تعرض الصور إصدار الدليل ببيانات تجريبية. تختلف الواجهة بحسب لغتك وسمتك وإعداداتك المحفوظة.']],
+     ['نطاق الدليل', 'قد لا تظهر ميزات الإصدار قيد المراجعة في الإصدار المتاح بالمتجر. تستخدم الصور بيانات تجريبية وتختلف الواجهة بحسب لغتك وسمتك وإعداداتك.']],
     'عند الإبلاغ عن مشكلة بعد التحديث اذكر آخر إصدار عمل معك جيدًا إن كنت تعرفه.',
     'إذا اختلف الرقمان فتأكد من الملف الشخصي وتفاصيل الإضافة. احتفظ بمساحتك كما هي في انتظار التحديث.'])
+
+
+add('private', [
+    'Create and lock a private item', 'A private folder, link or text note stays encrypted on this device, outside Chrome bookmarks and Google Drive sync. Keep the window active while you work. Leaving it discards the draft.', 'Workspace → Add new → Private',
+    [['Private selected in the creation window', 'From the top level of your workspace, open Add new. Choose New folder, New link or Sticky note. Select Private before typing. Enter the details and select Set up lock.'],
+     ['Private, Visible and Hidden options under When locked', 'Enter a password of at least 12 characters and confirm it. Under When locked choose Private, Visible or Hidden. If you choose Hidden, record the secret alias without switching apps. Select the button to create and lock your item.'],
+     ['Two locked folders numbered 1 and 2 in a workspace', 'Select the card and enter its password. For a hidden item, open Settings → Storage & sync → Private vault → Open by alias. Enter the secret alias and password. When you finish, select Lock again or press Escape in the viewer.']],
+    [['Private', 'The card hides the name and preview. Numbers distinguish unnamed cards of the same type in this workspace.'],
+     ['Visible', 'The title is stored unencrypted on this device and appears in the workspace and vault. A folder can also show its cover.'],
+     ['Hidden', 'The item disappears from the workspace and search. Keep the secret alias safe. Losing both the alias and its recovery code means losing access. Neither can reset the password.']],
+    'Keep your password safe. A forgotten password cannot be recovered. To cancel a draft, press Escape and confirm that you want to discard it.',
+    'Check the password and try again. Keep the original if it still won’t open. If you previously exported an encrypted file, open Settings → Storage & sync → Private vault → Import encrypted copy. Use the password from the time of export to import a separate copy.'
+], [
+    'أنشئ عنصرًا خاصًا واقفله', 'يُحفظ محتوى المجلد أو الرابط أو الملاحظة النصية الخاصة مشفّرًا على هذا الجهاز فقط، خارج علامات Chrome ومزامنة Google Drive. ابقَ في النافذة حتى تنتهي لأنّ مغادرتها تُلغي المسودة.', 'مساحة العمل ← إضافة جديد ← خاص',
+    [['اختيار «خاص» في نافذة الإنشاء', 'افتح «إضافة جديد» من مساحة العمل دون الدخول إلى مجلد. اختر «مجلد جديد» أو «رابط جديد» أو «ملاحظة لاصقة». اختر «خاص» قبل الكتابة. أدخل التفاصيل واضغط «إعداد القفل».'],
+     ['خيارات «خاص» و«ظاهر» و«مخفي» عند القفل', 'اكتب كلمة مرور من 12 حرفًا على الأقل وأكّدها. ضمن «الظهور عند القفل» اختر «خاص» أو «ظاهر» أو «مخفي». إذا اخترت «مخفي»، دوّن الاسم السرّي دون الانتقال إلى تطبيق آخر. اضغط زر إنشاء العنصر وقفله.'],
+     ['بطاقتا مجلدين مقفلين برقمَي 1 و2 في مساحة العمل', 'اضغط البطاقة وأدخل كلمة المرور. للعنصر المخفي، افتح «الإعدادات» ثم «التخزين والمزامنة» ثم «الخزنة الخاصة» واختر «فتح بالاسم السرّي». أدخل الاسم السرّي وكلمة المرور. عند الانتهاء اختر «إعادة القفل» أو اضغط Escape أثناء عرض العنصر.']],
+    [['خاص', 'تظهر البطاقة بلا اسم أو معاينة. تميّز الأرقام البطاقات بلا عنوان من النوع نفسه داخل المساحة.'],
+     ['ظاهر', 'يُحفظ العنوان دون تشفير على هذا الجهاز ويظهر في مساحة العمل والخزنة. قد يظهر غلاف المجلد أيضًا.'],
+     ['مخفي', 'يختفي العنصر من المساحة والبحث. احتفظ بالاسم السرّي في مكان آمن. إذا فقدته وفقدت رمز استرداده فلن تتمكّن من فتح العنصر. ولا يمكن لأيّ منهما إعادة تعيين كلمة المرور.']],
+    'احتفظ بكلمة المرور في مكان آمن. إذا نسيتها فلا يمكن استعادتها. لإلغاء المسودة، اضغط Escape وأكّد رغبتك في إلغائها.',
+    'تحقّق من كلمة المرور وحاول مجددًا. إذا تعذّر الفتح فاحتفظ بالأصل. إذا سبق لك تصدير ملف مشفّر، افتح «الإعدادات» ثم «التخزين والمزامنة» ثم «الخزنة الخاصة» واختر «استيراد نسخة مشفّرة». استخدم كلمة المرور التي كانت سارية وقت التصدير لاستيراد نسخة مستقلة.'
+])

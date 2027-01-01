@@ -10,6 +10,7 @@ GROUP_LABELS = {
 
 LABELS = {
     'start': ('Install MarkSpace and add a shortcut', 'ثبّت الإضافة وأضف اختصارًا'),
+    'spaces': ('Choose a workspace and add shortcuts', 'اختر مساحة عمل وأضف اختصارات'),
     'workspace': ('Choose where you start and save links', 'حدّد أين تبدأ وأين تحفظ الروابط'),
     'collections': ('Group related links in one folder', 'اجمع المراجع المرتبطة في مجلد واحد'),
     'folders': ('Spot folders by their cover or icon', 'ميّز مجلداتك من الغلاف أو الأيقونة'),
@@ -27,6 +28,7 @@ LABELS = {
     'sync': ('Sync devices with Google Drive', 'زامن أجهزتك عبر Google Drive'),
     'backups': ('Recover a folder and keep newer edits', 'استعِد مجلدًا واحتفظ بتعديلات اليوم'),
     'browsers': ('Move your workspace to Brave or Edge', 'انقل مساحتك إلى Brave أو Edge'),
+    'private': ('Create and lock a private item', 'أنشئ عنصرًا خاصًا واقفله'),
     'privacy': ('Check storage and permissions', 'راجع أذونات الإضافة ومكان حفظ بياناتك'),
     'troubleshooting': ('Trace a missing link before adding it again', 'تتبّع رابطًا مفقودًا قبل إضافته مجددًا'),
     'releases': ('See what changed in your version', 'اكتشف ما تغيّر في إصدارك'),

@@ -1,3 +1,10 @@
+# MarkSpace 1.54.1 guide preview · January 1, 2027
+
+- The review notice covers the changes from 1.53.0 through 1.54.1. Both languages kept the public badge at 1.52.0 during this local check.
+- Verified 23 chapters and 88 numbered steps per language. All 48 pages passed local link, asset and step checks. The workspace and private item chapters use seven new screenshot pairs with sample data.
+- Checked 322 Chromium reader layouts in Arabic and English at 320, 390, 768, 1024, 1440, 1809 and 2560 CSS pixels. Verified screenshot order and language in both new chapters, then reviewed mobile and desktop captures.
+- The walkthrough and suggestion suites passed 335 and 74 checks. Five version extraction tests passed. These checks cover the documentation only. Store status and live deployment require separate verification.
+
 # Illustrated guide 2.0 · December 24, 2026
 
 The manual covers MarkSpace 1.38.7. This documentation update leaves the extension and its store listing unchanged.

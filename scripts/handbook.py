@@ -25,11 +25,11 @@ def pending_notice(lang):
 
 
 GROUPS = [
-    ('Getting started','البداية','start workspace'),
+    ('Getting started','البداية','start workspace spaces'),
     ('Bookmarks & tabs','العلامات والتبويبات','collections folders quick search sessions'),
     ('Planning & focus','التخطيط والتركيز','notes widgets pomodoro calendar prayer'),
     ('Personalization','التخصيص','appearance backgrounds providers'),
-    ('Your data','بياناتك','sync backups browsers privacy'),
+    ('Your data','بياناتك','sync backups browsers privacy private'),
     ('Help & updates','المساعدة والتحديثات','troubleshooting releases')]
 IDS = ' '.join(g[2] for g in GROUPS).split()
 
@@ -60,6 +60,7 @@ def build(lang, store):
         links=''.join(f'<a data-key="{key}" href="{key}.html">{title(key)}</a>' for key in row[2].split())
         return f'<details open><summary>{group(row)}</summary>{links}</details>'
     sidebar=''.join(map(nav,GROUPS))
+    review = pending_notice(lang)
     for i,key in enumerate(IDS):
         name,intro,path,steps,options,tip,problem=topics[key]
         section=next(group(row) for row in GROUPS if key in row[2].split())
@@ -78,9 +79,9 @@ def build(lang, store):
         choices=''.join(f'<div><dt>{prose(label)}</dt><dd>{prose(text)}</dd></div>' for label,text in options)
         note_title = t('Check your shortcut','جرّب الاختصار') if key == 'start' else t('Tip','نصيحة')
         note = f'<aside><strong>{note_title}</strong><p>{prose(tip)}</p></aside>' if tip else ''
-        expanded = ' open' if key in ('backups','sync','privacy','providers','browsers') else ''
+        expanded = ' open' if key in ('backups','sync','privacy','private','spaces','providers','browsers') else ''
         reference = f'<details class="help reference"{expanded}><summary>{t("More about the options","شرح الخيارات")}</summary><dl>{choices}</dl></details>' if choices else ''
-        extra={'releases':f'<a href="{HISTORY}">{t("Full release history in English","كل الإصدارات بالإنجليزية")} ↗</a>',
+        extra={'releases':f'<a href="{HISTORY}">{t("Full release history","سجل الإصدارات الكامل")} ↗</a>',
         'privacy':f'<a href="../privacy.html">{t("Privacy policy","سياسة الخصوصية")} ↗</a>',
         'providers':'<a href="https://unsplash.com/developers">Unsplash ↗</a> · <a href="https://www.pexels.com/api/">Pexels ↗</a>',
         'troubleshooting':f'<a href="../{home}#suggestions">{t("Send feedback","أرسل اقتراحك")}</a>',
@@ -97,6 +98,8 @@ def build(lang, store):
             supplement = unsplash_guide.render(lang, prose)
             styles = '<link rel="stylesheet" href="../keys.css">'
         location = extra if key == 'start' else f'<div class="path">{prose(path)}</div>{extra}'
+        if key in ('spaces', 'private', 'sync', 'releases'):
+            location = review + location
         page=f'''<!doctype html>
 <html lang="{lang}" dir="{t('ltr','rtl')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(name)} · MarkSpace {guide}</title><meta name="description" content="{e(intro)}">

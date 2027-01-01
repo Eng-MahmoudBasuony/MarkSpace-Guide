@@ -12,6 +12,11 @@ workspace
 bookmarks|Choose a home folder|اختر المجلد الرئيسي
 Settings > Bookmarks > Default folder/الإعدادات > العلامات > مجلد الحفظ|Choose where new links go|حدّد أين تُحفظ الروابط الجديدة
 manager|Go up one folder without starting over|ارجع مستوى واحدًا دون العودة للبداية
+spaces
+spaces-switcher|Switch to a project workspace|انتقل إلى مساحة مشروعك
+spaces-templates|Start with a template or a blank workspace|ابدأ بقالب أو مساحة فارغة
+spaces-shortcuts|Add a folder, link or note as a shortcut|أضف اختصارًا لمجلد أو رابط أو ملاحظة
+spaces-menu|Remove a shortcut and keep the original|أزل الاختصار واحتفظ بالأصل
 collections
 @create-folder|Create a folder called References|أنشئ مجلدًا باسم «المراجع»
 @create-link|Choose a link to move|اختر الرابط الذي تريد نقله
@@ -97,6 +102,10 @@ privacy
 Browser > Profile > Workspace/المتصفح > الملف الشخصي > مساحة العمل|Check the active browser profile|تحقّق من الملف الشخصي في المتصفح
 sync|See which account receives your data|تحقّق من الحساب الذي يستقبل بياناتك
 Extensions > MarkSpace > Site access/الإضافات > MarkSpace > الوصول للمواقع|Review which sites the extension can access|راجع المواقع التي يمكن للإضافة الوصول إليها
+private
+private-create|Choose Private before entering content|اختر «خاص» قبل كتابة المحتوى
+private-visibility|Set a password and choose what stays visible|حدّد كلمة المرور وما يظهر عند القفل
+private-cards|Open a locked card or a hidden item|افتح بطاقة مقفلة أو عنصرًا مخفيًا
 troubleshooting
 search|Check whether a missing link moved|تأكد إن كان الرابط المفقود قد انتقل
 backup|Protect both copies before a repair|احمِ النسختين قبل محاولة الإصلاح
@@ -104,7 +113,7 @@ sync|Repeat the same test after sync|أعد الاختبار نفسه بعد ا�
 releases
 releases|Identify the version you actually have|اعرف الإصدار المثبّت لديك
 Version > Release notes > Changes/رقم الإصدار > سجل الإصدارات > التغييرات|Find the changes that apply to you|اعرف ما تغيّر منذ إصدارك السابق
-workspace|Try the fix in a fresh tab|جرّب الإصلاح في تبويب جديد
+spaces-shortcuts|Try an updated feature|جرّب ميزة محدّثة
 """
 
 def parse():

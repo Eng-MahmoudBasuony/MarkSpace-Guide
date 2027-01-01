@@ -10,7 +10,7 @@ MarkSpace turns your bookmarks into a visual workspace with notes, calendars and
 
 [Install free](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa) · [العربية](README.ar.md) · [Illustrated guide](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en.html) · [Release notes](releases/README.md)
 
-[Step-by-step handbook](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/start.html)
+[Step-by-step handbook](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/start.html) · [Workspace shortcuts (1.54.1)](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/spaces.html) · [Private items (1.54.1)](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/private.html)
 
 </div>
 

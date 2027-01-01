@@ -1,6 +1,7 @@
 """Use the reader's symptom as the link to the relevant answer."""
 QUESTIONS = {
     'start': ('Why does Gmail say Pinned?', 'لماذا تظهر كلمة «مثبّت» بجوار Gmail؟'),
+    'spaces': ('Why can’t I save my shortcuts?', 'لماذا تعذّر حفظ الاختصارات؟'),
     'workspace': ('Where did my new bookmark go?', 'أين أجد الرابط الذي حفظته؟'),
     'collections': ('Why did the card move beside the folder?', 'لماذا تغيّر ترتيب الرابط بدلًا من نقله إلى المجلد؟'),
     'folders': ('How do I undo a style change?', 'كيف أستعيد شكل المجلد الأصلي؟'),
@@ -18,6 +19,7 @@ QUESTIONS = {
     'sync': ('Why did sync stop?', 'ماذا أراجع إذا توقّفت المزامنة؟'),
     'backups': ('What if the backup fails validation?', 'ماذا أفعل إذا فشل التحقق من النسخة؟'),
     'browsers': ('Why does a different new tab page appear?', 'لماذا تظهر صفحة أخرى عند فتح تبويب جديد؟'),
+    'private': ('What if my private item won’t open?', 'ماذا أفعل إذا تعذّر فتح العنصر الخاص؟'),
     'privacy': ('What if a feature stops working after I change permissions?', 'ماذا أفعل إذا توقفت ميزة بعد تغيير الأذونات؟'),
     'troubleshooting': ('What if the restore preview is incomplete?', 'ماذا أفعل إذا كانت معاينة الاستعادة ناقصة؟'),
     'releases': ('Why is my version different from the store listing?', 'لماذا يختلف الإصدار المثبّت عن إصدار المتجر؟'),

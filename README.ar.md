@@ -12,7 +12,7 @@
 
 [ثبّت الإضافة مجانًا](https://chromewebstore.google.com/detail/markspace/hchbjfgdblmjefgmemealomnbmpnleoa) · [الدليل المصوّر](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/) · [سجل الإصدارات](releases/README.md) · [English](README.md)
 
-[دليل الاستخدام خطوة بخطوة](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/start.html)
+[دليل الاستخدام خطوة بخطوة](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/start.html) · [اختصارات مساحات العمل (1.54.1)](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/spaces.html) · [العناصر الخاصة (1.54.1)](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/private.html)
 
 </div>
 
