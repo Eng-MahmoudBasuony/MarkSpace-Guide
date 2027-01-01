@@ -4,6 +4,15 @@
 
 Version numbers, dates, and English notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
+## In review · 1.52.0
+
+Submitted to the Chrome Web Store on January 1, 2027 (automatic publication enabled after review).
+
+- **Full Space root actions & per-space layout:** Use Add new directly from any space root to create and link folders, links, or sticky notes (with automatic space folder creation in empty spaces), drag to reorder or nest linked folders with confirmation, and customize card grid layout and sizing independently per space.
+- **Focused Space shortcut linker & isolation:** Link folders from a space root opens a focused shortcut picker showing each folder's actual appearance and origin, while full workspace editing stays in the top-bar Space menu. Folders created inside a space stay isolated in their space container out of the Main workspace, while Main originals remain visible at Home and display a subtle corner shortcut badge when linked into another space.
+- **Linked folder card actions:** Linked folder menus now include Rename, Move, and Duplicate alongside Remove from this workspace.
+- **Inbox & Archive deletion:** Delete individual items or all selected items in both Inbox and Archive with confirmation, Select all / Clear selection controls, and linked metadata cleanup.
+
 ## Latest versions
 
 ### 1.51.0 · December 31, 2026
