@@ -4,7 +4,9 @@
 
 Version numbers, dates and notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
-## In review · 1.54.1
+## Latest versions
+
+### 1.54.1 · January 1, 2027
 
 **English**
 
@@ -27,8 +29,6 @@ Version numbers, dates and notes from the in-app release history. Some changes s
 - **المسودات الخاصة ولوحة المفاتيح (1.54.1)** — تنبّهك خطوتا الإنشاء إلى أن مغادرة النافذة تُلغي المسودة. يظلّ التركيز داخل النافذة النشطة. اضغط Escape لتأكيد إلغاء المسودة أو لإعادة قفل عنصر مفتوح.
 
 [اختصارات مساحات العمل](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/spaces.html) · [العناصر الخاصة](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/private.html) · [مزامنة Google Drive](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/sync.html)
-
-## Latest versions
 
 ### 1.52.0 · January 1, 2027
 

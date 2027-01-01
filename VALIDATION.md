@@ -1,3 +1,9 @@
+# MarkSpace 1.54.1 public guide · January 1, 2027
+
+The public Chrome Web Store listing returned 1.54.1 at 21:49 UTC. Both languages show that version in the badge and guide. The bilingual release notes now appear under Latest versions. The review notice has been removed.
+
+All 48 pages passed link, asset, version and step checks. Five Store version tests, 322 reader layouts, 335 walkthrough checks and 74 suggestion checks passed. The Arabic and English landing pages were also inspected at 390 and 1440 pixels.
+
 # MarkSpace 1.54.1 guide preview · January 1, 2027
 
 - The review notice covers the changes from 1.53.0 through 1.54.1. Both languages kept the public badge at 1.52.0 during this local check.
