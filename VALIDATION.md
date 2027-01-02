@@ -1,3 +1,9 @@
+# MarkSpace 1.55.0 public guide · January 2, 2027
+
+The public listing and the developer dashboard both displayed 1.55.0. The badge and both readers now use 1.55.0. The review notice was removed and the release notes moved to Latest versions.
+
+Five version tests, 48 pages, 322 reader layouts, 335 walkthrough checks and 74 suggestion checks passed. The English mobile and Arabic desktop landing pages were inspected after promotion.
+
 # MarkSpace 1.55.0 guide preview · January 2, 2027
 
 The review preview keeps the public badge at 1.54.1. Step 5 in both workspace chapters shows the default destination in a blank workspace. Both screenshots came from the extracted 1.55.0 candidate in offline profiles with sample data. The saved link appeared as a single card without a folder card.

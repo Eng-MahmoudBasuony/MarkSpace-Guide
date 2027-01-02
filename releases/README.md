@@ -4,7 +4,9 @@
 
 Version numbers, dates and notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
-## In review · 1.55.0
+## Latest versions
+
+### 1.55.0 · January 2, 2027
 
 **English**
 
@@ -19,8 +21,6 @@ Version numbers, dates and notes from the in-app release history. Some changes s
 - **الروابط والملاحظات** — احفظ رابطًا أو ملاحظة مباشرة في مساحة فارغة. للحفظ داخل المجلد الأصلي، اختر اختصاره بنفسك.
 
 [الحفظ داخل مساحة العمل](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/spaces.html#step-5)
-
-## Latest versions
 
 ### 1.54.1 · January 1, 2027
 
