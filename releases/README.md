@@ -4,7 +4,9 @@
 
 Version numbers, dates and notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
-## In review · 1.59.0
+## Latest versions
+
+### 1.59.0 · January 2, 2027
 
 **English**
 
@@ -17,8 +19,6 @@ Version numbers, dates and notes from the in-app release history. Some changes s
 - بعد فتح [المجلد الخاص](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/private.html#step-5)، استخدم نفس المسار وقائمة الإضافة والشبكة والقائمة. رتّب البطاقات وانقلها أو انسخها أو تراجع عن الحذف وخصّص الحجم والمسافات.
 - ابحث حسب النوع محليًا أو ابدأ بحثًا منفصلًا على الويب وراجع وجهته قبل الإرسال. تعمل مؤقتات مهام الملاحظات الخاصة في التبويب المفتوح وتنتهي عند القفل.
 - استورد السجل المشفّر بعد نقل العناصر بين المجلدات الفرعية عندما تكون وجهتها واضحة. إذا تعارضت الوجهات، احتفظ بالنسختين المشفّرتين.
-
-## Latest versions
 
 ### 1.57.1 · January 2, 2027
 
