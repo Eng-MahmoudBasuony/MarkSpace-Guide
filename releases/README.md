@@ -4,7 +4,9 @@
 
 Version numbers, dates and notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
-## In review · 1.57.1
+## Latest versions
+
+### 1.57.1 · January 2, 2027
 
 **English**
 
@@ -15,8 +17,6 @@ Version numbers, dates and notes from the in-app release history. Some changes s
 
 - تبقى [البطاقات الخاصة](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/private.html#step-4) في المساحة بعد فتح القفل. عدّل المحتوى أو الاسم الظاهر، وغيّر حجم المجلد أو ثبّت اختصارًا له. يبقى المحتوى الخاص وهذه التفضيلات على هذا الجهاز.
 - تختفي الروابط المثبّتة القديمة والجديدة من المجموعات تلقائيًا. اختر **إظهار في المجموعات** من قائمة الاختصار في [الوصول السريع](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/quick.html#step-4) ليظهر في المكانين على هذا الجهاز. تعود البطاقة عند إلغاء آخر تثبيت.
-
-## Latest versions
 
 ### 1.55.0 · January 2, 2027
 
