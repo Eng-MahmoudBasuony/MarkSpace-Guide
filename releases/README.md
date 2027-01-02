@@ -4,6 +4,20 @@
 
 Version numbers, dates and notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
+## In review · 1.59.0
+
+**English**
+
+- [Private folders](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/private.html#step-5) now use the familiar path, Add menu, grid and list. Reorder and move cards, duplicate an item, undo a deletion or adjust sizes and spacing.
+- Filter by type locally or start a separate web query. You review the destination before sending. Task timers in private notes run in the unlocked tab and clear on lock.
+- Import an encrypted history after moving items between subfolders when their destinations are unambiguous. If the histories disagree, keep both encrypted copies.
+
+**العربية**
+
+- بعد فتح [المجلد الخاص](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/private.html#step-5)، استخدم نفس المسار وقائمة الإضافة والشبكة والقائمة. رتّب البطاقات وانقلها أو انسخها أو تراجع عن الحذف وخصّص الحجم والمسافات.
+- ابحث حسب النوع محليًا أو ابدأ بحثًا منفصلًا على الويب وراجع وجهته قبل الإرسال. تعمل مؤقتات مهام الملاحظات الخاصة في التبويب المفتوح وتنتهي عند القفل.
+- استورد السجل المشفّر بعد نقل العناصر بين المجلدات الفرعية عندما تكون وجهتها واضحة. إذا تعارضت الوجهات، احتفظ بالنسختين المشفّرتين.
+
 ## Latest versions
 
 ### 1.57.1 · January 2, 2027

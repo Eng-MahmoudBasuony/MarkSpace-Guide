@@ -109,6 +109,8 @@ private-create|Choose Private before entering content|اختر «خاص» قبل
 private-visibility|Set a password and choose what stays visible|حدّد كلمة المرور وما يظهر عند القفل
 private-cards|Open a locked card or a hidden item|افتح بطاقة مقفلة أو عنصرًا مخفيًا
 private-customize|Resize or pin a private folder|غيّر حجم المجلد الخاص أو ثبّته
+private-grid|Use the familiar folder controls after unlocking|استخدم أدوات المجلد بعد فتح القفل
+private-search|Choose a local filter or a web provider|اختر نوع العنصر أو محرك بحث
 troubleshooting
 search|Check whether a missing link moved|تأكد إن كان الرابط المفقود قد انتقل
 backup|Protect both copies before a repair|احمِ النسختين قبل محاولة الإصلاح

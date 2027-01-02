@@ -81,7 +81,7 @@ try {
             ? ["spaces-switcher", "spaces-templates", "spaces-shortcuts", "spaces-menu", "spaces-direct"]
             : url.endsWith("/quick.html")
               ? ["workspace", "picker", "quick-visibility"]
-              : ["private-create", "private-visibility", "private-cards", "private-customize"];
+              : ["private-create", "private-visibility", "private-cards", "private-customize", "private-grid", "private-search"];
           assert.deepEqual(
             await p.locator(".instructions img").evaluateAll(images => images.map(i => i.getAttribute("src"))),
             stems.map(stem => "../assets/v2/" + stem + "-" + lang + ".jpg"),
