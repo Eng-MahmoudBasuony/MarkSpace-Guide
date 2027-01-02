@@ -81,16 +81,18 @@ add("quick", [
     "Keep daily links in Quick Access", "Pin a folder to Quick Access to open it directly while keeping it in its original location.", "Workspace → Quick Access → Add new",
     [["Choose a group", "In Quick Access, select a group. To create one, click the plus sign beside the current group name."],
      ["Find a shortcut", "Click Add new and enter an existing folder name. If several match, check the path under each result."],
-     ["Pin and arrange", "Click the folder to pin it. Drag its shortcut to change its position in the group."]],
-    [["Create and pin", "Save a new link and add its shortcut in one step."], ["Hide from Collections", "Show a pinned item in Quick Access while hiding its card in Collections."], ["Group display", "Use a selector to save space or keep each group on a separate row."], ["Manage groups", "Rename or remove a group. Removing a group leaves its original browser bookmarks intact."]],
+     ["Pin and arrange", "Click the folder to pin it. Drag its shortcut to change its position in the group."],
+     ["Show a link in both places", "Pinned links, including older pins, leave the main collection automatically. To bring a card back on this device, open the shortcut’s ⋯ menu and select Show in collections. Choose Hide from collections to reverse it. Removing the last pin also brings the card back."]],
+    [["Create and pin", "Save a new link and add its shortcut in one step."], ["Hide from Collections", "Clear this option when pinning a link to keep its card in the collection. Bookmarks inside a folder stay in that folder."], ["Group display", "Use a selector to save space or keep each group on a separate row."], ["Manage groups", "Rename or remove a group. Removing a group leaves its original browser bookmarks intact."]],
     '',
     "A dimmed item marked Pinned is already in the selected group. Check the active group before creating a second bookmark."
 ], [
     "ثبّت روابطك اليومية في الوصول السريع", "ثبّت مجلدًا في «الوصول السريع» لتفتحه مباشرةً دون نقله من مكانه.", "مساحة العمل ← الوصول السريع ← إضافة جديد",
     [["اختر المجموعة", "في «الوصول السريع»، اختر المجموعة التي تريدها. لإنشاء مجموعة، اضغط علامة الجمع بجوار اسم المجموعة الحالية."],
      ["ابحث عن اختصار", "اضغط «إضافة جديد» واكتب اسم مجلد محفوظ لديك. إذا تكرّر الاسم، راجع المسار أسفل كل نتيجة."],
-     ["ثبّت ورتّب", "اضغط على المجلد لتثبيته. سيظهر اختصاره في المجموعة الحالية. اسحبه لتغيير ترتيبه."]],
-    [["إنشاء رابط وتثبيته", "احفظ الرابط الجديد وأضف اختصاره في خطوة واحدة."], ["إخفاء من المجموعات", "أبقِ الاختصار في الوصول السريع وأخفِ بطاقته في المجموعات."], ["عرض المجموعات", "وفّر المساحة بمحدّد المجموعة أو اعرض كل مجموعة في صف مستقل."], ["إدارة المجموعات", "غيّر اسم المجموعة أو احذفها. تبقى العلامات الأصلية محفوظة في المتصفح عند حذف المجموعة."]],
+     ["ثبّت ورتّب", "اضغط على المجلد لتثبيته. سيظهر اختصاره في المجموعة الحالية. اسحبه لتغيير ترتيبه."],
+     ["أظهر الرابط في المكانين", "تختفي بطاقات الروابط المثبّتة من المجموعات تلقائيًا، حتى لو ثبّتّها قبل التحديث. افتح قائمة ⋯ على الاختصار واختر «إظهار في المجموعات» على هذا الجهاز. لإخفائه مجددًا اختر «إخفاء من المجموعات». تعود البطاقة أيضًا عند إلغاء آخر تثبيت."]],
+    [["إنشاء رابط وتثبيته", "احفظ الرابط الجديد وأضف اختصاره في خطوة واحدة."], ["إخفاء من المجموعات", "أزل علامة الاختيار أثناء التثبيت لتبقى بطاقة الرابط في المجموعات. تظل الروابط داخل المجلدات في مكانها."], ["عرض المجموعات", "وفّر المساحة بمحدّد المجموعة أو اعرض كل مجموعة في صف مستقل."], ["إدارة المجموعات", "غيّر اسم المجموعة أو احذفها. تبقى العلامات الأصلية محفوظة في المتصفح عند حذف المجموعة."]],
     '',
     "العنصر الباهت المكتوب بجواره «مثبّت» موجود بالفعل في المجموعة الحالية. راجع المجموعة المختارة قبل إنشاء علامة أخرى."
 ])

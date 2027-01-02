@@ -4,6 +4,18 @@
 
 Version numbers, dates and notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
+## In review · 1.57.1
+
+**English**
+
+- [Private cards](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/private.html#step-4) stay in the workspace after you unlock them. Edit content, change the public label, resize a folder or pin a shortcut. Private content and these preferences stay on this device.
+- [Quick Access](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/quick.html#step-4) hides the collection card of each pinned link by default, including existing pins. Choose **Show in collections** from the shortcut menu to keep both views on this device. Unpinning the last shortcut brings the original card back.
+
+**العربية**
+
+- تبقى [البطاقات الخاصة](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/private.html#step-4) في المساحة بعد فتح القفل. عدّل المحتوى أو الاسم الظاهر، وغيّر حجم المجلد أو ثبّت اختصارًا له. يبقى المحتوى الخاص وهذه التفضيلات على هذا الجهاز.
+- تختفي الروابط المثبّتة القديمة والجديدة من المجموعات تلقائيًا. اختر **إظهار في المجموعات** من قائمة الاختصار في [الوصول السريع](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/quick.html#step-4) ليظهر في المكانين على هذا الجهاز. تعود البطاقة عند إلغاء آخر تثبيت.
+
 ## Latest versions
 
 ### 1.55.0 · January 2, 2027

@@ -31,6 +31,7 @@ quick
 workspace|Select a Quick Access group|اختر مجموعة الوصول السريع
 picker|Use the path to pick the right folder|ميّز المجلد الصحيح من مساره
 Folder > Pin > Drag/المجلد > تثبيت > سحب|Pin and reorder the folder|ثبّت المجلد وغيّر ترتيب الاختصار
+quick-visibility|Show a pinned link in collections|أظهر رابطًا مثبّتًا في المجموعات
 search
 @search|Find a page by its domain|ابحث باسم الموقع إذا نسيت العنوان
 search|Tell similar results apart|ميّز النتائج المتشابهة من مسارها
@@ -107,6 +108,7 @@ private
 private-create|Choose Private before entering content|اختر «خاص» قبل كتابة المحتوى
 private-visibility|Set a password and choose what stays visible|حدّد كلمة المرور وما يظهر عند القفل
 private-cards|Open a locked card or a hidden item|افتح بطاقة مقفلة أو عنصرًا مخفيًا
+private-customize|Resize or pin a private folder|غيّر حجم المجلد الخاص أو ثبّته
 troubleshooting
 search|Check whether a missing link moved|تأكد إن كان الرابط المفقود قد انتقل
 backup|Protect both copies before a repair|احمِ النسختين قبل محاولة الإصلاح

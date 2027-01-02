@@ -76,10 +76,12 @@ try {
             url + " unbalanced gutters " + width,
           );
         }
-        if (url.endsWith("/spaces.html") || url.endsWith("/private.html")) {
+        if (url.endsWith("/spaces.html") || url.endsWith("/private.html") || url.endsWith("/quick.html")) {
           const stems = url.endsWith("/spaces.html")
             ? ["spaces-switcher", "spaces-templates", "spaces-shortcuts", "spaces-menu", "spaces-direct"]
-            : ["private-create", "private-visibility", "private-cards"];
+            : url.endsWith("/quick.html")
+              ? ["workspace", "picker", "quick-visibility"]
+              : ["private-create", "private-visibility", "private-cards", "private-customize"];
           assert.deepEqual(
             await p.locator(".instructions img").evaluateAll(images => images.map(i => i.getAttribute("src"))),
             stems.map(stem => "../assets/v2/" + stem + "-" + lang + ".jpg"),
