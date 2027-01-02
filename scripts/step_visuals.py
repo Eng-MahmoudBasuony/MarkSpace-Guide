@@ -17,6 +17,7 @@ spaces-switcher|Switch to a project workspace|انتقل إلى مساحة مش�
 spaces-templates|Start with a template or a blank workspace|ابدأ بقالب أو مساحة فارغة
 spaces-shortcuts|Add a folder, link or note as a shortcut|أضف اختصارًا لمجلد أو رابط أو ملاحظة
 spaces-menu|Remove a shortcut and keep the original|أزل الاختصار واحتفظ بالأصل
+spaces-direct|Save a link or note directly in a workspace|احفظ رابطًا أو ملاحظة داخل المساحة مباشرة
 collections
 @create-folder|Create a folder called References|أنشئ مجلدًا باسم «المراجع»
 @create-link|Choose a link to move|اختر الرابط الذي تريد نقله

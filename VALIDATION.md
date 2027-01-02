@@ -1,3 +1,9 @@
+# MarkSpace 1.55.0 guide preview · January 2, 2027
+
+The review preview keeps the public badge at 1.54.1. Step 5 in both workspace chapters shows the default destination in a blank workspace. Both screenshots came from the extracted 1.55.0 candidate in offline profiles with sample data. The saved link appeared as a single card without a folder card.
+
+Both screenshots and the Arabic mobile and English desktop landing pages were inspected. Five version tests, 48 pages, 322 reader layouts, 335 walkthrough checks and 74 suggestion checks passed.
+
 # MarkSpace 1.54.1 public guide · January 1, 2027
 
 The public Chrome Web Store listing returned 1.54.1 at 21:49 UTC. Both languages show that version in the badge and guide. The bilingual release notes now appear under Latest versions. The review notice has been removed.

@@ -4,6 +4,22 @@
 
 Version numbers, dates and notes from the in-app release history. Some changes shipped together in a later store package. The Chrome Web Store shows the version currently available to install.
 
+## In review · 1.55.0
+
+**English**
+
+- **Workspace folders** — Recognized storage folders for workspaces and templates stay out of your cards. Your own folders remain visible even when the names match. Regular bookmarks stay in Chrome.
+- **Links and notes** — Save a new link or note directly in an empty workspace. Choose a folder shortcut explicitly to save inside its original folder.
+
+[Save directly in a workspace](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/en/spaces.html#step-5)
+
+**العربية**
+
+- **مجلدات المساحات** — تختفي مجلدات التخزين المعروفة للمساحات والقوالب من البطاقات. تظل مجلداتك العادية ظاهرة حتى لو تشابهت الأسماء، وتبقى العلامات العادية في Chrome.
+- **الروابط والملاحظات** — احفظ رابطًا أو ملاحظة مباشرة في مساحة فارغة. للحفظ داخل المجلد الأصلي، اختر اختصاره بنفسك.
+
+[الحفظ داخل مساحة العمل](https://eng-mahmoudbasuony.github.io/MarkSpace-Guide/ar/spaces.html#step-5)
+
 ## Latest versions
 
 ### 1.54.1 · January 1, 2027
